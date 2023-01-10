@@ -101,6 +101,11 @@ eog_image_free_mem_private (EogImage *image)
 	if (priv->status == EOG_IMAGE_STATUS_LOADING) {
 		eog_image_cancel_load (image);
 	} else {
+		if (priv->anim_source != 0) {
+			g_source_remove (priv->anim_source);
+			priv->anim_source = 0;
+		}
+
 		if (priv->anim_iter != NULL) {
 			g_object_unref (priv->anim_iter);
 			priv->anim_iter = NULL;
@@ -186,8 +191,6 @@ eog_image_dispose (GObject *object)
 		g_free (priv->file_type);
 		priv->file_type = NULL;
 	}
-
-	g_mutex_clear (&priv->status_mutex);
 
 	if (priv->trans) {
 		g_object_unref (priv->trans);
@@ -315,6 +318,7 @@ eog_image_init (EogImage *img)
 	img->priv->trans = NULL;
 	img->priv->trans_autorotate = NULL;
 	img->priv->data_ref_count = 0;
+	img->priv->anim_source = 0;
 #ifdef HAVE_EXIF
 	img->priv->orientation = 0;
 	img->priv->autorotate = FALSE;
@@ -888,6 +892,70 @@ eog_image_get_dimension_from_thumbnail (EogImage *image,
 	return (*width || *height);
 }
 
+static GdkPixbufLoader *
+eog_image_new_pixbuf_loader (EogImage 	*img,
+			     gboolean   *is_svg,
+			     gchar 	*mime_type,
+			     GError 	**error)
+{
+	EogImagePrivate *priv = img->priv;
+	GdkPixbufLoader *loader = NULL;
+#ifdef HAVE_RSVG
+	if (priv->svg != NULL) {
+		g_object_unref (priv->svg);
+		priv->svg = NULL;
+	}
+
+	if (!g_strcmp0 (mime_type, "image/svg+xml")
+		    || !g_strcmp0 (mime_type, "image/svg+xml-compressed")
+	    ) {
+		/* Keep the object for rendering */
+		priv->svg = rsvg_handle_new ();
+		rsvg_handle_set_base_gfile (priv->svg, priv->file);
+
+		/* Use 96dpi when rendering SVG documents with units
+		 * different then pixels. This value is specified in
+		 * the CSS standard on which SVG depends. */
+		rsvg_handle_set_dpi_x_y (priv->svg, 96.0, 96.0);
+		*is_svg = TRUE;
+	}
+#endif
+
+	if (!(*is_svg)) {
+		if (G_LIKELY (mime_type))
+			loader = gdk_pixbuf_loader_new_with_mime_type (mime_type,
+								       error);
+
+		if (loader == NULL) {
+			g_clear_error (error);
+
+			loader = gdk_pixbuf_loader_new ();
+		}
+
+		g_signal_connect_object (G_OBJECT (loader),
+				"size-prepared",
+				G_CALLBACK (eog_image_size_prepared),
+				img,
+				0);
+	}
+	return loader;
+}
+
+static gboolean
+eog_image_update_stream (EogImage	   *img,
+			 gchar   	   *old_mime_type,
+			 gchar             *new_mimetype,
+			 GFileInputStream  *input_stream)
+{
+	gboolean success = FALSE;
+
+	if (new_mimetype != NULL && strcmp (old_mime_type, new_mimetype) != 0) {
+		success = g_seekable_seek (G_SEEKABLE (input_stream),
+					   0, G_SEEK_SET, NULL, NULL);
+	}
+	return success;
+}
+
 static gboolean
 eog_image_real_load (EogImage     *img,
 		     EogImageData  data2read,
@@ -961,47 +1029,8 @@ eog_image_real_load (EogImage     *img,
 
 	buffer = g_new0 (guchar, EOG_IMAGE_READ_BUFFER_SIZE);
 
-	if (read_image_data || read_only_dimension) {
-#ifdef HAVE_RSVG
-		if (priv->svg != NULL) {
-			g_object_unref (priv->svg);
-			priv->svg = NULL;
-		}
-
-		if (!strcmp (mime_type, "image/svg+xml")
-		    || !strcmp (mime_type, "image/svg+xml-compressed")
-		) {
-			/* Keep the object for rendering */
-			priv->svg = rsvg_handle_new ();
-			rsvg_handle_set_base_gfile (priv->svg, priv->file);
-
-			/* Use 96dpi when rendering SVG documents with units
-			 * different then pixels. This value is specified in
-			 * the CSS standard on which SVG depends. */
-			rsvg_handle_set_dpi_x_y (priv->svg, 96.0, 96.0);
-
-			use_rsvg = TRUE;
-		}
-#endif
-
-		if (!use_rsvg) {
-			loader = gdk_pixbuf_loader_new_with_mime_type (mime_type, error);
-
-			if (error && *error) {
-				g_error_free (*error);
-				*error = NULL;
-
-				loader = gdk_pixbuf_loader_new ();
-			}
-
-			g_signal_connect_object (G_OBJECT (loader),
-					 "size-prepared",
-					 G_CALLBACK (eog_image_size_prepared),
-					 img,
-					 0);
-		}
-	}
-	g_free (mime_type);
+	if (read_image_data || read_only_dimension)
+		loader = eog_image_new_pixbuf_loader (img, &use_rsvg, mime_type, error);
 
 	while (!priv->cancel_loading) {
 #ifdef HAVE_RSVG
@@ -1014,12 +1043,30 @@ eog_image_real_load (EogImage     *img,
 				/* The entire file is read by now */
 				bytes_read_total = priv->bytes;
 			} else {
-				failed = TRUE;
+				g_error_free (*error);
+				*error = NULL;
+
+				use_rsvg = FALSE;
+				g_object_unref (priv->svg);
+				priv->svg = NULL;
+
+				g_object_unref (input_stream);
+				input_stream = g_file_read (priv->file, NULL, error);
+				if (input_stream != NULL && *error == NULL) {
+					if (loader != NULL)
+						g_object_unref (loader);
+
+					/* We cannot call eog_image_new_pixbuf_loader
+					* since we don't have a buffer to guess
+					* the mime type. */
+					loader = gdk_pixbuf_loader_new ();
+					continue;
+				} else
+					failed = TRUE;
 			}
 			break;
 		} else {
 #endif
-
 			/* FIXME: make this async */
 			bytes_read = g_input_stream_read (G_INPUT_STREAM (input_stream),
 							  buffer,
@@ -1042,6 +1089,22 @@ eog_image_real_load (EogImage     *img,
 
 			if ((read_image_data || read_only_dimension)) {
 				if (!gdk_pixbuf_loader_write (loader, buffer, bytes_read, error)) {
+					gboolean uncertain;
+					gchar *new_mimetype = g_content_type_guess (NULL,
+										    buffer,
+										    EOG_IMAGE_READ_BUFFER_SIZE,
+										    &uncertain);
+
+					if (!uncertain &&
+					    eog_image_update_stream (img, mime_type, new_mimetype, input_stream)) {
+						g_error_free (*error);
+						*error = NULL;
+						g_free (mime_type);
+						mime_type = g_strdup (new_mimetype);
+						loader = eog_image_new_pixbuf_loader (img, &use_rsvg, mime_type, error);
+						g_free (new_mimetype);
+						continue;
+					}
 					failed = TRUE;
 					break;
 				}
@@ -1059,7 +1122,7 @@ eog_image_real_load (EogImage     *img,
 			if (eog_job_is_cancelled (job)) {
 				eog_image_cancel_load (img);
 				continue;
-			} else {
+			} else if (priv->bytes > 0.0) {
 				float progress = (float) bytes_read_total / (float) priv->bytes;
 				eog_job_set_progress (job, progress);
 			}
@@ -1126,6 +1189,7 @@ eog_image_real_load (EogImage     *img,
 		}
 	}
 
+	g_free (mime_type);
 	g_free (buffer);
 
 	g_object_unref (G_OBJECT (input_stream));
@@ -1723,7 +1787,7 @@ check_if_file_is_writable (GFile *file)
 	GFile           *file_to_check;
 	GFileInfo	*file_info;
 	GError		*error = NULL;
-	gboolean	 is_writable;
+	gboolean	 is_writable, has_writable;
 
 	g_return_val_if_fail (G_IS_FILE (file), FALSE);
 
@@ -1757,9 +1821,16 @@ check_if_file_is_writable (GFile *file)
 		return FALSE;
 	}
 
-	/* check if file can be writed */
-	is_writable = g_file_info_get_attribute_boolean (file_info,
-							 G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE);
+	/* check if file can be written */
+	has_writable = g_file_info_has_attribute (file_info,
+					          G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE);
+	if (has_writable) {
+		is_writable = g_file_info_get_attribute_boolean (file_info,
+								 G_FILE_ATTRIBUTE_ACCESS_CAN_WRITE);
+	} else {
+		/* try writing the file when the writable attribute is absent */
+		is_writable = TRUE;
+	}
 
 	/* free objects */
 	g_object_unref (file_info);
@@ -2089,12 +2160,12 @@ eog_image_get_exif_info (EogImage *img)
 }
 #endif
 
+#ifdef HAVE_EXEMPI
 /**
  * eog_image_get_xmp_info:
  * @img: a #EogImage
  *
- * Gets the XMP info for @img or NULL if compiled without
- * libexempi support.
+ * Gets the XMP info for @img.
  *
  * Returns: (transfer full): the xmp data
  **/
@@ -2102,21 +2173,41 @@ gpointer
 eog_image_get_xmp_info (EogImage *img)
 {
  	gpointer data = NULL;
+	EogImagePrivate *priv;
 
  	g_return_val_if_fail (EOG_IS_IMAGE (img), NULL);
 
-#ifdef HAVE_EXEMPI
-	EogImagePrivate *priv;
  	priv = img->priv;
 
 	g_mutex_lock (&priv->status_mutex);
  	data = (gpointer) xmp_copy (priv->xmp);
 	g_mutex_unlock (&priv->status_mutex);
-#endif
 
  	return data;
 }
 
+/**
+ * eog_image_has_xmp_info:
+ * @img: a #EogImage
+ *
+ * Returns: whether @img has XMP info
+ **/
+gboolean
+eog_image_has_xmp_info (EogImage *img)
+{
+ 	gboolean has_xmp_info;
+
+ 	g_return_val_if_fail (EOG_IS_IMAGE (img), FALSE);
+
+	EogImagePrivate *priv = img->priv;
+
+	g_mutex_lock (&priv->status_mutex);
+ 	has_xmp_info = (priv->xmp != NULL);
+	g_mutex_unlock (&priv->status_mutex);
+
+ 	return has_xmp_info;
+}
+#endif
 
 /**
  * eog_image_get_file:
@@ -2367,10 +2458,13 @@ private_timeout (gpointer data)
 	    !g_source_is_destroyed (g_main_current_source ()) &&
 	    priv->is_playing) {
 		while (eog_image_iter_advance (img) != TRUE) {}; /* cpu-sucking ? */
-			g_timeout_add (gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter), private_timeout, img);
-	 		return FALSE;
- 	}
+		priv->anim_source = g_timeout_add (
+			gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter),
+			private_timeout, img);
+		return FALSE;
+	}
 	priv->is_playing = FALSE;
+	priv->anim_source = 0;
 	return FALSE; /* stop playing */
 }
 
@@ -2398,7 +2492,9 @@ eog_image_start_animation (EogImage *img)
 	priv->is_playing = TRUE;
 	g_mutex_unlock (&priv->status_mutex);
 
- 	g_timeout_add (gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter), private_timeout, img);
+	priv->anim_source =
+		g_timeout_add (gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter),
+		               private_timeout, img);
 
 	return TRUE;
 }

@@ -45,7 +45,7 @@
 #include <glib/gi18n.h>
 #ifdef HAVE_LIBPORTAL
 #include <libportal/portal.h>
-#include <libportal/portal-gtk3.h>
+#include <libportal-gtk3/portal-gtk3.h>
 #endif
 
 void
@@ -507,6 +507,15 @@ eog_util_show_file_in_filemanager (GFile *file, GtkWindow *toplevel)
 	if (!done)
 		_eog_util_show_file_in_filemanager_fallback (file, toplevel);
 }
+
+gchar *
+eog_util_create_width_height_string (gint width, gint height)
+{
+	return g_strdup_printf (
+		ngettext("%i × %i pixel", "%i × %i pixels", width * height),
+		width, height);
+}
+
 
 /* Portal */
 
