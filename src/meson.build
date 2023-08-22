@@ -23,6 +23,7 @@ headers = enum_headers + files(
   'eog-application-activatable.h',
   'eog-clipboard-handler.h',
   'eog-debug.h',
+  'eog-details-dialog.h',
   'eog-enums.h',
   'eog-file-chooser.h',
   'eog-image.h',
@@ -30,7 +31,7 @@ headers = enum_headers + files(
   'eog-job-scheduler.h',
   'eog-jobs.h',
   'eog-list-store.h',
-  'eog-properties-dialog.h',
+  'eog-remote-presenter.h',
   'eog-sidebar.h',
   'eog-statusbar.h',
   'eog-thumbnail.h',
@@ -47,6 +48,7 @@ sources = files(
   'eog-clipboard-handler.c',
   'eog-close-confirmation-dialog.c',
   'eog-debug.c',
+  'eog-details-dialog.c',
   'eog-error-message-area.c',
   'eog-file-chooser.c',
   'eog-image.c',
@@ -65,7 +67,7 @@ sources = files(
   'eog-print.c',
   'eog-print-image-setup.c',
   'eog-print-preview.c',
-  'eog-properties-dialog.c',
+  'eog-remote-presenter.c',
   'eog-save-as-dialog-helper.c',
   'eog-scroll-view.c',
   'eog-session.c',
@@ -94,7 +96,7 @@ endif
 
 install_headers(
   headers,
-  subdir: eog_api_name / meson.project_name(),
+  subdir: eog_api_name / eog_name,
 )
 
 sources += gnome.compile_resources(
@@ -111,15 +113,15 @@ enum = 'eog-enum-types'
 sources += gnome.mkenums(
   enum,
   sources: headers,
-  c_template: enum + '.c.template',
-  h_template: enum + '.h.template',
+  c_template: f'@enum@.c.template',
+  h_template: f'@enum@.h.template',
 )
 
 marshal = 'eog-marshal'
 
 sources += gnome.genmarshal(
   marshal,
-  sources: marshal + '.list',
+  sources: f'@marshal@.list',
   prefix: 'eog_marshal',
   internal: true,
 )
@@ -133,14 +135,14 @@ deps = common_deps + [
 ]
 
 cflags = [
-  '-DG_LOG_DOMAIN="@0@"'.format(meson.project_name().to_upper()),
+  '-DG_LOG_DOMAIN="@0@"'.format(eog_name.to_upper()),
   '-DEOG_DATA_DIR="@0@"'.format(eog_prefix / eog_pkgdatadir),
   '-DEOG_PLUGIN_DIR="@0@"'.format(eog_prefix / eog_pluginsdir),
   '-DLIBDIR="@0@"'.format(eog_prefix / eog_libdir),
 ]
 
 symbol_map = meson.current_source_dir() / 'symbol.map'
-ldflags = cc.get_supported_link_arguments('-Wl,--version-script,' + symbol_map)
+ldflags = cc.get_supported_link_arguments(f'-Wl,--version-script,@symbol_map@')
 
 if enable_introspection
   deps += gir_dep
@@ -155,7 +157,7 @@ if enable_x11
 endif
 
 libeog = shared_library(
-  meson.project_name(),
+  eog_name,
   sources: sources,
   include_directories: top_inc,
   dependencies: deps,
@@ -177,20 +179,20 @@ pkg.generate(
   version: eog_version,
   name: 'Eye of GNOME',
   description: 'The GNOME Image Viewer',
-  filebase: meson.project_name(),
+  filebase: eog_name,
   subdirs: eog_api_name,
-  requires: 'gtk+-3.0',
+  requires: ['gtk+-3.0', 'libhandy-1'],
   variables: [
     'exec_prefix=${prefix}',
-    # the equivalent of eog_pluginsdir but using ${libdir} fro variable replacement
-    'pluginsdir=' + ('${libdir}' / meson.project_name() / 'plugins'),
+    # the equivalent of eog_pluginsdir but using ${libdir} for variable replacement
+    'pluginsdir=' + ('${libdir}' / eog_name / 'plugins'),
   ],
 )
 
 deps = [libeog_dep]
 
 cflags = [
-  '-DG_LOG_DOMAIN="@0@"'.format(meson.project_name().to_upper()),
+  '-DG_LOG_DOMAIN="@0@"'.format(eog_name.to_upper()),
   '-DEOG_LOCALE_DIR="@0@"'.format(eog_prefix / eog_localedir),
 ]
 
@@ -199,7 +201,7 @@ if enable_introspection
 endif
 
 eog = executable(
-  meson.project_name(),
+  eog_name,
   'main.c',
   include_directories: top_inc,
   dependencies: deps,
@@ -209,14 +211,14 @@ eog = executable(
 )
 
 if enable_introspection
-  gnome.generate_gir(
+  eog_gir = gnome.generate_gir(
     libeog,
     sources: sources + headers,
     nsversion: eog_api_version,
     namespace: eog_gir_ns,
     includes: 'Gtk-3.0',
     install: true,
-    install_dir_gir: eog_pkgdatadir / 'gir-' + eog_gir_version,
-    install_dir_typelib: eog_pkglibdir / 'girepository-' + eog_gir_version,
+    install_dir_gir: eog_pkgdatadir / f'gir-@eog_gir_version@',
+    install_dir_typelib: eog_pkglibdir / f'girepository-@eog_gir_version@',
   )
 endif

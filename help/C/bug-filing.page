@@ -4,7 +4,7 @@
 
   <info>
     <link type="guide" xref="index#get-involved"/>
-    <desc>File a bug against the <app>image viewer</app>.</desc>
+    <desc>File a bug against the <app>Image Viewer</app>.</desc>
 
     <revision pkgversion="3.30" version="0.2" date="2018-08-13" status="final"/>
     <credit type="author">
@@ -18,7 +18,7 @@
 
 <title>Report a problem with the image viewer</title>
 <p>
- The <gui>image viewer</gui> is maintained by a volunteer community.  You are welcome to participate.
+ The <app>Image Viewer</app> is maintained by a volunteer community.  You are welcome to participate.
  </p>
 
 <p>

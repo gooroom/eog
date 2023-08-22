@@ -19,8 +19,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#ifndef __EOG_IMAGE_H__
-#define __EOG_IMAGE_H__
+#pragma once
 
 #include "eog-jobs.h"
 #include "eog-window.h"
@@ -168,7 +167,11 @@ const gchar      *eog_image_get_collate_key          (EogImage   *img);
 ExifData*      eog_image_get_exif_info            (EogImage   *img);
 #endif
 
+#ifdef HAVE_EXEMPI
+gboolean          eog_image_has_xmp_info             (EogImage   *img);
+
 gpointer          eog_image_get_xmp_info             (EogImage   *img);
+#endif
 
 GFile*            eog_image_get_file                 (EogImage   *img);
 
@@ -220,5 +223,3 @@ gboolean          eog_image_is_file_writable         (EogImage *img);
 gboolean          eog_image_is_multipaged            (EogImage *img);
 
 G_END_DECLS
-
-#endif /* __EOG_IMAGE_H__ */

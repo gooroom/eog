@@ -30,7 +30,7 @@
 #include <string.h>
 
 struct _EogListStorePrivate {
-	GList *monitors;          /* Monitors for the directories */
+	GHashTable *monitors;          /* Monitors for the directories */
 	gint initial_image;       /* The image that should be selected firstly by the view. */
 	GdkPixbuf *busy_image;    /* Loading image icon */
 	GdkPixbuf *missing_image; /* Missing image icon */
@@ -39,10 +39,28 @@ struct _EogListStorePrivate {
 
 G_DEFINE_TYPE_WITH_PRIVATE (EogListStore, eog_list_store, GTK_TYPE_LIST_STORE);
 
+enum {
+	SIGNAL_DRAW_THUMBNAIL,
+	SIGNAL_LAST
+};
+
+static gint signals[SIGNAL_LAST];
+
 static void
-foreach_monitors_free (gpointer data, gpointer user_data)
+foreach_monitors_free (gpointer data)
 {
 	g_file_monitor_cancel (G_FILE_MONITOR (data));
+}
+
+static void
+eog_list_store_remove_thumbnail_job (EogListStore *store, GtkTreeIter *iter);
+
+static gboolean
+foreach_model_cancel_job (GtkTreeModel *model, GtkTreePath *path,
+			  GtkTreeIter *iter, gpointer data)
+{
+	eog_list_store_remove_thumbnail_job (EOG_LIST_STORE (model), iter);
+	return FALSE;
 }
 
 static void
@@ -50,12 +68,13 @@ eog_list_store_dispose (GObject *object)
 {
 	EogListStore *store = EOG_LIST_STORE (object);
 
-	g_list_foreach (store->priv->monitors,
-			foreach_monitors_free, NULL);
+	gtk_tree_model_foreach (GTK_TREE_MODEL (store),
+				foreach_model_cancel_job, NULL);
 
-	g_list_free (store->priv->monitors);
-
-	store->priv->monitors = NULL;
+	if (store->priv->monitors != NULL) {
+		g_hash_table_unref (store->priv->monitors);
+		store->priv->monitors = NULL;
+	}
 
 	if(store->priv->busy_image != NULL) {
 		g_object_unref (store->priv->busy_image);
@@ -87,6 +106,15 @@ eog_list_store_class_init (EogListStoreClass *klass)
 
 	object_class->dispose = eog_list_store_dispose;
 	object_class->finalize = eog_list_store_finalize;
+
+	signals[SIGNAL_DRAW_THUMBNAIL] =
+		g_signal_new ("draw-thumbnail",
+			      EOG_TYPE_LIST_STORE,
+			      G_SIGNAL_RUN_LAST,
+			      G_STRUCT_OFFSET (EogListStoreClass, draw_thumbnail),
+			      NULL, NULL,
+			      g_cclosure_marshal_VOID__VOID,
+			      G_TYPE_NONE, 0);
 }
 
 /*
@@ -158,7 +186,7 @@ eog_list_store_init (EogListStore *self)
 
 	self->priv = eog_list_store_get_instance_private (self);
 
-	self->priv->monitors = NULL;
+	self->priv->monitors = g_hash_table_new_full(g_str_hash, g_str_equal, g_free, foreach_monitors_free);
 	self->priv->initial_image = -1;
 
 	self->priv->busy_image = eog_list_store_get_icon ("image-loading");
@@ -291,6 +319,8 @@ eog_job_thumbnail_cb (EogJobThumbnail *job, gpointer data)
 	}
 
 	g_object_unref (file);
+
+	g_signal_emit (store, signals[SIGNAL_DRAW_THUMBNAIL], 0);
 }
 
 static void
@@ -328,6 +358,53 @@ eog_list_store_remove (EogListStore *store, GtkTreeIter *iter)
 	g_object_unref (image);
 
 	gtk_list_store_remove (GTK_LIST_STORE (store), iter);
+}
+
+static void
+eog_list_store_remove_directory (EogListStore *store, gchar *directory)
+{
+	GList *refs = NULL;
+	GList *node;
+
+	GtkTreeIter iter;
+	EogImage *image;
+	GFile *file;
+
+	GFile *dir_file = g_file_new_for_uri (directory);
+
+	if (!gtk_tree_model_get_iter_first (GTK_TREE_MODEL (store), &iter))
+		return;
+
+	do {
+		gtk_tree_model_get (GTK_TREE_MODEL (store), &iter, EOG_LIST_STORE_EOG_IMAGE, &image, -1);
+		if (!image)
+			continue;
+
+		file = eog_image_get_file (image);
+		if (g_file_has_parent (file, dir_file)) {
+			GtkTreeRowReference  *rowref;
+			GtkTreePath *path = gtk_tree_model_get_path (GTK_TREE_MODEL (store), &iter);
+			rowref = gtk_tree_row_reference_new(GTK_TREE_MODEL (store), path);
+			refs = g_list_prepend (refs, rowref);
+			gtk_tree_path_free (path);
+		}
+		g_object_unref (file);
+		g_object_unref (image);
+	} while (gtk_tree_model_iter_next (GTK_TREE_MODEL (store), &iter));
+
+	for (node = refs;  node != NULL;  node = node->next) {
+		GtkTreePath *path = gtk_tree_row_reference_get_path((GtkTreeRowReference*)node->data);
+
+		if (path) {
+			if (gtk_tree_model_get_iter(GTK_TREE_MODEL(store), &iter, path))
+				eog_list_store_remove (store, &iter);
+			gtk_tree_path_free (path);
+		}
+	}
+
+	g_list_foreach(refs, (GFunc) gtk_tree_row_reference_free, NULL);
+	g_list_free(refs);
+	g_object_unref (dir_file);
 }
 
 /**
@@ -368,6 +445,8 @@ eog_list_store_append_image_from_file (EogListStore *store,
 	image = eog_image_new_file (file, caption);
 
 	eog_list_store_append_image (store, image);
+
+	g_object_unref (image);
 }
 
 static void
@@ -414,17 +493,27 @@ file_monitor_changed_cb (GFileMonitor *monitor,
 		}
 		g_object_unref (file_info);
 		break;
+	case G_FILE_MONITOR_EVENT_PRE_UNMOUNT:
+	case G_FILE_MONITOR_EVENT_UNMOUNTED:
+	case G_FILE_MONITOR_EVENT_MOVED_OUT:
 	case G_FILE_MONITOR_EVENT_DELETED:
 		if (is_file_in_list_store_file (store, file, &iter)) {
-			EogImage *image;
-
-			gtk_tree_model_get (GTK_TREE_MODEL (store), &iter,
-					    EOG_LIST_STORE_EOG_IMAGE, &image,
-					    -1);
-
 			eog_list_store_remove (store, &iter);
+		} else {
+			gchar *directory = g_file_get_uri (file);
+			if (g_hash_table_contains(store->priv->monitors, directory)) {
+				gint num_directories = g_hash_table_size (store->priv->monitors);
+				if (num_directories > 1)
+					eog_list_store_remove_directory (store, directory);
+				else {
+					gtk_list_store_clear (GTK_LIST_STORE (store));
+				}
+				g_hash_table_remove(store->priv->monitors, directory);
+			}
+			g_free (directory);
 		}
 		break;
+	case G_FILE_MONITOR_EVENT_MOVED_IN:
 	case G_FILE_MONITOR_EVENT_CREATED:
 		if (!is_file_in_list_store_file (store, file, NULL)) {
 			file_info = g_file_query_info (file,
@@ -459,13 +548,37 @@ file_monitor_changed_cb (GFileMonitor *monitor,
 		}
 		g_object_unref (file_info);
 		break;
-	case G_FILE_MONITOR_EVENT_CHANGED:
-	case G_FILE_MONITOR_EVENT_PRE_UNMOUNT:
-	case G_FILE_MONITOR_EVENT_UNMOUNTED:
-	case G_FILE_MONITOR_EVENT_MOVED:
 	case G_FILE_MONITOR_EVENT_RENAMED:
-	case G_FILE_MONITOR_EVENT_MOVED_IN:
-	case G_FILE_MONITOR_EVENT_MOVED_OUT:
+		file_info = g_file_query_info (other_file,
+					       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE ","
+					       G_FILE_ATTRIBUTE_STANDARD_DISPLAY_NAME,
+					       0, NULL, NULL);
+		if (file_info == NULL) {
+			break;
+		}
+		mimetype = g_file_info_get_content_type (file_info);
+
+		if (is_file_in_list_store_file (store, other_file, &iter)) {
+			gtk_tree_model_get (GTK_TREE_MODEL (store), &iter,
+					    EOG_LIST_STORE_EOG_IMAGE, &image,
+					    -1);
+			eog_image_file_changed (image);
+			g_object_unref (image);
+			eog_list_store_thumbnail_refresh (store, &iter);
+		} else if (eog_image_is_supported_mime_type (mimetype)) {
+			const gchar *caption;
+			caption = g_file_info_get_display_name (file_info);
+			eog_list_store_append_image_from_file (store, other_file, caption);
+		}
+
+		if (is_file_in_list_store_file (store, file, &iter)) {
+			eog_list_store_remove (store, &iter);
+		}
+
+		g_object_unref (file_info);
+		break;
+	case G_FILE_MONITOR_EVENT_CHANGED:
+	case G_FILE_MONITOR_EVENT_MOVED:
 		break;
 	}
 }
@@ -499,6 +612,7 @@ directory_visit (GFile *directory,
 		child = g_file_get_child (directory, name);
 		caption = g_file_info_get_display_name (children_info);
 		eog_list_store_append_image_from_file (store, child, caption);
+		g_object_unref(child);
 	}
 }
 
@@ -514,15 +628,13 @@ eog_list_store_append_directory (EogListStore *store,
 	g_return_if_fail (file_type == G_FILE_TYPE_DIRECTORY);
 
 	file_monitor = g_file_monitor_directory (file,
-						 0, NULL, NULL);
+						 G_FILE_MONITOR_WATCH_MOVES, NULL, NULL);
 
 	if (file_monitor != NULL) {
 		g_signal_connect (file_monitor, "changed",
 				  G_CALLBACK (file_monitor_changed_cb), store);
 
-		/* prepend seems more efficient to me, we don't need this list
-		   to be sorted */
-		store->priv->monitors = g_list_prepend (store->priv->monitors, file_monitor);
+		g_hash_table_insert(store->priv->monitors, g_file_get_uri (file), file_monitor);
 	}
 
 	file_enumerator = g_file_enumerate_children (file,

@@ -22,8 +22,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#ifndef __EOG_UTIL_H__
-#define __EOG_UTIL_H__
+#pragma once
 
 #include <gtk/gtk.h>
 
@@ -69,6 +68,9 @@ G_GNUC_INTERNAL
 void     eog_util_show_file_in_filemanager   (GFile *file,
                                               GtkWindow *toplevel);
 
+G_GNUC_INTERNAL
+gchar *eog_util_create_width_height_string (gint width, gint height);
+
 #ifdef HAVE_LIBPORTAL
 G_GNUC_INTERNAL
 gboolean eog_util_is_running_inside_flatpak  (void);
@@ -82,5 +84,3 @@ void     eog_util_set_wallpaper_with_portal     (GFile *file,
 #endif
 
 G_END_DECLS
-
-#endif /* __EOG_UTIL_H__ */

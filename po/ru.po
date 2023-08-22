@@ -19,292 +19,191 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ru\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/eog/issues\n"
-"POT-Creation-Date: 2019-10-12 15:28+0000\n"
-"PO-Revision-Date: 2019-11-13 21:57+0300\n"
-"Last-Translator: Stas Solovey <whats_up@tut.by>\n"
+"POT-Creation-Date: 2022-09-17 18:53+0000\n"
+"PO-Revision-Date: 2022-12-09 14:10+0300\n"
+"Last-Translator: Aleksandr Melman <Alexmelman88@gmail.com>\n"
 "Language-Team: Русский <gnome-cyr@gnome.org>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 2.2.4\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.2.2\n"
 
-#: data/eog.appdata.xml.in:6
-msgid "Eye of GNOME"
-msgstr "Eye of GNOME"
+#: data/eog.appdata.xml.in:6 data/org.gnome.eog.desktop.in.in:3
+#: src/eog-application.c:337 src/eog-window.c:5585
+msgid "Image Viewer"
+msgstr "Просмотр изображений"
 
-#: data/eog.appdata.xml.in:7 data/eog.desktop.in.in:4
+#: data/eog.appdata.xml.in:7 data/org.gnome.eog.desktop.in.in:4
 msgid "Browse and rotate images"
 msgstr "Просмотр и вращение изображений"
 
 #: data/eog.appdata.xml.in:9
 msgid ""
-"The Eye of GNOME is the official image viewer for the GNOME desktop. It "
-"integrates with the GTK+ look and feel of GNOME, and supports many image "
+"Image Viewer is the official image viewer for the GNOME desktop. It "
+"integrates with the GTK look and feel of GNOME, and supports many image "
 "formats for viewing single images or images in a collection."
 msgstr ""
-"Eye of GNOME является официальным средством просмотра изображений в среде "
-"GNOME. Оно интегрируется с оформлением GTK+ GNOME и поддерживает множество "
-"форматов изображений, позволяет просматривать отдельные изображения или "
-"коллекции изображений."
+"Просмотр изображений - это официальный просмотрщик изображений для рабочего "
+"стола GNOME. Он интегрируется с GTK и поддерживает множество форматов "
+"изображений для просмотра отдельных изображений или изображений в коллекции."
 
 #: data/eog.appdata.xml.in:14
 msgid ""
-"The Eye of GNOME also allows to view the images in a fullscreen slideshow "
-"mode or set an image as the desktop wallpaper. It reads the camera tags to "
+"Image Viewer also allows to view the images in a fullscreen slideshow mode "
+"or set an image as the desktop wallpaper. It reads the camera tags to "
 "automatically rotate your images in the correct portrait or landscape "
 "orientation."
 msgstr ""
-"Eye of GNOME позволяет просматривать изображения в полноэкранном режиме, в "
-"режиме презентации, а также устанавливать изображения в качестве фона "
-"рабочего стола. Eye of GNOME считывает теги с камеры для автоматического "
-"поворота изображения в правильную ландшафтную или портретную ориентацию."
-
-#: data/eog.desktop.in.in:3 src/eog-application.c:311 src/eog-window.c:5568
-msgid "Image Viewer"
-msgstr "Просмотр изображений"
-
-#. Extra keywords that can be used to search for eog in GNOME Shell and Unity
-#. TRANSLATORS: Search terms to find this application.
-#. Do NOT translate or localize the semicolons!
-#. The list MUST also end with a semicolon!
-#: data/eog.desktop.in.in:24
-msgid "Picture;Slideshow;Graphics;"
-msgstr "Изображение;Слайд-шоу;Графика;"
+"Просмотр изображений также позволяет просматривать изображения в "
+"полноэкранном режиме слайд-шоу или установить изображение в качестве фона "
+"рабочего стола. Приложение считывает теги камеры для автоматического "
+"поворота изображений в правильную портретную или альбомную ориентацию."
 
 #: data/eog-gear-menu.ui:6
 msgid "_Open…"
 msgstr "_Открыть…"
 
 #: data/eog-gear-menu.ui:10
-msgid "Op_en With"
-msgstr "Открыть _с помощью"
+msgid "Op_en With…"
+msgstr "Открыть _с помощью…"
 
-#: data/eog-gear-menu.ui:17 data/popup-menus.ui:13
-#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:465
+#: data/eog-gear-menu.ui:16 data/popup-menus.ui:12
+#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:476
 msgid "_Save"
 msgstr "Со_хранить"
 
-#: data/eog-gear-menu.ui:21 data/popup-menus.ui:17
+#: data/eog-gear-menu.ui:20 data/popup-menus.ui:16
 #: src/eog-error-message-area.c:133
 msgid "Save _As…"
 msgstr "Сохранить _как…"
 
-#: data/eog-gear-menu.ui:27 data/popup-menus.ui:23
+#: data/eog-gear-menu.ui:26 data/popup-menus.ui:22
 msgid "_Print…"
 msgstr "_Печать…"
 
-#: data/eog-gear-menu.ui:31 data/popup-menus.ui:45
+#: data/eog-gear-menu.ui:30 data/popup-menus.ui:44
 msgid "Set as Wa_llpaper"
-msgstr "Сделать _фоном рабочего стола"
+msgstr "Установить как ф_он"
 
-#: data/eog-gear-menu.ui:37
+#: data/eog-gear-menu.ui:36
 msgid "Image Prope_rties"
 msgstr "Свойства _изображения"
 
-#: data/eog-gear-menu.ui:43
+#: data/eog-gear-menu.ui:42
 msgid "Sli_deshow"
 msgstr "С_лайд-шоу"
 
-#: data/eog-gear-menu.ui:50
+#: data/eog-gear-menu.ui:46
+msgid "Show Presen_ter"
+msgstr "Показать Презен_тер"
+
+#: data/eog-gear-menu.ui:53
 msgid "Sho_w"
 msgstr "_Показать"
 
-#: data/eog-gear-menu.ui:52
+#: data/eog-gear-menu.ui:55
 msgid "S_ide Pane"
 msgstr "Б_оковая панель"
 
-#: data/eog-gear-menu.ui:56
+#: data/eog-gear-menu.ui:59
 msgid "Image _Gallery"
 msgstr "_Галерея изображений"
 
-#: data/eog-gear-menu.ui:60
+#: data/eog-gear-menu.ui:63
 msgid "S_tatus Bar"
 msgstr "_Строка состояния"
 
-#: data/eog-gear-menu.ui:68
+#: data/eog-gear-menu.ui:71
 msgid "Prefere_nces"
 msgstr "П_араметры"
 
-#: data/eog-gear-menu.ui:72
+#: data/eog-gear-menu.ui:75
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: data/eog-gear-menu.ui:76 data/eog-preferences-dialog.ui:21
+#: data/eog-gear-menu.ui:79 data/eog-preferences-dialog.ui:21
 msgid "_Help"
 msgstr "_Справка"
 
-#: data/eog-gear-menu.ui:80
+#: data/eog-gear-menu.ui:83
 msgid "_About Image Viewer"
 msgstr "_О приложении"
 
-#: data/eog-image-properties-dialog.ui:17
-msgid "Image Properties"
-msgstr "Свойства изображения"
-
-#: data/eog-image-properties-dialog.ui:31
-msgid "Previous"
-msgstr "Предыдущее"
-
-#: data/eog-image-properties-dialog.ui:43
-msgid "Next"
-msgstr "Следующее"
-
-#: data/eog-image-properties-dialog.ui:115
-msgid "Name:"
-msgstr "Имя:"
-
-#: data/eog-image-properties-dialog.ui:131
-msgid "Width:"
-msgstr "Ширина:"
-
-#: data/eog-image-properties-dialog.ui:146
-msgid "Height:"
-msgstr "Высота:"
-
-#: data/eog-image-properties-dialog.ui:161
-msgid "Type:"
-msgstr "Тип:"
-
-#: data/eog-image-properties-dialog.ui:176
-msgid "Bytes:"
-msgstr "Байт:"
-
-#: data/eog-image-properties-dialog.ui:191
-msgid "Folder:"
-msgstr "Папка:"
-
-#: data/eog-image-properties-dialog.ui:288
-msgid "General"
-msgstr "Общие"
-
-#: data/eog-image-properties-dialog.ui:321
-msgid "Aperture Value:"
-msgstr "Значение апертуры:"
-
-#: data/eog-image-properties-dialog.ui:337
-msgid "Exposure Time:"
-msgstr "Время экспозиции:"
-
-#: data/eog-image-properties-dialog.ui:353
-msgid "Focal Length:"
-msgstr "Фокусное расстояние:"
-
-#: data/eog-image-properties-dialog.ui:369
-msgid "Flash:"
-msgstr "Вспышка:"
-
-#: data/eog-image-properties-dialog.ui:385
-msgid "ISO Speed Rating:"
-msgstr "Чувствительность ISO:"
-
-#: data/eog-image-properties-dialog.ui:401
-msgid "Metering Mode:"
-msgstr "Режим замера экспозиции:"
-
-#: data/eog-image-properties-dialog.ui:417
-msgid "Camera Model:"
-msgstr "Модель камеры:"
-
-#: data/eog-image-properties-dialog.ui:434
-msgid "Date/Time:"
-msgstr "Дата/время:"
-
-#: data/eog-image-properties-dialog.ui:464
-msgid "Description:"
-msgstr "Описание:"
-
-#: data/eog-image-properties-dialog.ui:480
-msgid "Location:"
-msgstr "Местоположение:"
-
-#: data/eog-image-properties-dialog.ui:496
-msgid "Keywords:"
-msgstr "Ключевые слова:"
-
-#: data/eog-image-properties-dialog.ui:512
-msgid "Author:"
-msgstr "Автор:"
-
-#: data/eog-image-properties-dialog.ui:528
-msgid "Copyright:"
-msgstr "Авторские права:"
-
-#: data/eog-image-properties-dialog.ui:807
-#: data/eog-image-properties-dialog.ui:856
+#: data/eog-details-dialog.ui:9
 msgid "Details"
 msgstr "Подробности"
 
-#: data/eog-image-properties-dialog.ui:832
-msgid "Metadata"
-msgstr "Метаданные"
+#: data/eog-details-dialog.ui:46
+msgid "Not Available"
+msgstr "Недоступно"
 
 #: data/eog-multiple-save-as-dialog.ui:16
 msgid "Save As"
 msgstr "Сохранить как"
 
-#: data/eog-multiple-save-as-dialog.ui:32
-#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:123
-#: src/eog-file-chooser.c:456 src/eog-file-chooser.c:464
-#: src/eog-file-chooser.c:472 src/eog-window.c:3283 src/eog-window.c:3286
-#: src/eog-window.c:3539
-msgid "_Cancel"
-msgstr "О_тмена"
-
-#: data/eog-multiple-save-as-dialog.ui:46
-#: src/eog-close-confirmation-dialog.c:184
-msgid "Save _As"
-msgstr "Сохранить _как"
-
-#: data/eog-multiple-save-as-dialog.ui:102
+#: data/eog-multiple-save-as-dialog.ui:56
 msgid "<b>%f:</b> original filename"
 msgstr "<b>%f:</b> исходное имя файла"
 
-#: data/eog-multiple-save-as-dialog.ui:120
+#: data/eog-multiple-save-as-dialog.ui:74
 msgid "<b>%n:</b> counter"
 msgstr "<b>%n:</b> счётчик"
 
-#: data/eog-multiple-save-as-dialog.ui:146
+#: data/eog-multiple-save-as-dialog.ui:100
 msgid "_Filename format:"
 msgstr "_Формат имени файла:"
 
-#: data/eog-multiple-save-as-dialog.ui:162
+#: data/eog-multiple-save-as-dialog.ui:116
 msgid "_Destination folder:"
 msgstr "_Папка назначения:"
 
-#: data/eog-multiple-save-as-dialog.ui:179
+#: data/eog-multiple-save-as-dialog.ui:133
 msgid "Choose a folder"
-msgstr "Выбрать каталог"
+msgstr "Выбрать папку"
 
-#: data/eog-multiple-save-as-dialog.ui:226
+#: data/eog-multiple-save-as-dialog.ui:178
 msgid "File Path Specifications"
 msgstr "Спецификации пути файла"
 
-#: data/eog-multiple-save-as-dialog.ui:268
+#: data/eog-multiple-save-as-dialog.ui:216
 msgid "_Start counter at:"
 msgstr "_Начальное значение счётчика:"
 
-#: data/eog-multiple-save-as-dialog.ui:301
+#: data/eog-multiple-save-as-dialog.ui:249
 msgid "_Replace spaces with underscores"
 msgstr "_Заменять пробелы на подчёркивания"
 
-#: data/eog-multiple-save-as-dialog.ui:324
+#: data/eog-multiple-save-as-dialog.ui:270
 msgid "Options"
 msgstr "Параметры"
 
-#: data/eog-multiple-save-as-dialog.ui:361
+#: data/eog-multiple-save-as-dialog.ui:303
 msgid "Rename from:"
 msgstr "Переименовать из:"
 
-#: data/eog-multiple-save-as-dialog.ui:375
+#: data/eog-multiple-save-as-dialog.ui:317
 msgid "To:"
 msgstr "В:"
 
-#: data/eog-multiple-save-as-dialog.ui:424
+#: data/eog-multiple-save-as-dialog.ui:364
 msgid "File Name Preview"
 msgstr "Просмотр имени файла"
+
+#: data/eog-multiple-save-as-dialog.ui:388
+#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:123
+#: src/eog-file-chooser.c:467 src/eog-file-chooser.c:475
+#: src/eog-file-chooser.c:483 src/eog-window.c:3326 src/eog-window.c:3329
+#: src/eog-window.c:3561
+msgid "_Cancel"
+msgstr "О_тмена"
+
+#: data/eog-multiple-save-as-dialog.ui:397
+#: src/eog-close-confirmation-dialog.c:184
+msgid "Save _As"
+msgstr "Сохранить _как"
 
 #: data/eog-preferences-dialog.ui:15
 msgid "Preferences"
@@ -334,68 +233,98 @@ msgstr "Фон"
 msgid "As custom color:"
 msgstr "Выбранным цветом:"
 
-#: data/eog-preferences-dialog.ui:192 data/org.gnome.eog.gschema.xml.in:16
+#: data/eog-preferences-dialog.ui:192 data/eog-preferences-dialog.ui:196
+#: data/org.gnome.eog.gschema.xml.in:16
 msgid "Background Color"
 msgstr "Цвет фона"
 
-#: data/eog-preferences-dialog.ui:228
+#: data/eog-preferences-dialog.ui:233
 msgid "Transparent Parts"
 msgstr "Прозрачные области"
 
-#: data/eog-preferences-dialog.ui:252
+#: data/eog-preferences-dialog.ui:257
 msgid "As check _pattern"
 msgstr "В виде клетчатого _поля"
 
-#: data/eog-preferences-dialog.ui:273
+#: data/eog-preferences-dialog.ui:278
 msgid "As custom c_olor:"
 msgstr "Выбранным _цветом:"
 
-#: data/eog-preferences-dialog.ui:293
+#: data/eog-preferences-dialog.ui:298 data/eog-preferences-dialog.ui:302
 msgid "Color for Transparent Areas"
 msgstr "Цвет для прозрачных областей"
 
-#: data/eog-preferences-dialog.ui:311
+#: data/eog-preferences-dialog.ui:321
 msgid "As _background"
 msgstr "Как _фон"
 
-#: data/eog-preferences-dialog.ui:347
+#: data/eog-preferences-dialog.ui:357
 msgid "Image View"
 msgstr "Просмотр изображения"
 
-#: data/eog-preferences-dialog.ui:371
+#: data/eog-preferences-dialog.ui:381
 msgid "Image Zoom"
 msgstr "Масштабирование изображения"
 
-#: data/eog-preferences-dialog.ui:389
+#: data/eog-preferences-dialog.ui:399
 msgid "E_xpand images to fit screen"
 msgstr "Увеличивать изображения до размера _экрана"
 
-#: data/eog-preferences-dialog.ui:409
+#: data/eog-preferences-dialog.ui:419
 msgid "Sequence"
 msgstr "Последовательность"
 
-#. I18N: This sentence will be displayed above a horizonzal scale to select a number of seconds in eog's preferences dialog.
-#: data/eog-preferences-dialog.ui:441
+#. I18N: This sentence will be displayed above a horizontal scale to select a number of seconds in eog's preferences dialog.
+#: data/eog-preferences-dialog.ui:451
 msgid "_Time between images:"
 msgstr "_Пауза между изображениями:"
 
-#: data/eog-preferences-dialog.ui:482
+#: data/eog-preferences-dialog.ui:493
 msgid "_Loop sequence"
 msgstr "За_циклить последовательность"
 
-#: data/eog-preferences-dialog.ui:520
+#: data/eog-preferences-dialog.ui:531
 msgid "Slideshow"
 msgstr "Слайд-шоу"
 
-#: data/eog-preferences-dialog.ui:554
+#: data/eog-preferences-dialog.ui:565
 msgid "Plugins"
 msgstr "Модули"
+
+#: data/eog-remote-presenter.ui:107 data/metadata-sidebar.ui:54
+msgid "Type"
+msgstr "Тип"
+
+#: data/eog-remote-presenter.ui:124
+msgid "Name"
+msgstr "Имя"
+
+#: data/eog-remote-presenter.ui:141 data/metadata-sidebar.ui:36
+#: src/eog-print-image-setup.c:1232
+msgid "Size"
+msgstr "Размер"
+
+#: data/eog-remote-presenter.ui:158
+msgid "Bytes"
+msgstr "Байты"
+
+#: data/eog-remote-presenter.ui:175 data/metadata-sidebar.ui:92
+msgid "Folder"
+msgstr "Папка"
+
+#: data/eog-remote-presenter.ui:194
+msgid "Show the folder which contains this file in the file manager"
+msgstr "Показать папку, в которой содержится этот файл, в менеджере файлов"
+
+#: data/eog-remote-presenter.ui:217
+msgid "Presenter"
+msgstr "Презентер"
 
 #: data/eog-zoom-entry.ui:23 data/fullscreen-toolbar.ui:98
 msgid "Shrink the image"
 msgstr "Уменьшить изображение"
 
-#: data/eog-zoom-entry.ui:59 data/fullscreen-toolbar.ui:83
+#: data/eog-zoom-entry.ui:63 data/fullscreen-toolbar.ui:83
 msgid "Enlarge the image"
 msgstr "Увеличить изображение"
 
@@ -407,7 +336,7 @@ msgstr "Перейти к первому изображению в галере�
 msgid "_First Image"
 msgstr "П_ервое изображение"
 
-#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2342
+#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2111
 msgid "Go to the previous image of the gallery"
 msgstr "Перейти к предыдущему изображению в галерее"
 
@@ -415,7 +344,7 @@ msgstr "Перейти к предыдущему изображению в га�
 msgid "_Previous Image"
 msgstr "_Предыдущее изображение"
 
-#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2330
+#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2099
 msgid "Go to the next image of the gallery"
 msgstr "Перейти к следующему изображению в галерее"
 
@@ -455,7 +384,7 @@ msgstr "Подогнать размер изображения под разме
 msgid "_Best Fit"
 msgstr "Наилучшая подгонка"
 
-#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2357
+#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2126
 msgid "Rotate the image 90 degrees to the left"
 msgstr "Повернуть изображение на 90 градусов против часовой стрелки"
 
@@ -463,7 +392,7 @@ msgstr "Повернуть изображение на 90 градусов пр�
 msgid "Rotate Counter_clockwise"
 msgstr "Повернуть против часовой _стрелки"
 
-#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2368
+#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2137
 msgid "Rotate the image 90 degrees to the right"
 msgstr "Повернуть изображение на 90 градусов по часовой стрелке"
 
@@ -533,8 +462,8 @@ msgstr "Установить изображение как фон рабочег
 
 #: data/help-overlay.ui:68
 msgctxt "shortcut window"
-msgid "Show image properties dialog"
-msgstr "Показать диалоговое окно свойств изображения"
+msgid "Show image properties in sidebar"
+msgstr "Показать свойства изображения в боковой панели"
 
 #: data/help-overlay.ui:75
 msgctxt "shortcut window"
@@ -546,148 +475,215 @@ msgctxt "shortcut window"
 msgid "Open the application manual"
 msgstr "Открыть справку приложения"
 
-#: data/help-overlay.ui:90
+#: data/help-overlay.ui:89
+msgctxt "shortcut window"
+msgid "Show/Hide the application menu"
+msgstr "Показать/скрыть меню приложения"
+
+#: data/help-overlay.ui:96
+msgctxt "shortcut window"
+msgid "Keyboard shortcuts"
+msgstr "Комбинации клавиш"
+
+#: data/help-overlay.ui:104
 msgctxt "shortcut window"
 msgid "Zoom"
 msgstr "Масштаб"
 
-#: data/help-overlay.ui:94 data/help-overlay.ui:109
+#: data/help-overlay.ui:108 data/help-overlay.ui:123
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Увеличить"
 
-#: data/help-overlay.ui:101 data/help-overlay.ui:116
+#: data/help-overlay.ui:115 data/help-overlay.ui:130
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Уменьшить"
 
-#: data/help-overlay.ui:123
+#: data/help-overlay.ui:137
 msgctxt "shortcut window"
 msgid "Actual size"
 msgstr "Реальный размер"
 
-#: data/help-overlay.ui:130
+#: data/help-overlay.ui:144
 msgctxt "shortcut window"
 msgid "Best fit"
 msgstr "Наиболее подходящий размер"
 
-#: data/help-overlay.ui:138
+#: data/help-overlay.ui:152
 msgctxt "shortcut window"
 msgid "Browsing Images"
 msgstr "Просмотр изображений"
 
-#: data/help-overlay.ui:142 data/help-overlay.ui:149 data/help-overlay.ui:157
-msgctxt "shortcut window"
-msgid "Go to the previous image in the folder"
-msgstr "Перейти к предыдущему изображению в папке"
-
-#: data/help-overlay.ui:164
+#: data/help-overlay.ui:157 data/help-overlay.ui:165 data/help-overlay.ui:206
+#: data/help-overlay.ui:214
 msgctxt "shortcut window"
 msgid "Go to the next image in the folder"
 msgstr "Перейти к следующему изображению в папке"
 
-#: data/help-overlay.ui:171
+#: data/help-overlay.ui:173 data/help-overlay.ui:181 data/help-overlay.ui:190
+#: data/help-overlay.ui:198
+msgctxt "shortcut window"
+msgid "Go to the previous image in the folder"
+msgstr "Перейти к предыдущему изображению в папке"
+
+#: data/help-overlay.ui:221
 msgctxt "shortcut window"
 msgid "Go to the first image in the folder"
 msgstr "Перейти к первому изображению в папке"
 
-#: data/help-overlay.ui:178
+#: data/help-overlay.ui:228
 msgctxt "shortcut window"
 msgid "Go to the last image in the folder"
 msgstr "Перейти к последнему изображению в папке"
 
-#: data/help-overlay.ui:185
+#: data/help-overlay.ui:235
 msgctxt "shortcut window"
 msgid "Go to a random image in the folder"
 msgstr "Перейти к случайному изображению в папке"
 
-#: data/help-overlay.ui:192
+#: data/help-overlay.ui:242
+msgctxt "shortcut window"
+msgid "Show presenter with separate controls"
+msgstr "Показать презентер с отдельными элементами управления"
+
+#: data/help-overlay.ui:249
 msgctxt "shortcut window"
 msgid "Show/Hide the image gallery"
 msgstr "Показать/скрыть галерею изображений"
 
-#: data/help-overlay.ui:200
+#: data/help-overlay.ui:257
 msgctxt "shortcut window"
 msgid "Rotation"
 msgstr "Вращение"
 
-#: data/help-overlay.ui:204 data/help-overlay.ui:219
+#: data/help-overlay.ui:261 data/help-overlay.ui:276
 msgctxt "shortcut window"
 msgid "Rotate clockwise"
 msgstr "Повернуть по часовой стрелке"
 
-#: data/help-overlay.ui:211 data/help-overlay.ui:226
+#: data/help-overlay.ui:268 data/help-overlay.ui:283
 msgctxt "shortcut window"
 msgid "Rotate counterclockwise"
 msgstr "Повернуть против часовой стрелки"
 
-#: data/help-overlay.ui:234
+#: data/help-overlay.ui:291
 msgctxt "shortcut window"
 msgid "Fullscreen"
 msgstr "Полноэкранный режим"
 
-#: data/help-overlay.ui:239
+#: data/help-overlay.ui:296
 msgctxt "shortcut window"
 msgid "Enter/Leave fullscreen"
 msgstr "Войти/Покинуть полноэкранный режим"
 
-#: data/help-overlay.ui:246
+#: data/help-overlay.ui:303
 msgctxt "shortcut window"
 msgid "Start/Stop slideshow"
 msgstr "Запустить/Остановить слайд-шоу"
 
-#: data/help-overlay.ui:253
+#: data/help-overlay.ui:310
 msgctxt "shortcut window"
 msgid "Pause slideshow"
 msgstr "Приостановить слайд-шоу"
 
-#: data/metadata-sidebar.ui:29 src/eog-print-image-setup.c:968
-msgid "Size"
-msgstr "Размер"
+#: data/help-overlay.ui:318
+msgctxt "shortcut window"
+msgid "Common"
+msgstr "Общие"
 
-#: data/metadata-sidebar.ui:46
-msgid "Type"
-msgstr "Тип"
+#: data/help-overlay.ui:323
+msgctxt "shortcut window"
+msgid "Copy to clipboard"
+msgstr "Копировать в буфер обмена"
 
-#: data/metadata-sidebar.ui:63
+#: data/help-overlay.ui:330
+msgctxt "shortcut window"
+msgid "Undo"
+msgstr "Отменить"
+
+#: data/help-overlay.ui:337
+msgctxt "shortcut window"
+msgid "Move to Trash"
+msgstr "Переместить в корзину"
+
+#: data/help-overlay.ui:344
+msgctxt "shortcut window"
+msgid "Delete image permanently"
+msgstr "Удалить изображение навсегда"
+
+#: data/help-overlay.ui:352
+msgctxt "shortcut window"
+msgid "Scrolling"
+msgstr "Прокрутка"
+
+#: data/help-overlay.ui:357
+msgctxt "shortcut window"
+msgid "Scroll left in a large image"
+msgstr "Прокрутка влево на большом изображении"
+
+#: data/help-overlay.ui:364
+msgctxt "shortcut window"
+msgid "Scroll right in a large image"
+msgstr "Прокрутка вправо на большом изображении"
+
+#: data/help-overlay.ui:371
+msgctxt "shortcut window"
+msgid "Scroll up in a large image"
+msgstr "Прокрутка вверх на большом изображении"
+
+#: data/help-overlay.ui:378
+msgctxt "shortcut window"
+msgid "Scroll down in a large image"
+msgstr "Прокрутите вниз на большом изображении"
+
+#: data/metadata-sidebar.ui:72
 msgid "File Size"
 msgstr "Размер файла"
 
-#: data/metadata-sidebar.ui:82
-msgid "Folder"
-msgstr "Папка"
-
-#: data/metadata-sidebar.ui:99
+#: data/metadata-sidebar.ui:110
 msgid "Aperture"
 msgstr "Апертура"
 
-#: data/metadata-sidebar.ui:116
+#: data/metadata-sidebar.ui:128
 msgid "Exposure"
 msgstr "Экспозиция"
 
-#: data/metadata-sidebar.ui:133
+#: data/metadata-sidebar.ui:146
 msgid "ISO"
 msgstr "ISO"
 
-#: data/metadata-sidebar.ui:151
+#: data/metadata-sidebar.ui:165
 msgid "Metering"
 msgstr "Замер экспозиции"
 
-#: data/metadata-sidebar.ui:169 src/eog-metadata-details.c:65
+#: data/metadata-sidebar.ui:184 src/eog-metadata-details.c:65
 msgid "Camera"
 msgstr "Камера"
 
-#: data/metadata-sidebar.ui:187
+#: data/metadata-sidebar.ui:203
 msgid "Date"
 msgstr "Дата"
 
-#: data/metadata-sidebar.ui:204
+#: data/metadata-sidebar.ui:221
 msgid "Time"
 msgstr "Время"
 
-#: data/metadata-sidebar.ui:380
+#: data/metadata-sidebar.ui:398
 msgid "Focal Length"
 msgstr "Фокусное расстояние"
+
+#: data/metadata-sidebar.ui:435
+msgid "Show Details"
+msgstr "Показать подробности"
+
+#. Extra keywords that can be used to search for eog in GNOME Shell and Unity
+#. TRANSLATORS: Search terms to find this application.
+#. Do NOT translate or localize the semicolons!
+#. The list MUST also end with a semicolon!
+#: data/org.gnome.eog.desktop.in.in:24
+msgid "Picture;Slideshow;Graphics;"
+msgstr "Изображение;Слайд-шоу;Графика;"
 
 #: data/org.gnome.eog.gschema.xml.in:11
 msgid "Automatic orientation"
@@ -707,8 +703,8 @@ msgid ""
 "theme instead."
 msgstr ""
 "Цвет, использующийся для заливки области вне изображения. Если ключ use-"
-"background-color не установлен, цвет будет определён из используемой темы GTK"
-"+."
+"background-color не установлен, цвет будет определён из используемой темы "
+"GTK+."
 
 #: data/org.gnome.eog.gschema.xml.in:21
 msgid "Interpolate Image"
@@ -899,30 +895,11 @@ msgstr ""
 "неактивна, или папка пользователя не задана, будет показан текущий рабочий "
 "каталог."
 
-#: data/org.gnome.eog.gschema.xml.in:113
-msgid ""
-"Whether the metadata list in the properties dialog should have its own page."
-msgstr ""
-"Отображать ли список метаданных на отдельной вкладке в диалоговом окне "
-"свойств."
-
-#: data/org.gnome.eog.gschema.xml.in:114
-msgid ""
-"If activated, the detailed metadata list in the properties dialog will be "
-"moved to its own page in the dialog. This should make the dialog more usable "
-"on smaller screens, e.g. as used by netbooks. If disabled, the widget will "
-"be embedded on the “Metadata” page."
-msgstr ""
-"Если функция активирована, подробный список метаданных в диалоговом окне "
-"свойств будет помещён в отдельную страницу в диалоговом окне. Это удобно при "
-"просмотре диалогового окна на малых экранах таких устройств, как нетбуки. "
-"Если функция отключена, виджет будет встроен в страницу «Метаданные»."
-
-#: data/org.gnome.eog.gschema.xml.in:120
+#: data/org.gnome.eog.gschema.xml.in:115
 msgid "Active plugins"
 msgstr "Активные модули"
 
-#: data/org.gnome.eog.gschema.xml.in:121
+#: data/org.gnome.eog.gschema.xml.in:116
 msgid ""
 "List of active plugins. It doesn’t contain the “Location” of the active "
 "plugins. See the .eog-plugin file for obtaining the “Location” of a given "
@@ -932,26 +909,26 @@ msgstr ""
 "расположении можно узнать из файла .eog-plugin."
 
 #: data/popup-menus.ui:6
-msgid "Open _with"
-msgstr "Открыть _с помощью"
+msgid "Open _With…"
+msgstr "Открыть _с помощью…"
 
-#: data/popup-menus.ui:29
+#: data/popup-menus.ui:28
 msgid "_Copy"
 msgstr "_Копировать"
 
-#: data/popup-menus.ui:35 src/eog-window.c:3542
+#: data/popup-menus.ui:34 src/eog-window.c:3564
 msgid "Move to _Trash"
 msgstr "Переместить в _корзину"
 
-#: data/popup-menus.ui:41
+#: data/popup-menus.ui:40
 msgid "Prope_rties"
 msgstr "С_войства"
 
-#: data/popup-menus.ui:49
+#: data/popup-menus.ui:48
 msgid "Show Containing _Folder"
 msgstr "Показать содержащую папку"
 
-#: data/popup-menus.ui:57
+#: data/popup-menus.ui:56
 msgid "_Best fit"
 msgstr "_Наиболее подходящий размер"
 
@@ -1024,13 +1001,13 @@ msgstr "Выберите изображения для сохранения:"
 msgid "If you don’t save, all your changes will be lost."
 msgstr "Если вы не сохраните, все изменения будут безвозвратно утеряны."
 
-#: src/eog-error-message-area.c:128 src/eog-window.c:932
+#: src/eog-error-message-area.c:128 src/eog-window.c:935
 msgid "_Reload"
 msgstr "_Перезагрузить"
 
 #: src/eog-error-message-area.c:137
 msgid "Open with _Document Viewer"
-msgstr "Открыть с помощью просмотрщика _документов"
+msgstr "Открыть с помощью приложения Просмотр _документов"
 
 #: src/eog-error-message-area.c:219
 #, c-format
@@ -1057,9 +1034,9 @@ msgid ""
 "page.\n"
 "Do you want to open the image with the Document Viewer to see all pages?"
 msgstr ""
-"Данное изображение содержит несколько страниц. Программа Просмотр "
-"изображений отображает только первую страницу.\n"
-"Открыть изображение в программе Просмотр документов, чтобы просмотреть все "
+"Данное изображение содержит несколько страниц. Просмотр изображений "
+"отображает только первую страницу.\n"
+"Открыть изображение в приложении Просмотр документов, чтобы просмотреть все "
 "страницы?"
 
 #: src/eog-error-message-area.c:355
@@ -1068,9 +1045,9 @@ msgid ""
 "page.\n"
 "You may want to install the Document Viewer to see all pages."
 msgstr ""
-"Данное изображение содержит несколько страниц. Программа Просмотр "
-"изображений отображает только первую страницу.\n"
-"Для просмотра всех страниц нужно установить программу Просмотр документов."
+"Данное изображение содержит несколько страниц. Просмотр изображений "
+"отображает только первую страницу.\n"
+"Для просмотра всех страниц нужно установить приложение Просмотр документов."
 
 #. TRANSLATORS: This is the actual focal length used when
 #. the image was taken.
@@ -1087,92 +1064,83 @@ msgstr "%.1f (объектив)"
 msgid "%.1f (35mm film)"
 msgstr "%.1f (эквивалент в 35 мм)"
 
-#: src/eog-file-chooser.c:119
+#: src/eog-file-chooser.c:120
 msgid "File format is unknown or unsupported"
 msgstr "Формат файла неизвестен или не поддерживается"
 
-#: src/eog-file-chooser.c:124
+#: src/eog-file-chooser.c:125
 msgid ""
 "Image Viewer could not determine a supported writable file format based on "
 "the filename."
 msgstr ""
-"Программе просмотра изображений не удалось определить записываемый формат "
+"Приложению просмотра изображений не удалось определить записываемый формат "
 "файла, основываясь на имени файла."
 
-#: src/eog-file-chooser.c:125
+#: src/eog-file-chooser.c:126
 msgid "Please try a different file extension like .png or .jpg."
 msgstr "Попробуйте использовать другое расширение, вроде .png или .jpg."
 
 #. Filter name: First description then file extension, eg. "The PNG-Format (*.png)".
-#: src/eog-file-chooser.c:160
+#: src/eog-file-chooser.c:161
 #, c-format
 msgid "%s (*.%s)"
 msgstr "%s (*.%s)"
 
-#: src/eog-file-chooser.c:212
+#: src/eog-file-chooser.c:213
 msgid "All files"
 msgstr "Все файлы"
 
-#: src/eog-file-chooser.c:217
+#: src/eog-file-chooser.c:218
 msgid "Supported image files"
 msgstr "Поддерживаемые форматы изображений"
 
-#. Pixel size of image: width x height in pixel
-#: src/eog-file-chooser.c:289 src/eog-properties-dialog.c:165
-#: src/eog-properties-dialog.c:167 src/eog-thumb-view.c:515
-msgid "pixel"
-msgid_plural "pixels"
-msgstr[0] "пиксел"
-msgstr[1] "пиксела"
-msgstr[2] "пикселов"
-
-#: src/eog-file-chooser.c:457 src/eog-file-chooser.c:473
+#: src/eog-file-chooser.c:468 src/eog-file-chooser.c:484
 msgid "_Open"
 msgstr "_Открыть"
 
-#: src/eog-file-chooser.c:459
+#: src/eog-file-chooser.c:470
 msgid "Open Image"
 msgstr "Открыть изображение"
 
-#: src/eog-file-chooser.c:467
+#: src/eog-file-chooser.c:478
 msgid "Save Image"
 msgstr "Сохранить изображение"
 
-#: src/eog-file-chooser.c:475
+#: src/eog-file-chooser.c:486
 msgid "Open Folder"
 msgstr "Открыть папку"
 
-#: src/eog-image.c:566
+#: src/eog-image.c:570
 #, c-format
 msgid "Transformation on unloaded image."
 msgstr "Преобразование незагруженного изображения."
 
-#: src/eog-image.c:594
+#: src/eog-image.c:598
 #, c-format
 msgid "Transformation failed."
 msgstr "Не удалось выполнить преобразование."
 
-#: src/eog-image.c:1075
+#: src/eog-image.c:1139
 #, c-format
 msgid "EXIF not supported for this file format."
 msgstr "EXIF не поддерживается для этого формата файлов."
 
-#: src/eog-image.c:1225
+#: src/eog-image.c:1281
 #, c-format
 msgid "Image loading failed."
 msgstr "Не удалось загрузить изображение."
 
-#: src/eog-image.c:1806 src/eog-image.c:1926
+#: src/eog-image.c:1870 src/eog-image.c:1990
 #, c-format
 msgid "No image loaded."
 msgstr "Изображение не загружено."
 
-#: src/eog-image.c:1814 src/eog-image.c:1935
+#: src/eog-image.c:1878 src/eog-image.c:1999
 #, c-format
 msgid "You do not have the permissions necessary to save the file."
 msgstr "Недостаточно прав для сохранения файла."
 
-#: src/eog-image.c:1824 src/eog-image.c:1946
+#: src/eog-image.c:1888 src/eog-image.c:2010
 #, c-format
 msgid "Temporary file creation failed."
 msgstr "Не удалось создать временный файл."
@@ -1247,24 +1215,16 @@ msgstr "Запад"
 msgid "South"
 msgstr "Юг"
 
-#: src/eog-metadata-sidebar.c:144
-#, c-format
-msgid "%i × %i pixel"
-msgid_plural "%i × %i pixels"
-msgstr[0] "%i × %i пиксел"
-msgstr[1] "%i × %i пиксела"
-msgstr[2] "%i × %i пикселов"
-
-#: src/eog-metadata-sidebar.c:155 src/eog-properties-dialog.c:182
+#: src/eog-metadata-sidebar.c:158 src/eog-remote-presenter.c:357
 msgid "Unknown"
 msgstr "Неизвестно"
 
 # time fix
-#: src/eog-metadata-sidebar.c:219
+#: src/eog-metadata-sidebar.c:225
 msgid "%a, %d %B %Y"
 msgstr "%A, %d %b. %Y"
 
-#: src/eog-metadata-sidebar.c:223
+#: src/eog-metadata-sidebar.c:229
 #, c-format
 msgid "%X"
 msgstr "%X"
@@ -1281,97 +1241,97 @@ msgstr[2] "%lu секунд"
 msgid "Image Settings"
 msgstr "Параметры изображения"
 
-#: src/eog-print-image-setup.c:896
+#: src/eog-print-image-setup.c:1160
 msgid "Image"
 msgstr "Изображение"
 
-#: src/eog-print-image-setup.c:897
+#: src/eog-print-image-setup.c:1161
 msgid "The image whose printing properties will be set up"
 msgstr "Изображение, для которого будут настроены свойства печати"
 
-#: src/eog-print-image-setup.c:903
+#: src/eog-print-image-setup.c:1167
 msgid "Page Setup"
 msgstr "Параметры страницы"
 
-#: src/eog-print-image-setup.c:904
+#: src/eog-print-image-setup.c:1168
 msgid "The information for the page where the image will be printed"
 msgstr "Информация о странице, на которой будет напечатано изображение"
 
-#: src/eog-print-image-setup.c:930
+#: src/eog-print-image-setup.c:1194
 msgid "Position"
 msgstr "Положение"
 
-#: src/eog-print-image-setup.c:934
+#: src/eog-print-image-setup.c:1198
 msgid "_Left:"
 msgstr "С_лева:"
 
-#: src/eog-print-image-setup.c:936
+#: src/eog-print-image-setup.c:1200
 msgid "_Right:"
 msgstr "С_права:"
 
-#: src/eog-print-image-setup.c:937
+#: src/eog-print-image-setup.c:1201
 msgid "_Top:"
 msgstr "С_верху:"
 
-#: src/eog-print-image-setup.c:938
+#: src/eog-print-image-setup.c:1202
 msgid "_Bottom:"
 msgstr "С_низу:"
 
-#: src/eog-print-image-setup.c:941
+#: src/eog-print-image-setup.c:1205
 msgid "C_enter:"
 msgstr "_Центрировать:"
 
-#: src/eog-print-image-setup.c:946
+#: src/eog-print-image-setup.c:1210
 msgid "None"
 msgstr "Нет"
 
-#: src/eog-print-image-setup.c:948
+#: src/eog-print-image-setup.c:1212
 msgid "Horizontal"
 msgstr "Горизонтально"
 
-#: src/eog-print-image-setup.c:950
+#: src/eog-print-image-setup.c:1214
 msgid "Vertical"
 msgstr "Вертикально"
 
-#: src/eog-print-image-setup.c:952
+#: src/eog-print-image-setup.c:1216
 msgid "Both"
 msgstr "Горизонтально и вертикально"
 
-#: src/eog-print-image-setup.c:971
+#: src/eog-print-image-setup.c:1235
 msgid "_Width:"
 msgstr "_Ширина:"
 
-#: src/eog-print-image-setup.c:973
+#: src/eog-print-image-setup.c:1237
 msgid "_Height:"
 msgstr "_Высота:"
 
-#: src/eog-print-image-setup.c:976
+#: src/eog-print-image-setup.c:1240
 msgid "_Scaling:"
 msgstr "_Масштаб:"
 
-#: src/eog-print-image-setup.c:987
+#: src/eog-print-image-setup.c:1251
 msgid "_Unit:"
 msgstr "_Единица:"
 
-#: src/eog-print-image-setup.c:992
+#: src/eog-print-image-setup.c:1256
 msgid "Millimeters"
 msgstr "Миллиметры"
 
-#: src/eog-print-image-setup.c:994
+#: src/eog-print-image-setup.c:1258
 msgid "Inches"
 msgstr "Дюймы"
 
-#: src/eog-print-image-setup.c:1023
+#: src/eog-print-image-setup.c:1287
 msgid "Preview"
 msgstr "Просмотр печати"
-
-#: src/eog-properties-dialog.c:776
-msgid "Show the folder which contains this file in the file manager"
-msgstr "Показать папку, в которой содержится этот файл, в менеджере файлов"
 
 #: src/eog-save-as-dialog-helper.c:162
 msgid "as is"
 msgstr "как есть"
+
+#: src/eog-sidebar.c:438
+msgid "Hide sidebar"
+msgstr "Скрыть боковую панель"
 
 #. Translators: This string is displayed in the statusbar.
 #. * The first token is the image number, the second is total image
@@ -1388,7 +1348,7 @@ msgstr "как есть"
 msgid "%d / %d"
 msgstr "%d / %d"
 
-#: src/eog-thumb-view.c:543
+#: src/eog-thumb-view.c:553
 msgid "Taken on"
 msgstr "Снято"
 
@@ -1397,13 +1357,21 @@ msgstr "Снято"
 msgid "At least two file names are equal."
 msgstr "Как минимум два имени файла совпадают."
 
-#: src/eog-util.c:68
+#: src/eog-util.c:72
 msgid "Could not display help for Image Viewer"
 msgstr "Не удалось открыть справку для приложения просмотра изображений"
 
-#: src/eog-util.c:116
+#: src/eog-util.c:120
 msgid " (invalid Unicode)"
 msgstr " (некорректные символы Юникод)"
+
+#: src/eog-util.c:515
+#, c-format
+msgid "%i × %i pixel"
+msgid_plural "%i × %i pixels"
+msgstr[0] "%i × %i пиксел"
+msgstr[1] "%i × %i пиксела"
+msgstr[2] "%i × %i пикселов"
 
 #. Translators: This is the string displayed in the statusbar
 #. * The tokens are from left to right:
@@ -1411,7 +1379,7 @@ msgstr " (некорректные символы Юникод)"
 #. * - image height
 #. * - image size in bytes
 #. * - zoom in percent
-#: src/eog-window.c:547
+#: src/eog-window.c:546
 #, c-format
 msgid "%i × %i pixel  %s    %i%%"
 msgid_plural "%i × %i pixels  %s    %i%%"
@@ -1419,43 +1387,41 @@ msgstr[0] "%i × %i пиксел  %s    %i%%"
 msgstr[1] "%i × %i пиксела  %s    %i%%"
 msgstr[2] "%i × %i пикселов  %s    %i%%"
 
-#: src/eog-window.c:934 src/eog-window.c:2677
+#: src/eog-window.c:937 src/eog-window.c:2722
 msgctxt "MessageArea"
 msgid "Hi_de"
 msgstr "С_крыть"
 
-#. The newline character is currently necessary due to a problem
-#. * with the automatic line break.
-#: src/eog-window.c:944
+#: src/eog-window.c:945
 #, c-format
 msgid ""
-"The image “%s” has been modified by an external application.\n"
-"Would you like to reload it?"
+"The image “%s” has been modified by an external application. Would you like "
+"to reload it?"
 msgstr ""
-"Изображение «%s» было изменено внешним приложением.\n"
-"Хотите перезагрузить его?"
+"Изображение «%s» было изменено внешним приложением. Не хотите ли вы "
+"перезагрузить его?"
 
 #. Translators: This string is displayed in the statusbar
 #. * while saving images. The tokens are from left to right:
 #. * - the original filename
 #. * - the current image's position in the queue
 #. * - the total number of images queued for saving
-#: src/eog-window.c:1218
+#: src/eog-window.c:1199
 #, c-format
 msgid "Saving image “%s” (%u/%u)"
 msgstr "Сохранение изображения «%s» (%u/%u)"
 
-#: src/eog-window.c:1642
+#: src/eog-window.c:1627
 #, c-format
 msgid "Opening image “%s”"
 msgstr "Открытие изображения «%s»"
 
 #. L10N: This the reason why the screensaver is inhibited.
-#: src/eog-window.c:2028
+#: src/eog-window.c:2027
 msgid "Viewing a slideshow"
 msgstr "Просмотр слайд-шоу"
 
-#: src/eog-window.c:2247
+#: src/eog-window.c:2248
 #, c-format
 msgid ""
 "Error printing file:\n"
@@ -1464,30 +1430,28 @@ msgstr ""
 "Ошибка при печати файла:\n"
 "%s"
 
-#: src/eog-window.c:2626 src/eog-window.c:2641
+#: src/eog-window.c:2670 src/eog-window.c:2685
 msgid "Error launching System Settings: "
 msgstr "Ошибка запуска параметров системы: "
 
-#: src/eog-window.c:2675
+#: src/eog-window.c:2720
 msgid "_Open Background Preferences"
 msgstr "О_ткрыть параметры фона"
 
-#. The newline character is currently necessary due to a problem
-#. * with the automatic line break.
-#: src/eog-window.c:2691
+#: src/eog-window.c:2734
 #, c-format
 msgid ""
-"The image “%s” has been set as Desktop Background.\n"
-"Would you like to modify its appearance?"
+"The image “%s” has been set as Desktop Background. Would you like to modify "
+"its appearance?"
 msgstr ""
-"Изображение «%s» установлено в качестве фона рабочего стола.\n"
-"Изменить его внешний вид?"
+"Изображение «%s» было установлено в качестве фона рабочего стола. Вы хотите "
+"изменить его внешний вид?"
 
-#: src/eog-window.c:3181
+#: src/eog-window.c:3221
 msgid "Saving image locally…"
 msgstr "Сохранение изображения на диск…"
 
-#: src/eog-window.c:3259
+#: src/eog-window.c:3302
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1496,7 +1460,7 @@ msgstr ""
 "Действительно безвозвратно удалить\n"
 "«%s»?"
 
-#: src/eog-window.c:3262
+#: src/eog-window.c:3305
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1514,41 +1478,41 @@ msgstr[2] ""
 "Действительно безвозвратно удалить\n"
 "%d выбранных изображений?"
 
-#: src/eog-window.c:3284 src/eog-window.c:3550
+#: src/eog-window.c:3327 src/eog-window.c:3572
 msgid "_Delete"
 msgstr "_Удалить"
 
-#: src/eog-window.c:3287 src/eog-window.c:3552
+#: src/eog-window.c:3330 src/eog-window.c:3574
 msgid "_Yes"
 msgstr "_Да"
 
 #. add 'dont ask again' button
-#: src/eog-window.c:3291 src/eog-window.c:3544
+#: src/eog-window.c:3334 src/eog-window.c:3566
 msgid "Do _not ask again during this session"
 msgstr "_Не спрашивать больше во время этого сеанса"
 
-#: src/eog-window.c:3335
+#: src/eog-window.c:3378
 #, c-format
 msgid "Couldn’t retrieve image file"
 msgstr "Не удалось получить файл изображения"
 
-#: src/eog-window.c:3351
+#: src/eog-window.c:3394
 #, c-format
 msgid "Couldn’t retrieve image file information"
 msgstr "Не удалось получить информацию о файле изображения"
 
-#: src/eog-window.c:3367 src/eog-window.c:3611
+#: src/eog-window.c:3410 src/eog-window.c:3633
 #, c-format
 msgid "Couldn’t delete file"
 msgstr "Не удалось удалить файл"
 
 #. set dialog error message
-#: src/eog-window.c:3417 src/eog-window.c:3711
+#: src/eog-window.c:3455 src/eog-window.c:3729
 #, c-format
 msgid "Error on deleting image %s"
 msgstr "Ошибка при удалении изображения %s"
 
-#: src/eog-window.c:3512
+#: src/eog-window.c:3534
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1557,14 +1521,14 @@ msgstr ""
 "Действительно хотите переместить\n"
 "«%s» в корзину?"
 
-#: src/eog-window.c:3515
+#: src/eog-window.c:3537
 #, c-format
 msgid ""
 "A trash for “%s” couldn’t be found. Do you want to remove this image "
 "permanently?"
 msgstr "Не удалось найти корзину для «%s». Удалить изображение навсегда?"
 
-#: src/eog-window.c:3520
+#: src/eog-window.c:3542
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1582,7 +1546,7 @@ msgstr[2] ""
 "Действительно хотите переместить\n"
 "%d выбранных изображений в корзину?"
 
-#: src/eog-window.c:3525
+#: src/eog-window.c:3547
 msgid ""
 "Some of the selected images can’t be moved to the trash and will be removed "
 "permanently. Are you sure you want to proceed?"
@@ -1590,32 +1554,34 @@ msgstr ""
 "Не удалось переместить некоторые выделенные изображения в корзину, они будут "
 "удалены навсегда. Продолжить?"
 
-#: src/eog-window.c:3589 src/eog-window.c:3603
+#: src/eog-window.c:3611 src/eog-window.c:3625
 #, c-format
 msgid "Couldn’t access trash."
 msgstr "Нет доступа к корзине."
 
-#: src/eog-window.c:4270
+#: src/eog-window.c:4323
 msgid "Shrink or enlarge the current image"
 msgstr "Уменьшить или увеличить текущее изображение"
 
-#: src/eog-window.c:4329
+#: src/eog-window.c:4382
 msgid "Show the current image in fullscreen mode"
 msgstr "Показать текущее изображение в полноэкранном режиме"
 
-#: src/eog-window.c:4406
+#: src/eog-window.c:4455
 msgid "Properties"
 msgstr "Свойства"
 
-#: src/eog-window.c:5571
+#: src/eog-window.c:5588
 msgid "The GNOME image viewer."
-msgstr "Программа для просмотра изображений в GNOME."
+msgstr "Приложение для просмотра изображений в GNOME."
 
-#: src/eog-window.c:5574
+#: src/eog-window.c:5591
 msgid "translator-credits"
 msgstr ""
 "Yuri Myasoedov <ymyasoedov@yandex.ru>, 2012-2017.\n"
-"Stas Solovey <whats_up@tut.by>, 2011-2019."
+"Stas Solovey <whats_up@tut.by>, 2011-2019.\n"
+"Alexey Rubtsov <rushills@gmail.com>, 2022\n"
+"Aleksandr Melman, 2022"
 
 #. L10N: This is a percentage value used for the image zoom.
 #. * This should be translated similar to the statusbar zoom value.
@@ -1626,7 +1592,7 @@ msgstr "%d%%"
 
 #: src/main.c:56
 msgid "GNOME Image Viewer"
-msgstr "Приложение для просмотра изображений для GNOME"
+msgstr "Приложение для просмотра изображений в GNOME"
 
 #: src/main.c:63
 msgid "Open in fullscreen mode"
@@ -1642,7 +1608,7 @@ msgstr "Открыть в режиме слайд-шоу"
 
 #: src/main.c:66
 msgid "Start a new instance instead of reusing an existing one"
-msgstr "Запустить новую копию программы вместо использования текущей"
+msgstr "Запустить новую копию приложения вместо использования текущей"
 
 #: src/main.c:67
 msgid ""
@@ -1666,30 +1632,3 @@ msgid "Run “%s --help” to see a full list of available command line options.
 msgstr ""
 "Запустите «%s --help», чтобы вывести список всех доступных параметров "
 "командной строки."
-
-#~ msgid "org.gnome.eog"
-#~ msgstr "org.gnome.eog"
-
-#~ msgid "view-fullscreen"
-#~ msgstr "view-fullscreen"
-
-#~ msgid "view-refresh"
-#~ msgstr "view-refresh"
-
-#~ msgid "_About"
-#~ msgstr "_О приложении"
-
-#~ msgid "_Quit"
-#~ msgstr "_Завершить"
-
-#~ msgid "eog"
-#~ msgstr "eog"
-
-#~ msgid "Question"
-#~ msgstr "Вопрос"
-
-#~ msgid "Side _Pane"
-#~ msgstr "_Боковая панель"
-
-#~ msgid "_Close"
-#~ msgstr "_Закрыть"

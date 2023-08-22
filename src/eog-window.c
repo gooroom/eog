@@ -40,7 +40,7 @@
 #include "eog-sidebar.h"
 #include "eog-statusbar.h"
 #include "eog-preferences-dialog.h"
-#include "eog-properties-dialog.h"
+#include "eog-remote-presenter.h"
 #include "eog-print.h"
 #include "eog-error-message-area.h"
 #include "eog-application.h"
@@ -65,7 +65,9 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 #include <gdk/gdkkeysyms.h>
+#ifndef __APPLE__
 #include <gio/gdesktopappinfo.h>
+#endif
 #include <gtk/gtk.h>
 
 #include <libpeas/peas-extension-set.h>
@@ -125,17 +127,19 @@ struct _EogWindowPrivate {
 	EogWindowMode        mode;
 	EogWindowStatus      status;
 
+        GtkWidget           *headerbar;
         GtkWidget           *overlay;
         GtkWidget           *box;
         GtkWidget           *layout;
         GtkWidget           *cbox;
+        GtkWidget           *scroll_view_container;
         GtkWidget           *view;
         GtkWidget           *sidebar;
         GtkWidget           *thumbview;
         GtkWidget           *statusbar;
         GtkWidget           *nav;
 	GtkWidget           *message_area;
-	GtkWidget           *properties_dlg;
+	GtkWidget           *remote_presenter;
 
 	GtkBuilder          *gear_menu_builder;
 
@@ -172,11 +176,11 @@ struct _EogWindowPrivate {
 	PeasExtensionSet    *extensions;
 
 #ifdef HAVE_LCMS
-        cmsHPROFILE         *display_profile;
+        cmsHPROFILE          display_profile;
 #endif
 };
 
-G_DEFINE_TYPE_WITH_PRIVATE (EogWindow, eog_window, GTK_TYPE_APPLICATION_WINDOW);
+G_DEFINE_TYPE_WITH_PRIVATE (EogWindow, eog_window, HDY_TYPE_APPLICATION_WINDOW);
 
 static void eog_window_action_toggle_fullscreen (GSimpleAction *action, GVariant *state, gpointer user_data);
 static void eog_window_run_fullscreen (EogWindow *window, gboolean slideshow);
@@ -385,7 +389,7 @@ eog_window_can_save_changed_cb (GSettings   *settings,
 }
 
 #if defined(HAVE_LCMS) && defined(GDK_WINDOWING_X11)
-static cmsHPROFILE *
+static cmsHPROFILE
 eog_window_get_display_profile (GtkWidget *window)
 {
 	GdkScreen *screen;
@@ -397,7 +401,7 @@ eog_window_get_display_profile (GtkWidget *window)
 	gulong length;
 	guchar *str;
 	int result;
-	cmsHPROFILE *profile = NULL;
+	cmsHPROFILE profile = NULL;
 	char *atom_name;
 
 	screen = gtk_widget_get_screen (window);
@@ -405,9 +409,9 @@ eog_window_get_display_profile (GtkWidget *window)
 	if (GDK_IS_X11_SCREEN (screen)) {
 		dpy = GDK_DISPLAY_XDISPLAY (gdk_screen_get_display (screen));
 
-		if (gdk_screen_get_number (screen) > 0)
+		if (gdk_x11_screen_get_screen_number (screen) > 0)
 			atom_name = g_strdup_printf ("_ICC_PROFILE_%d",
-			                             gdk_screen_get_number (screen));
+			                             gdk_x11_screen_get_screen_number (screen));
 		else
 			atom_name = g_strdup ("_ICC_PROFILE");
 
@@ -488,7 +492,8 @@ update_image_pos (EogWindow *window)
 
 	n_images = eog_list_store_length (EOG_LIST_STORE (priv->store));
 
-	if (n_images > 0) {
+	/* priv->image may be NULL even if n_images > 0 */
+	if (n_images > 0 && priv->image) {
 		pos = eog_list_store_get_pos_by_image (EOG_LIST_STORE (priv->store),
 						       priv->image);
 	}
@@ -642,11 +647,14 @@ _eog_window_enable_image_actions (EogWindow *window, gboolean enable)
 		"rotate-90",
 		"rotate-270",
 		"set-wallpaper",
+		"show-remote",
 		"move-trash",
 		"delete",
 		"copy",
 		"zoom-in",
+		"zoom-in-smooth",
 		"zoom-out",
+		"zoom-out-smooth",
 		"zoom-normal",
 		NULL
 	};
@@ -876,8 +884,8 @@ image_thumb_changed_cb (EogImage *image, gpointer data)
 	if (thumb != NULL) {
 		gtk_window_set_icon (GTK_WINDOW (window), thumb);
 
-		if (window->priv->properties_dlg != NULL) {
-			eog_properties_dialog_update (EOG_PROPERTIES_DIALOG (priv->properties_dlg),
+		if (window->priv->remote_presenter != NULL) {
+			eog_remote_presenter_update (EOG_REMOTE_PRESENTER (priv->remote_presenter),
 						      image);
 		}
 
@@ -989,6 +997,7 @@ eog_window_display_image (EogWindow *window, EogImage *image)
 
 	eog_scroll_view_set_image (EOG_SCROLL_VIEW (priv->view), image);
 
+	hdy_header_bar_set_title (HDY_HEADER_BAR (priv->headerbar), eog_image_get_caption (image));
 	gtk_window_set_title (GTK_WINDOW (window), eog_image_get_caption (image));
 
 	update_status_bar (window);
@@ -1013,9 +1022,7 @@ eog_window_display_image (EogWindow *window, EogImage *image)
 		eog_window_set_message_area (window, info_bar);
 	}
 
-	if (window->priv->mode == EOG_WINDOW_MODE_SLIDESHOW) {
-		slideshow_set_timeout (window);
-	}
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -1332,11 +1339,12 @@ eog_window_error_message_area_response (GtkInfoBar       *message_area,
 		break;
 	case EOG_ERROR_MESSAGE_AREA_RESPONSE_OPEN_WITH_EVINCE:
 	{
+#ifndef __APPLE__
 		GDesktopAppInfo *app_info;
 		GFile *img_file;
 		GList *img_files = NULL;
 
-		app_info = g_desktop_app_info_new ("evince.desktop");
+		app_info = g_desktop_app_info_new ("org.gnome.Evince.desktop");
 
 		if (app_info) {
 			img_file = eog_image_get_file (window->priv->image);
@@ -1348,6 +1356,7 @@ eog_window_error_message_area_response (GtkInfoBar       *message_area,
 							       img_files);
 			g_list_free_full (img_files, g_object_unref);
 		}
+#endif
 	}
 		break;
 	}
@@ -1418,6 +1427,8 @@ eog_job_load_cb (EogJobLoad *job, gpointer data)
 				  window);
 
 		gtk_window_set_icon (GTK_WINDOW (window), NULL);
+		hdy_header_bar_set_title (HDY_HEADER_BAR (priv->headerbar),
+					  eog_image_get_caption (job->image));
 		gtk_window_set_title (GTK_WINDOW (window),
 				      eog_image_get_caption (job->image));
 
@@ -1556,6 +1567,8 @@ handle_image_selection_changed_cb (EogThumbView *thumbview, EogWindow *window)
 	priv = window->priv;
 
 	if (eog_list_store_length (EOG_LIST_STORE (priv->store)) == 0) {
+		hdy_header_bar_set_title (HDY_HEADER_BAR (priv->headerbar),
+					  g_get_application_name());
 		gtk_window_set_title (GTK_WINDOW (window),
 				      g_get_application_name());
 		gtk_statusbar_remove_all (GTK_STATUSBAR (priv->statusbar),
@@ -1632,6 +1645,8 @@ view_zoom_changed_cb (GtkWidget *widget, double zoom, gpointer user_data)
 	EogWindow *window;
 	GAction *action_zoom_in;
 	GAction *action_zoom_out;
+	GAction *action_zoom_in_smooth;
+	GAction *action_zoom_out_smooth;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
@@ -1642,14 +1657,24 @@ view_zoom_changed_cb (GtkWidget *widget, double zoom, gpointer user_data)
 	action_zoom_in =
 		g_action_map_lookup_action (G_ACTION_MAP (window),
 					     "zoom-in");
+	action_zoom_in_smooth =
+		g_action_map_lookup_action (G_ACTION_MAP (window),
+					     "zoom-in-smooth");
 
 	action_zoom_out =
 		g_action_map_lookup_action (G_ACTION_MAP (window),
 					     "zoom-out");
+	action_zoom_out_smooth =
+		g_action_map_lookup_action (G_ACTION_MAP (window),
+					     "zoom-out-smooth");
 
 	g_simple_action_set_enabled (G_SIMPLE_ACTION (action_zoom_in),
 			!eog_scroll_view_get_zoom_is_max (EOG_SCROLL_VIEW (window->priv->view)));
+	g_simple_action_set_enabled (G_SIMPLE_ACTION (action_zoom_in_smooth),
+			!eog_scroll_view_get_zoom_is_max (EOG_SCROLL_VIEW (window->priv->view)));
 	g_simple_action_set_enabled (G_SIMPLE_ACTION (action_zoom_out),
+			!eog_scroll_view_get_zoom_is_min (EOG_SCROLL_VIEW (window->priv->view)));
+	g_simple_action_set_enabled (G_SIMPLE_ACTION (action_zoom_out_smooth),
 			!eog_scroll_view_get_zoom_is_min (EOG_SCROLL_VIEW (window->priv->view)));
 }
 
@@ -1980,6 +2005,8 @@ update_ui_visibility (EogWindow *window)
 	g_simple_action_set_state (G_SIMPLE_ACTION (action), g_variant_new_boolean (visible));
 	gtk_widget_set_visible (priv->sidebar, visible);
 
+  gtk_widget_set_visible (priv->headerbar, !fullscreen_mode);
+
 	if (priv->fullscreen_popup != NULL) {
 		gtk_widget_hide (priv->fullscreen_popup);
 	}
@@ -2308,8 +2335,7 @@ eog_job_close_save_cb (EogJobSave *job, gpointer user_data)
 					      window);
 
 	/* clean the last save job */
-	g_object_unref (window->priv->save_job);
-	window->priv->save_job = NULL;
+	g_clear_object (&window->priv->save_job);
 
 	/* recover save action from actions group */
 	action_save = g_action_map_lookup_action (G_ACTION_MAP (window),
@@ -2335,6 +2361,8 @@ eog_job_close_save_cb (EogJobSave *job, gpointer user_data)
 				  window);
 
 		gtk_window_set_icon (GTK_WINDOW (window), NULL);
+		hdy_header_bar_set_title (HDY_HEADER_BAR (window->priv->headerbar),
+					  eog_image_get_caption (job->current_image));
 		gtk_window_set_title (GTK_WINDOW (window),
 				      eog_image_get_caption (job->current_image));
 
@@ -2417,7 +2445,7 @@ eog_window_unsaved_images_confirm (EogWindow *window)
 					EOG_CONF_UI_DISABLE_CLOSE_CONFIRMATION);
 	disabled |= window->priv->save_disabled;
 
-	if (disabled | !priv->store) {
+	if (disabled || !priv->store) {
 		return FALSE;
 	}
 
@@ -2432,6 +2460,8 @@ eog_window_unsaved_images_confirm (EogWindow *window)
 
 			if (eog_image_is_modified (image)) {
 				list = g_list_prepend (list, image);
+			} else {
+				g_object_unref (image);
 			}
 		} while (gtk_tree_model_iter_next (GTK_TREE_MODEL (priv->store), &iter));
 	}
@@ -2506,6 +2536,35 @@ eog_window_action_about (GSimpleAction *action,
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_window_show_about_dialog (EOG_WINDOW (user_data));
+}
+
+static void
+eog_window_action_toggle_properties (GSimpleAction *action,
+				     GVariant      *variant,
+				     gpointer       user_data)
+{
+	static gint PROPERTIES_PAGE = 0;
+
+	EogWindow *window;
+	EogWindowPrivate *priv;
+	gboolean was_visible;
+
+	g_return_if_fail (EOG_IS_WINDOW (user_data));
+
+	window = EOG_WINDOW (user_data);
+	priv = window->priv;
+
+	if (priv->mode != EOG_WINDOW_MODE_NORMAL &&
+            priv->mode != EOG_WINDOW_MODE_FULLSCREEN) return;
+
+	was_visible = gtk_widget_get_visible (priv->sidebar) &&
+	              eog_sidebar_get_page_nr (EOG_SIDEBAR (priv->sidebar)) == PROPERTIES_PAGE;
+
+	if  (!was_visible) {
+		eog_sidebar_set_page_nr (EOG_SIDEBAR (priv->sidebar), PROPERTIES_PAGE);
+	}
+	gtk_widget_set_visible (priv->sidebar, !was_visible);
+	g_settings_set_boolean (priv->ui_settings, EOG_CONF_UI_SIDEBAR, !was_visible);
 }
 
 static void
@@ -2657,6 +2716,7 @@ eog_window_set_wallpaper (EogWindow *window, const gchar *filename, const gchar 
 	uri = g_filename_to_uri (filename, NULL, NULL);
 	settings = g_settings_new (EOG_CONF_DESKTOP_WALLPAPER_SCHEMA);
 	g_settings_set_string (settings, EOG_CONF_DESKTOP_WALLPAPER, uri);
+	g_settings_set_string (settings, EOG_CONF_DESKTOP_WALLPAPER_DARK, uri);
 	g_object_unref (settings);
 	g_free (uri);
 
@@ -2717,8 +2777,7 @@ eog_job_save_cb (EogJobSave *job, gpointer user_data)
 					      window);
 
 	/* clean the last save job */
-	g_object_unref (window->priv->save_job);
-	window->priv->save_job = NULL;
+	g_clear_object (&window->priv->save_job);
 
 	/* recover save action from actions group */
 	action_save = g_action_map_lookup_action (G_ACTION_MAP (window),
@@ -2727,6 +2786,8 @@ eog_job_save_cb (EogJobSave *job, gpointer user_data)
 	/* check if job contains any error */
 	if (EOG_JOB (job)->error == NULL) {
 		update_status_bar (window);
+		hdy_header_bar_set_title (HDY_HEADER_BAR (window->priv->headerbar),
+					  eog_image_get_caption (job->current_image));
 		gtk_window_set_title (GTK_WINDOW (window),
 				      eog_image_get_caption (job->current_image));
 
@@ -2744,6 +2805,8 @@ eog_job_save_cb (EogJobSave *job, gpointer user_data)
 				  window);
 
 		gtk_window_set_icon (GTK_WINDOW (window), NULL);
+		hdy_header_bar_set_title (HDY_HEADER_BAR (window->priv->headerbar),
+					  eog_image_get_caption (job->current_image));
 		gtk_window_set_title (GTK_WINDOW (window),
 				      eog_image_get_caption (job->current_image));
 
@@ -3022,16 +3085,15 @@ eog_window_action_print (GSimpleAction *action,
 }
 
 /**
- * eog_window_get_properties_dialog:
+ * eog_window_get_remote_presenter:
  * @window: a #EogWindow
  *
- * Gets the @window property dialog. The widget will be built on the first call to this function.
+ * Gets the remote presenter dialog. The widget will be built on the first call to this function.
  *
  * Returns: (transfer none): a #GtkWidget.
  */
-
 GtkWidget*
-eog_window_get_properties_dialog (EogWindow *window)
+eog_window_get_remote_presenter (EogWindow *window)
 {
 	EogWindowPrivate *priv;
 
@@ -3039,34 +3101,30 @@ eog_window_get_properties_dialog (EogWindow *window)
 
 	priv = window->priv;
 
-	if (priv->properties_dlg == NULL) {
-		priv->properties_dlg =
-			eog_properties_dialog_new (GTK_WINDOW (window),
-						   EOG_THUMB_VIEW (priv->thumbview),
-						   "win.go-next",
-						   "win.go-previous");
+	if (priv->remote_presenter == NULL) {
+		priv->remote_presenter =
+			eog_remote_presenter_new (GTK_WINDOW (window),
+						  EOG_THUMB_VIEW (priv->thumbview),
+						  "win.go-next",
+						  "win.go-previous");
 
-		eog_properties_dialog_update (EOG_PROPERTIES_DIALOG (priv->properties_dlg),
-					      priv->image);
-		g_settings_bind (priv->ui_settings,
-				 EOG_CONF_UI_PROPSDIALOG_NETBOOK_MODE,
-				 priv->properties_dlg, "netbook-mode",
-				 G_SETTINGS_BIND_GET);
+		eog_remote_presenter_update (EOG_REMOTE_PRESENTER (priv->remote_presenter),
+					     priv->image);
 	}
 
-	return priv->properties_dlg;
+	return priv->remote_presenter;
 }
 
 static void
-eog_window_action_properties (GSimpleAction *action,
-			      GVariant      *variant,
-			      gpointer       user_data)
+eog_window_action_show_remote (GSimpleAction *action,
+			       GVariant      *variant,
+			       gpointer       user_data)
 {
 	EogWindow *window = EOG_WINDOW (user_data);
-	GtkWidget *dialog;
+	GtkWidget *remote_presenter;
 
-	dialog = eog_window_get_properties_dialog (window);
-	gtk_widget_show (dialog);
+	remote_presenter = eog_window_get_remote_presenter (window);
+	gtk_widget_show (remote_presenter);
 }
 
 static void
@@ -3155,10 +3213,7 @@ eog_window_action_wallpaper (GSimpleAction *action,
 	if (filename == NULL || !eog_util_file_is_persistent (file))
 	{
 		GList *files = NULL;
-		GAction *action;
 
-		action = g_action_map_lookup_action (G_ACTION_MAP (window),
-						      "set-wallpaper");
 		g_simple_action_set_enabled (G_SIMPLE_ACTION (action), FALSE);
 
 		priv->copy_file_cid = gtk_statusbar_get_context_id (GTK_STATUSBAR (priv->statusbar),
@@ -3179,8 +3234,6 @@ eog_window_action_wallpaper (GSimpleAction *action,
 				  window);
 		eog_job_scheduler_add_job (priv->copy_job);
 
-		g_object_unref (file);
-		g_free (filename);
 		return;
 	}
 
@@ -3787,6 +3840,24 @@ eog_window_action_zoom_in (GSimpleAction *action,
 }
 
 static void
+eog_window_action_zoom_in_smooth (GSimpleAction *action,
+                                  GVariant      *parameter,
+                                  gpointer       user_data)
+{
+	EogWindowPrivate *priv;
+
+	g_return_if_fail (EOG_IS_WINDOW (user_data));
+
+	eog_debug (DEBUG_WINDOW);
+
+	priv = EOG_WINDOW (user_data)->priv;
+
+	if (priv->view) {
+		eog_scroll_view_zoom_in (EOG_SCROLL_VIEW (priv->view), TRUE);
+	}
+}
+
+static void
 eog_window_action_zoom_out (GSimpleAction *action,
                            GVariant      *parameter,
                            gpointer       user_data)
@@ -3801,6 +3872,24 @@ eog_window_action_zoom_out (GSimpleAction *action,
 
 	if (priv->view) {
 		eog_scroll_view_zoom_out (EOG_SCROLL_VIEW (priv->view), FALSE);
+	}
+}
+
+static void
+eog_window_action_zoom_out_smooth (GSimpleAction *action,
+                                   GVariant      *parameter,
+                                   gpointer       user_data)
+{
+	EogWindowPrivate *priv;
+
+	g_return_if_fail (EOG_IS_WINDOW (user_data));
+
+	eog_debug (DEBUG_WINDOW);
+
+	priv = EOG_WINDOW (user_data)->priv;
+
+	if (priv->view) {
+		eog_scroll_view_zoom_out (EOG_SCROLL_VIEW (priv->view), TRUE);
 	}
 }
 
@@ -3850,16 +3939,18 @@ eog_window_action_go_prev (GSimpleAction *action,
                            GVariant      *parameter,
                            gpointer       user_data)
 {
-	EogWindowPrivate *priv;
+	EogWindow *window;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_debug (DEBUG_WINDOW);
 
-	priv = EOG_WINDOW (user_data)->priv;
+	window = EOG_WINDOW (user_data);
 
-	eog_thumb_view_select_single (EOG_THUMB_VIEW (priv->thumbview),
+	eog_thumb_view_select_single (EOG_THUMB_VIEW (window->priv->thumbview),
 				      EOG_THUMB_VIEW_SELECT_LEFT);
+
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -3867,16 +3958,18 @@ eog_window_action_go_next (GSimpleAction *action,
                            GVariant      *parameter,
                            gpointer       user_data)
 {
-	EogWindowPrivate *priv;
+	EogWindow *window;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_debug (DEBUG_WINDOW);
 
-	priv = EOG_WINDOW (user_data)->priv;
+	window = EOG_WINDOW (user_data);
 
-	eog_thumb_view_select_single (EOG_THUMB_VIEW (priv->thumbview),
+	eog_thumb_view_select_single (EOG_THUMB_VIEW (window->priv->thumbview),
 				      EOG_THUMB_VIEW_SELECT_RIGHT);
+
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -3884,16 +3977,18 @@ eog_window_action_go_first (GSimpleAction *action,
                             GVariant      *parameter,
                             gpointer       user_data)
 {
-	EogWindowPrivate *priv;
+	EogWindow *window;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_debug (DEBUG_WINDOW);
 
-	priv = EOG_WINDOW (user_data)->priv;
+	window = EOG_WINDOW (user_data);
 
-	eog_thumb_view_select_single (EOG_THUMB_VIEW (priv->thumbview),
+	eog_thumb_view_select_single (EOG_THUMB_VIEW (window->priv->thumbview),
 				      EOG_THUMB_VIEW_SELECT_FIRST);
+
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -3901,16 +3996,18 @@ eog_window_action_go_last (GSimpleAction *action,
                            GVariant      *parameter,
                            gpointer       user_data)
 {
-	EogWindowPrivate *priv;
+	EogWindow *window;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_debug (DEBUG_WINDOW);
 
-	priv = EOG_WINDOW (user_data)->priv;
+	window = EOG_WINDOW (user_data);
 
-	eog_thumb_view_select_single (EOG_THUMB_VIEW (priv->thumbview),
+	eog_thumb_view_select_single (EOG_THUMB_VIEW (window->priv->thumbview),
 				      EOG_THUMB_VIEW_SELECT_LAST);
+
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -3918,16 +4015,18 @@ eog_window_action_go_random (GSimpleAction *action,
                              GVariant      *parameter,
                              gpointer       user_data)
 {
-	EogWindowPrivate *priv;
+	EogWindow *window;
 
 	g_return_if_fail (EOG_IS_WINDOW (user_data));
 
 	eog_debug (DEBUG_WINDOW);
 
-	priv = EOG_WINDOW (user_data)->priv;
+	window = EOG_WINDOW (user_data);
 
-	eog_thumb_view_select_single (EOG_THUMB_VIEW (priv->thumbview),
+	eog_thumb_view_select_single (EOG_THUMB_VIEW (window->priv->thumbview),
 				      EOG_THUMB_VIEW_SELECT_RANDOM);
+
+	slideshow_set_timeout (window);
 }
 
 static void
@@ -3972,7 +4071,8 @@ static const GActionEntry window_actions[] = {
 	{ "close",         eog_window_action_close_window },
 	{ "close-all",     eog_window_action_close_all_windows },
 	{ "print",         eog_window_action_print },
-	{ "properties",    eog_window_action_properties },
+	{ "properties",    eog_window_action_toggle_properties },
+	{ "show-remote",   eog_window_action_show_remote },
 	{ "set-wallpaper", eog_window_action_wallpaper },
 	{ "preferences",   eog_window_action_preferences },
 	{ "manual",        eog_window_action_help },
@@ -3993,7 +4093,9 @@ static const GActionEntry window_actions[] = {
 	{ "copy",            eog_window_action_copy_image },
 	{ "undo",            eog_window_action_undo },
 	{ "zoom-in",         eog_window_action_zoom_in },
+	{ "zoom-in-smooth",  eog_window_action_zoom_in_smooth },
 	{ "zoom-out",        eog_window_action_zoom_out },
+	{ "zoom-out-smooth", eog_window_action_zoom_out_smooth },
 	{ "zoom-normal",     eog_window_action_zoom_normal },
 	{ "zoom-set",        eog_window_action_set_zoom, "d" },
 
@@ -4193,7 +4295,6 @@ eog_window_construct_ui (EogWindow *window)
 
 	GtkWidget *popup_menu;
 	GtkWidget *hpaned;
-	GtkWidget *headerbar;
 	GtkWidget *zoom_entry;
 	GtkWidget *menu_button;
 	GtkWidget *menu_image;
@@ -4207,12 +4308,13 @@ eog_window_construct_ui (EogWindow *window)
 	gtk_container_add (GTK_CONTAINER (window), priv->box);
 	gtk_widget_show (priv->box);
 
-	headerbar = gtk_header_bar_new ();
-	gtk_header_bar_set_show_close_button (GTK_HEADER_BAR (headerbar), TRUE);
-	gtk_header_bar_set_title (GTK_HEADER_BAR (headerbar),
+	priv->headerbar = hdy_header_bar_new ();
+	hdy_header_bar_set_show_close_button (HDY_HEADER_BAR (priv->headerbar), TRUE);
+	hdy_header_bar_set_title (HDY_HEADER_BAR (priv->headerbar),
 				  g_get_application_name ());
-	gtk_window_set_titlebar (GTK_WINDOW (window), headerbar);
-	gtk_widget_show (headerbar);
+	gtk_window_set_title (GTK_WINDOW (window), g_get_application_name ());
+	gtk_box_pack_start (GTK_BOX (priv->box), priv->headerbar, FALSE, FALSE, 0);
+	gtk_widget_show (priv->headerbar);
 
 #if 0
 	zoom_button = gtk_toggle_button_new ();
@@ -4224,7 +4326,7 @@ eog_window_construct_ui (EogWindow *window)
 	g_signal_connect (zoom_button, "toggled",
 			  G_CALLBACK (eog_window_zoom_button_toggled_cb),
 			  window);
-	gtk_header_bar_pack_start (GTK_HEADER_BAR (headerbar), zoom_button);
+	hdy_header_bar_pack_start (HDY_HEADER_BAR (priv->headerbar), zoom_button);
 	/* disable zoom button if no image is loaded */
 	g_object_bind_property (g_action_map_lookup_action (G_ACTION_MAP(window),
 							    "zoom-normal"),
@@ -4235,7 +4337,7 @@ eog_window_construct_ui (EogWindow *window)
 	priv->zoom_revealer = gtk_revealer_new ();
 	gtk_revealer_set_transition_type (GTK_REVEALER (priv->zoom_revealer),
 					  GTK_REVEALER_TRANSITION_TYPE_SLIDE_RIGHT);
-	gtk_header_bar_pack_start (GTK_HEADER_BAR (headerbar),
+	hdy_header_bar_pack_start (HDY_HEADER_BAR (priv->headerbar),
 				   priv->zoom_revealer);
 	gtk_widget_show (priv->zoom_revealer);
 
@@ -4266,7 +4368,7 @@ eog_window_construct_ui (EogWindow *window)
 	gtk_menu_button_set_menu_model (GTK_MENU_BUTTON (menu_button),
 					G_MENU_MODEL (builder_object));
 
-	gtk_header_bar_pack_end (GTK_HEADER_BAR (headerbar), menu_button);
+	hdy_header_bar_pack_end (HDY_HEADER_BAR (priv->headerbar), menu_button);
 	gtk_widget_show (menu_button);
 
 	action = G_ACTION (g_property_action_new ("toggle-gear-menu",
@@ -4280,7 +4382,7 @@ eog_window_construct_ui (EogWindow *window)
 					"win.view-fullscreen");
 	gtk_widget_set_tooltip_text(fullscreen_button,
 				    _("Show the current image in fullscreen mode"));
-	gtk_header_bar_pack_end (GTK_HEADER_BAR (headerbar), fullscreen_button);
+	hdy_header_bar_pack_end (HDY_HEADER_BAR (priv->headerbar), fullscreen_button);
 	gtk_widget_show (fullscreen_button);
 
 	priv->gear_menu_builder = builder;
@@ -4347,7 +4449,9 @@ eog_window_construct_ui (EogWindow *window)
 			  G_CALLBACK (eog_window_view_previous_image_cb),
 			  window);
 
-	gtk_container_add (GTK_CONTAINER(priv->overlay), priv->view);
+	priv->scroll_view_container = gtk_scrolled_window_new(NULL, NULL);
+	gtk_container_add (GTK_CONTAINER(priv->scroll_view_container), priv->view);
+	gtk_container_add (GTK_CONTAINER(priv->overlay), priv->scroll_view_container);
 
 	eog_sidebar_add_page (EOG_SIDEBAR (priv->sidebar),
 			      _("Properties"),
@@ -4397,7 +4501,7 @@ eog_window_construct_ui (EogWindow *window)
 	zoom_entry = eog_zoom_entry_new (EOG_SCROLL_VIEW (priv->view),
 	                                 G_MENU (gtk_builder_get_object (builder,
 	                                                                 "zoom-menu")));
-	gtk_header_bar_pack_start (GTK_HEADER_BAR (headerbar), zoom_entry);
+	hdy_header_bar_pack_start (HDY_HEADER_BAR (priv->headerbar), zoom_entry);
 
 	priv->thumbview = g_object_ref (eog_thumb_view_new ());
 
@@ -4698,16 +4802,9 @@ eog_window_delete (GtkWidget *widget, GdkEventAny *event)
 static gint
 eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 {
-	static gpointer grand_parent_class = NULL;
-
 	gint result = FALSE;
 	gboolean handle_selection = FALSE;
 	GdkModifierType modifiers;
-
-	if (grand_parent_class == NULL)
-	{
-		grand_parent_class = g_type_class_peek_parent (eog_window_parent_class);
-	}
 
 	/* handle focus widget key events */
 	if (!handle_selection) {
@@ -4719,17 +4816,7 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 		handle_selection = gtk_window_activate_key (GTK_WINDOW (widget), event);
 	}
 
-	/* This part is disabled for now as it overrides the arrow key handlers
-	 * below which are still needed in RTL scenarios */
-#if 0
-	/* Chain up, invokes binding set on window */
-	if (!handle_selection) {
-		handle_selection = GTK_WIDGET_CLASS (grand_parent_class)->key_press_event (widget, event);
-	}
-#endif
-
-	/* If the workaround already handled the key event return early */
-	if(handle_selection)
+	if (handle_selection)
 		return TRUE;
 
 	modifiers = gtk_accelerator_get_default_mod_mask ();
@@ -4741,20 +4828,6 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 			handle_selection = TRUE;
 			break;
 		}
-	case GDK_KEY_Return:
-		/* Image properties dialog case */
-		if ((event->state & modifiers) == GDK_MOD1_MASK) {
-			result = FALSE;
-			break;
-		}
-
-		if ((event->state & modifiers) == GDK_SHIFT_MASK) {
-			eog_window_action_go_prev (NULL, NULL, EOG_WINDOW (widget));
-		} else {
-			eog_window_action_go_next (NULL, NULL, EOG_WINDOW (widget));
-		}
-		result = TRUE;
-		break;
 #endif
 	case GDK_KEY_Escape:
 		if (EOG_WINDOW (widget)->priv->mode == EOG_WINDOW_MODE_FULLSCREEN) {
@@ -4763,36 +4836,12 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 			eog_window_stop_fullscreen (EOG_WINDOW (widget), TRUE);
 		} else {
 			eog_window_action_close_window (NULL, NULL, EOG_WINDOW (widget));
-			return TRUE;
 		}
-		break;
-	case GDK_KEY_Left:
-	/* case GDK_KEY_Up: */
-		if ((event->state & modifiers) == 0) {
-			/* Left and Up move to previous image */
-			if (is_rtl) { /* move to next in RTL mode */
-				eog_window_action_go_next (NULL, NULL, EOG_WINDOW (widget));
-			} else {
-				eog_window_action_go_prev (NULL, NULL, EOG_WINDOW (widget));
-			}
-			result = TRUE;
-		}
-		break;
-	case GDK_KEY_Right:
-	/* case GDK_KEY_Down: */
-		if ((event->state & modifiers) == 0) {
-			/* Right and Down move to next image */
-			if (is_rtl) { /* move to previous in RTL mode */
-				eog_window_action_go_prev (NULL, NULL, EOG_WINDOW (widget));
-			} else {
-				eog_window_action_go_next (NULL, NULL, EOG_WINDOW (widget));
-			}
-			result = TRUE;
-		}
+		return TRUE;
 		break;
 	case GDK_KEY_Page_Up:
 		if ((event->state & modifiers) == 0) {
-			if (!eog_scroll_view_scrollbars_visible (EOG_SCROLL_VIEW (EOG_WINDOW (widget)->priv->view))) {
+			if (!eog_scroll_view_is_image_movable (EOG_SCROLL_VIEW (EOG_WINDOW (widget)->priv->view))) {
 				if (!gtk_widget_get_visible (EOG_WINDOW (widget)->priv->nav)) {
 					/* If the iconview is not visible skip to the
 					 * previous image manually as it won't handle
@@ -4806,7 +4855,7 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 		break;
 	case GDK_KEY_Page_Down:
 		if ((event->state & modifiers) == 0) {
-			if (!eog_scroll_view_scrollbars_visible (EOG_SCROLL_VIEW (EOG_WINDOW (widget)->priv->view))) {
+			if (!eog_scroll_view_is_image_movable (EOG_SCROLL_VIEW (EOG_WINDOW (widget)->priv->view))) {
 				if (!gtk_widget_get_visible (EOG_WINDOW (widget)->priv->nav)) {
 					/* If the iconview is not visible skip to the
 					 * next image manually as it won't handle
@@ -4820,27 +4869,22 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 		break;
 	}
 
-	/* Update slideshow timeout */
-	if (result && (EOG_WINDOW (widget)->priv->mode == EOG_WINDOW_MODE_SLIDESHOW)) {
-		slideshow_set_timeout (EOG_WINDOW (widget));
-	}
-
-	if (handle_selection == TRUE && result == FALSE) {
+	if (handle_selection && !result) {
 		gtk_widget_grab_focus (GTK_WIDGET (EOG_WINDOW (widget)->priv->thumbview));
 
 		result = gtk_widget_event (GTK_WIDGET (EOG_WINDOW (widget)->priv->thumbview),
 					   (GdkEvent *) event);
 	}
 
-	/* If we still haven't handled the event, give the scrollview a chance to do it.  */
-	if (result == FALSE &&
-		gtk_widget_get_realized (GTK_WIDGET (EOG_WINDOW (widget)->priv->view))) {
-			result = gtk_widget_event (GTK_WIDGET (EOG_WINDOW (widget)->priv->view),
+	/* If we still haven't handled the event, give the scrolled window a chance to do it.  */
+	if (!result &&
+		gtk_widget_get_realized (GTK_WIDGET (EOG_WINDOW (widget)->priv->scroll_view_container))) {
+			result = gtk_widget_event (GTK_WIDGET (EOG_WINDOW (widget)->priv->scroll_view_container),
 						   (GdkEvent *) event);
 	}
 
-	if (result == FALSE && GTK_WIDGET_CLASS (eog_window_parent_class)->key_press_event) {
-		result = (* GTK_WIDGET_CLASS (eog_window_parent_class)->key_press_event) (widget, event);
+	if (!result && GTK_WIDGET_CLASS (eog_window_parent_class)->key_press_event) {
+		result = GTK_WIDGET_CLASS (eog_window_parent_class)->key_press_event (widget, event);
 	}
 
 	return result;
@@ -5139,8 +5183,10 @@ eog_window_list_store_image_removed (GtkTreeModel *tree_model,
 							  image, TRUE);
 			g_object_unref (image);
 		}
+	} else if (!n_images) {
+		eog_window_clear_load_job (window);
 	}
-	
+
 	update_image_pos (window);
 	update_action_groups_state (window);
 }

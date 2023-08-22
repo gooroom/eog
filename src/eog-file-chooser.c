@@ -20,6 +20,7 @@
 
 #include "eog-file-chooser.h"
 #include "eog-pixbuf-util.h"
+#include "eog-util.h"
 
 #include <stdlib.h>
 
@@ -254,7 +255,6 @@ set_preview_pixbuf (EogFileChooser *chooser, GdkPixbuf *pixbuf, goffset size)
 {
 	EogFileChooserPrivate *priv;
 	int bytes;
-	int pixels;
 	const char *bytes_str;
 	const char *width;
 	const char *height;
@@ -284,9 +284,7 @@ set_preview_pixbuf (EogFileChooser *chooser, GdkPixbuf *pixbuf, goffset size)
 		height = gdk_pixbuf_get_option (pixbuf, "tEXt::Thumb::Image::Height");
 
 		if ((width != NULL) && (height != NULL)) {
-			pixels = atoi (height);
-			/* Pixel size of image: width x height in pixel */
-			dim_str = g_strdup_printf ("%s x %s %s", width, height, ngettext ("pixel", "pixels", pixels));
+			dim_str = eog_util_create_width_height_string(atoi (width), atoi (height));
 		}
 
 #if 0
@@ -327,6 +325,9 @@ update_preview_cb (GtkFileChooser *file_chooser, gpointer data)
 	GFileInfo *file_info;
 	GdkPixbuf *pixbuf = NULL;
 	gboolean have_preview = FALSE;
+#if defined(GNOME_DESKTOP_PLATFORM_VERSION) && GNOME_DESKTOP_PLATFORM_VERSION >= 43
+	GError *error = NULL;
+#endif
 
 	priv = EOG_FILE_CHOOSER (file_chooser)->priv;
 
@@ -373,9 +374,19 @@ update_preview_cb (GtkFileChooser *file_chooser, gpointer data)
 							priv->thumb_factory,
 							uri, mtime);
 
-				if (G_LIKELY (can_thumbnail && !has_failed))
+				if (G_LIKELY (can_thumbnail && !has_failed)) {
+#if defined(GNOME_DESKTOP_PLATFORM_VERSION) && GNOME_DESKTOP_PLATFORM_VERSION >= 43
+					pixbuf = gnome_desktop_thumbnail_factory_generate_thumbnail (
+							priv->thumb_factory, uri, mime_type, NULL, &error);
+					if (error) {
+						g_warning ("Failed to generate thumbnail: %s", error->message);
+						g_clear_error (&error);
+					}
+#else
 					pixbuf = gnome_desktop_thumbnail_factory_generate_thumbnail (
 							priv->thumb_factory, uri, mime_type);
+#endif
+				}
 
 				g_free (mime_type);
 			}

@@ -19,7 +19,6 @@ sources = [
   'plugin-exif-digital.page',
   'plugin-fullscreen-background.page',
   'plugin-fullscreen-double-click.page',
-  'plugin-picasa.page',
   'plugin-python-console.page',
   'plugin-send-by-mail.page',
   'plugin-slideshow-shuffle.page',
@@ -28,7 +27,6 @@ sources = [
   'preferences.page',
   'print.page',
   'rename-multiple.page',
-  'shortcuts.page',
   'slideshow.page',
   'translate.page',
   'view.page',
@@ -45,7 +43,7 @@ media = [
 ]
 
 gnome.yelp(
-  meson.project_name(),
+  eog_name,
   sources: sources,
   media: media,
 )

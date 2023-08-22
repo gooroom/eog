@@ -19,8 +19,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#ifndef __EOG_IMAGE_PRIVATE_H__
-#define __EOG_IMAGE_PRIVATE_H__
+#pragma once
 
 #include "eog-image.h"
 
@@ -57,8 +56,8 @@ struct _EogImagePrivate {
 	gchar            *file_type;
 
 	/* Holds EXIF raw data */
-	guint             exif_chunk_len;
 	guchar           *exif_chunk;
+	guint             exif_chunk_len;
 
 #if 0
 	/* Holds IPTC raw data */
@@ -71,6 +70,8 @@ struct _EogImagePrivate {
 
 	gboolean          autorotate;
 	gint              orientation;
+
+	guint             anim_source;
 #ifdef HAVE_EXIF
 	ExifData         *exif;
 #endif
@@ -98,5 +99,3 @@ struct _EogImagePrivate {
 };
 
 G_END_DECLS
-
-#endif /* __EOG_IMAGE_PRIVATE_H__ */

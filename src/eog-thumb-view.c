@@ -27,6 +27,7 @@
 #include "eog-list-store.h"
 #include "eog-image.h"
 #include "eog-job-scheduler.h"
+#include "eog-util.h"
 
 #ifdef HAVE_EXIF
 #include "eog-exif-util.h"
@@ -82,6 +83,9 @@ struct _EogThumbViewPrivate {
 	gint n_images;
 	gulong image_add_id;
 	gulong image_removed_id;
+	gulong image_thumbnail_id;
+
+	gboolean indices_changed;
 };
 
 G_DEFINE_TYPE_WITH_CODE (EogThumbView, eog_thumb_view, GTK_TYPE_ICON_VIEW,
@@ -137,6 +141,7 @@ eog_thumb_view_constructed (GObject *object)
 	thumbview->priv->start_thumb = 0;
 	thumbview->priv->end_thumb = 0;
 	thumbview->priv->menu = NULL;
+	thumbview->priv->indices_changed = FALSE;
 
 	g_signal_connect (G_OBJECT (thumbview), "parent-set",
 			  G_CALLBACK (thumbview_on_parent_set_cb), NULL);
@@ -174,6 +179,11 @@ eog_thumb_view_dispose (GObject *object)
 	if (model && priv->image_removed_id) {
 		g_signal_handler_disconnect (model, priv->image_removed_id);
 		priv->image_removed_id = 0;
+	}
+
+	if (model && priv->image_thumbnail_id) {
+		g_signal_handler_disconnect (model, priv->image_thumbnail_id);
+		priv->image_thumbnail_id = 0;
 	}
 
 	G_OBJECT_CLASS (eog_thumb_view_parent_class)->dispose (object);
@@ -244,7 +254,7 @@ eog_thumb_view_clear_range (EogThumbView *thumbview,
 	gint thumb = start_thumb;
 	gboolean result;
 
-	g_assert (start_thumb <= end_thumb);
+	g_return_if_fail (start_thumb <= end_thumb);
 
 	path = gtk_tree_path_new_from_indices (start_thumb, -1);
 	for (result = gtk_tree_model_get_iter (GTK_TREE_MODEL (store), &iter, path);
@@ -266,7 +276,7 @@ eog_thumb_view_add_range (EogThumbView *thumbview,
 	gint thumb = start_thumb;
 	gboolean result;
 
-	g_assert (start_thumb <= end_thumb);
+	g_return_if_fail (start_thumb <= end_thumb);
 
 	path = gtk_tree_path_new_from_indices (start_thumb, -1);
 	for (result = gtk_tree_model_get_iter (GTK_TREE_MODEL (store), &iter, path);
@@ -288,7 +298,8 @@ eog_thumb_view_update_visible_range (EogThumbView *thumbview,
 	old_start_thumb= priv->start_thumb;
 	old_end_thumb = priv->end_thumb;
 
-	if (start_thumb == old_start_thumb &&
+	if (!priv->indices_changed &&
+	    start_thumb == old_start_thumb &&
 	    end_thumb == old_end_thumb) {
 		return;
 	}
@@ -303,6 +314,7 @@ eog_thumb_view_update_visible_range (EogThumbView *thumbview,
 
 	priv->start_thumb = start_thumb;
 	priv->end_thumb = end_thumb;
+	priv->indices_changed = FALSE;
 }
 
 static gboolean
@@ -508,15 +520,11 @@ thumbview_get_tooltip_string (EogImage *image)
 
 	if (width > -1 && height > -1) {
 		tooltip_string = g_markup_printf_escaped ("<b><big>%s</big></b>\n"
-							  "%i x %i %s\n"
+							  "%s\n"
 							  "%s\n"
 							  "%s",
 							  eog_image_get_caption (image),
-							  width,
-							  height,
-							  ngettext ("pixel",
-								    "pixels",
-								    height),
+							  eog_util_create_width_height_string(width, height),
 							  bytes,
 							  type_str);
 	} else {
@@ -640,6 +648,7 @@ eog_thumb_view_init (EogThumbView *thumbview)
 	thumbview->priv->visible_range_changed_id = 0;
 	thumbview->priv->image_add_id = 0;
 	thumbview->priv->image_removed_id = 0;
+	thumbview->priv->image_thumbnail_id = 0;
 }
 
 /**
@@ -681,6 +690,7 @@ eog_thumb_view_row_inserted_cb (GtkTreeModel    *tree_model,
 {
 	EogThumbViewPrivate *priv = view->priv;
 
+	priv->indices_changed = TRUE;
 	priv->n_images++;
 	eog_thumb_view_update_columns (view);
 }
@@ -692,9 +702,32 @@ eog_thumb_view_row_deleted_cb (GtkTreeModel    *tree_model,
 {
 	EogThumbViewPrivate *priv = view->priv;
 
-	priv->end_thumb--;
+	priv->indices_changed = TRUE;
 	priv->n_images--;
 	eog_thumb_view_update_columns (view);
+}
+
+static void
+eog_thumb_view_row_changed_cb (GtkTreeModel *model,
+			       GtkTreePath  *path,
+			       GtkTreeIter  *iter,
+			       gpointer      data)
+{
+
+	guint signal_id;
+	signal_id = GPOINTER_TO_UINT (data);
+	/* PREVENT GtkIconView "row-changed" handler to be reached, as it will
+	 * perform a full invalidate and relayout of all items, See bug:
+	 * https://bugzilla.gnome.org/show_bug.cgi?id=691448#c9 */
+	g_signal_stop_emission (model, signal_id, 0);
+}
+
+static void
+eog_thumb_view_draw_thumbnail_cb (EogListStore *store,
+				  EogThumbView *view)
+{
+        gtk_widget_queue_draw (GTK_WIDGET(view));
+	return;
 }
 
 /**
@@ -730,7 +763,17 @@ eog_thumb_view_set_model (EogThumbView *thumbview, EogListStore *store)
 			                             priv->image_removed_id);
 
 		}
+		if (priv->image_thumbnail_id != 0) {
+			g_signal_handler_disconnect (existing,
+			                             priv->image_thumbnail_id);
+
+		}
 	}
+
+	guint signal_id = g_signal_lookup ("row-changed", GTK_TYPE_TREE_MODEL);
+	g_signal_connect (GTK_TREE_MODEL (store), "row-changed",
+			  G_CALLBACK (eog_thumb_view_row_changed_cb),
+			  GUINT_TO_POINTER (signal_id));
 
 	priv->image_add_id = g_signal_connect (G_OBJECT (store), "row-inserted",
 	                            G_CALLBACK (eog_thumb_view_row_inserted_cb),
@@ -739,6 +782,10 @@ eog_thumb_view_set_model (EogThumbView *thumbview, EogListStore *store)
 	                             "row-deleted",
 	                             G_CALLBACK (eog_thumb_view_row_deleted_cb),
 	                             thumbview);
+	priv->image_thumbnail_id = g_signal_connect (G_OBJECT (store),
+	                             "draw-thumbnail",
+	                             G_CALLBACK (eog_thumb_view_draw_thumbnail_cb),
+				     thumbview);
 
 	thumbview->priv->start_thumb = thumbview->priv->end_thumb = 0;
 	thumbview->priv->n_images = eog_list_store_length (store);
@@ -960,6 +1007,10 @@ eog_thumb_view_select_single (EogThumbView *thumbview,
 	g_return_if_fail (EOG_IS_THUMB_VIEW (thumbview));
 
 	model = gtk_icon_view_get_model (GTK_ICON_VIEW (thumbview));
+
+	if (!model) {
+		return;
+	}
 
 	n_items = eog_list_store_length (EOG_LIST_STORE (model));
 

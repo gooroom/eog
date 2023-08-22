@@ -23,8 +23,7 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-#ifndef __EOG_SIDEBAR_H__
-#define __EOG_SIDEBAR_H__
+#pragma once
 
 #include <gtk/gtk.h>
 
@@ -71,12 +70,13 @@ void       eog_sidebar_remove_page  (EogSidebar  *eog_sidebar,
 void       eog_sidebar_set_page     (EogSidebar  *eog_sidebar,
 				     GtkWidget   *main_widget);
 
+gint       eog_sidebar_get_page_nr  (EogSidebar  *eog_sidebar);
+void       eog_sidebar_set_page_nr  (EogSidebar  *eog_sidebar,
+		                     gint         index);
+
 gint       eog_sidebar_get_n_pages  (EogSidebar  *eog_sidebar);
 
 gboolean   eog_sidebar_is_empty     (EogSidebar  *eog_sidebar);
 
 G_END_DECLS
-
-#endif /* __EOG_SIDEBAR_H__ */
-
 
