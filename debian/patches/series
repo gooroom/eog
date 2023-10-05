@@ -5,3 +5,4 @@ gooroom-changed-to-1-pixel-error-when-saving-after-rotating.patch
 gooroom-sidebar-title-label.patch
 gooroom-zoom-entry-digit-only-available.patch
 gooroom-exif-data-make-label-selectable.patch
+gooroom-remove-full-screen-button-on-fullscreen-toolbar.patch
