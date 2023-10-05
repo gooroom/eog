@@ -12,3 +12,4 @@ gooroom-gear-menu-focus-out-the-view-after-clicking-check-boxes.patch
 gooroom-file-chooser-show-all-columns.patch
 gooroom-help-menu-set-flexible.patch
 gooroom-make-the-description-kindly.patch
+gooroom-set-title-for-close-confirmation-dialog.patch
