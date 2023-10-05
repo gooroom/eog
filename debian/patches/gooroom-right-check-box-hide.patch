@@ -1,0 +1,12 @@
+diff --git a/data/eog.css b/data/eog.css
+index 54cf3124..7a4f7eee 100644
+--- a/data/eog.css
++++ b/data/eog.css
+@@ -44,3 +44,7 @@ statusbar {
+ .tnum {
+     font-feature-settings: "tnum 1";
+ }
++
++.flat > .right {
++   background: rgba (0,0,0,0);
++}
