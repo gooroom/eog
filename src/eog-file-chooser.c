@@ -122,7 +122,7 @@ save_response_cb (GtkDialog *dlg, gint id, gpointer data)
 		gtk_message_dialog_format_secondary_text (
 						GTK_MESSAGE_DIALOG (msg_dialog),
 						"%s\n%s",
-						_("Image Viewer could not determine a supported writable file format based on the filename."),
+						_("Could not determine a supported writable file format based on the filename."),
 		  				_("Please try a different file extension like .png or .jpg."));
 
 		gtk_dialog_run (GTK_DIALOG (msg_dialog));
@@ -286,20 +286,6 @@ set_preview_pixbuf (EogFileChooser *chooser, GdkPixbuf *pixbuf, goffset size)
 		if ((width != NULL) && (height != NULL)) {
 			dim_str = eog_util_create_width_height_string(atoi (width), atoi (height));
 		}
-
-#if 0
-		/* Not sure, if this is really useful, therefore its commented out for now. */
-
-		/* try to read creator of the thumbnail */
-		creator = gdk_pixbuf_get_option (pixbuf, "tEXt::Software");
-
-		/* stupid workaround to display nicer string if the
-		 * thumbnail is created through the gnome libraries.
-		 */
-		if (g_ascii_strcasecmp (creator, "Gnome::ThumbnailFactory") == 0) {
-			creator = "GNOME Libs";
-		}
-#endif
 	}
 
 	set_preview_label (priv->size_label, size_str);
@@ -342,7 +328,8 @@ update_preview_cb (GtkFileChooser *file_chooser, gpointer data)
 				       G_FILE_ATTRIBUTE_TIME_MODIFIED ","
 				       G_FILE_ATTRIBUTE_STANDARD_TYPE ","
 				       G_FILE_ATTRIBUTE_STANDARD_SIZE ","
-				       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE,
+				       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE","
+				       G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE,
 				       0, NULL, NULL);
 	g_object_unref (file);
 
@@ -361,7 +348,7 @@ update_preview_cb (GtkFileChooser *file_chooser, gpointer data)
 			/* read files smaller than 100kb directly */
 
 			gchar *mime_type = g_content_type_get_mime_type (
-						g_file_info_get_content_type (file_info));
+						eog_util_get_content_type_with_fallback (file_info));
 
 
 			if (G_LIKELY (mime_type)) {

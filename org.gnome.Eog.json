@@ -50,7 +50,9 @@
             "name" : "libportal",
             "config-opts" : [
                 "--buildtype=debugoptimized",
-                "-Dbackends=gtk3",
+                "-Dbackend-gtk3=enabled",
+                "-Dbackend-gtk4=disabled",
+                "-Dbackend-qt5=disabled",
                 "-Dintrospection=false",
                 "-Ddocs=false"
             ],
@@ -59,7 +61,7 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/flatpak/libportal.git",
-                    "tag" : "0.6"
+                    "tag" : "0.7.1"
                 }
             ]
         },
@@ -75,6 +77,7 @@
             "sources" : [
                 {
                     "type" : "git",
+                    "branch" : "1.36",
                     "url" : "https://gitlab.gnome.org/GNOME/libpeas.git"
                 }
             ]
@@ -89,7 +92,7 @@
                 {
                     "type" : "git",
                     "url" : "https://gitlab.freedesktop.org/libopenraw/exempi.git",
-                    "tag" : "2.6.2"
+                    "tag" : "2.6.5"
                 }
             ]
         },
@@ -103,7 +106,7 @@
                 {
                     "type" : "git",
                     "url" : "https://github.com/aruiz/webp-pixbuf-loader.git",
-                    "tag" : "0.0.6"
+                    "tag" : "0.2.7"
                 }
             ]
         },
@@ -140,8 +143,7 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://gitlab.gnome.org/GNOME/eog-plugins.git",
-		    "branch" : "gnome-42"
+                    "url" : "https://gitlab.gnome.org/GNOME/eog-plugins.git"
                 }
             ]
         }

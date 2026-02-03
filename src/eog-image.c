@@ -613,7 +613,8 @@ eog_image_get_file_info (EogImage *img,
 
 	file_info = g_file_query_info (img->priv->file,
 				       G_FILE_ATTRIBUTE_STANDARD_SIZE ","
-				       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE,
+				       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE ","
+				       G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE,
 				       0, NULL, error);
 
 	if (file_info == NULL) {
@@ -626,8 +627,9 @@ eog_image_get_file_info (EogImage *img,
 		if (bytes)
 			*bytes = g_file_info_get_size (file_info);
 
-		if (mime_type)
-			*mime_type = g_strdup (g_file_info_get_content_type (file_info));
+		if (mime_type) {
+			*mime_type = g_strdup (eog_util_get_content_type_with_fallback (file_info));
+		}
 		g_object_unref (file_info);
 	}
 }
@@ -1224,6 +1226,7 @@ eog_image_real_load (EogImage     *img,
 			priv->image = gdk_pixbuf_animation_get_static_image (priv->anim);
 			priv->anim = NULL;
 		} else {
+			g_object_ref (priv->anim);
 			priv->anim_iter = gdk_pixbuf_animation_get_iter (priv->anim,NULL);
 			priv->image = gdk_pixbuf_animation_iter_get_pixbuf (priv->anim_iter);
 		}
@@ -2457,11 +2460,13 @@ private_timeout (gpointer data)
 	if (eog_image_is_animation (img) &&
 	    !g_source_is_destroyed (g_main_current_source ()) &&
 	    priv->is_playing) {
-		while (eog_image_iter_advance (img) != TRUE) {}; /* cpu-sucking ? */
-		priv->anim_source = g_timeout_add (
-			gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter),
-			private_timeout, img);
-		return FALSE;
+		if (eog_image_iter_advance (img) &&
+		    gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter) != -1) {
+			priv->anim_source = g_timeout_add (
+				gdk_pixbuf_animation_iter_get_delay_time (priv->anim_iter),
+				private_timeout, img);
+			return FALSE;
+		}
 	}
 	priv->is_playing = FALSE;
 	priv->anim_source = 0;
@@ -2488,7 +2493,6 @@ eog_image_start_animation (EogImage *img)
 		return FALSE;
 
 	g_mutex_lock (&priv->status_mutex);
-	g_object_ref (priv->anim_iter);
 	priv->is_playing = TRUE;
 	g_mutex_unlock (&priv->status_mutex);
 

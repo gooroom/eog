@@ -215,6 +215,7 @@ eog_application_init_accelerators (GtkApplication *application)
 		"win.show-remote",	"<Ctrl><Shift>p", NULL,
 		"win.set-wallpaper",	"<Ctrl>F8", NULL,
 		"win.manual",		"F1", NULL,
+		"win.preferences",	"<Ctrl>comma", NULL,
 
 		"win.go-first",		"<Alt>Home", "Home", NULL,
 		"win.go-last",		"<Alt>End", "End", NULL,
@@ -333,8 +334,8 @@ eog_application_startup (GApplication *application)
 	gtk_icon_theme_append_search_path (gtk_icon_theme_get_default (),
                                            EOG_DATA_DIR G_DIR_SEPARATOR_S "icons");
 
-	gtk_window_set_default_icon_name ("eog");
-	g_set_application_name (_("Image Viewer"));
+	gtk_window_set_default_icon_name (APPLICATION_ID);
+	g_set_application_name (_("Eye of GNOME"));
 
 	style_manager = hdy_style_manager_get_default ();
 	hdy_style_manager_set_color_scheme (style_manager,

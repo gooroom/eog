@@ -8,22 +8,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eog.master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/eog/issues\n"
-"POT-Creation-Date: 2022-10-22 18:51+0000\n"
-"PO-Revision-Date: 2022-10-27 05:26+0300\n"
-"Last-Translator: Launchpad translators\n"
+"POT-Creation-Date: 2023-08-05 13:25+0000\n"
+"PO-Revision-Date: 2023-09-12 23:07+0300\n"
+"Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
 "Language: be\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Poedit 3.2\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: data/eog.appdata.xml.in:6 data/org.gnome.eog.desktop.in.in:3
-#: src/eog-application.c:337 src/eog-window.c:5585
-msgid "Image Viewer"
-msgstr "Праглядальнік выяў"
+#: src/eog-application.c:338 src/eog-window.c:5544 src/main.c:56
+msgid "Eye of GNOME"
+msgstr "Вока GNOME"
 
 #: data/eog.appdata.xml.in:7 data/org.gnome.eog.desktop.in.in:4
 msgid "Browse and rotate images"
@@ -31,26 +31,23 @@ msgstr "Агляд і паварот выяў"
 
 #: data/eog.appdata.xml.in:9
 msgid ""
-"Image Viewer is the official image viewer for the GNOME desktop. It "
+"Eye of GNOME is an image viewer designed for the GNOME desktop. It "
 "integrates with the GTK look and feel of GNOME, and supports many image "
 "formats for viewing single images or images in a collection."
 msgstr ""
-"Праглядальнік выяў – гэта афіцыйны праглядальнік выяў для асяроддзя GNOME. "
-"Гэта праграма адпавядае патрабаванням да інтэрфейсаў GTK і GNOME і "
-"падтрымлівае разнастайныя фарматы для прагляду як асобных выяў, так і "
-"калекцый."
+"Вока GNOME — праглядальнік выяў для асяроддзя GNOME. Гэта праграма адпавядае "
+"патрабаванням да інтэрфейсаў GTK і GNOME, падтрымлівае разнастайныя фарматы "
+"выяў, а таксама рэжым прагляду як асобных выяў, так і калекцый."
 
 #: data/eog.appdata.xml.in:14
 msgid ""
-"Image Viewer also allows to view the images in a fullscreen slideshow mode "
-"or set an image as the desktop wallpaper. It reads the camera tags to "
-"automatically rotate your images in the correct portrait or landscape "
-"orientation."
+"It also allows to view the images in a fullscreen slideshow mode or set an "
+"image as the desktop wallpaper. It reads the camera tags to automatically "
+"rotate your images in the correct portrait or landscape orientation."
 msgstr ""
-"Таксама праглядальнік выяў дазваляе праглядаць выявы ў поўнаэкранным рэжыме "
-"слайдшоу, а яшчэ прызначаць фонавыя выявы для рабочага стала. Праграма чытае "
-"тэгі фотаапаратаў, каб аўтаматычна паварочваць выявы ў партрэтную або "
-"альбомную арыентацыю."
+"Таксама праграма дазваляе праглядаць выявы ў поўнаэкранным рэжыме, змяняць "
+"фон працоўнага стала, а яшчэ чытае тэгі фотаапаратаў, каб аўтаматычна "
+"паварочваць выявы ў партрэтную або альбомную арыентацыю."
 
 #: data/eog-gear-menu.ui:6
 msgid "_Open…"
@@ -61,12 +58,12 @@ msgid "Op_en With…"
 msgstr "Ад_крыць праз…"
 
 #: data/eog-gear-menu.ui:16 data/popup-menus.ui:12
-#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:476
+#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:462
 msgid "_Save"
 msgstr "_Захаваць"
 
 #: data/eog-gear-menu.ui:20 data/popup-menus.ui:16
-#: src/eog-error-message-area.c:133
+#: src/eog-error-message-area.c:135
 msgid "Save _As…"
 msgstr "Захаваць _як…"
 
@@ -119,7 +116,7 @@ msgid "_Help"
 msgstr "_Даведка"
 
 #: data/eog-gear-menu.ui:83
-msgid "_About Image Viewer"
+msgid "_About Eye of GNOME"
 msgstr "_Аб праграме"
 
 #: data/eog-details-dialog.ui:9
@@ -183,10 +180,10 @@ msgid "File Name Preview"
 msgstr "Папярэдні прагляд назвы файла"
 
 #: data/eog-multiple-save-as-dialog.ui:388
-#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:123
-#: src/eog-file-chooser.c:467 src/eog-file-chooser.c:475
-#: src/eog-file-chooser.c:483 src/eog-window.c:3326 src/eog-window.c:3329
-#: src/eog-window.c:3561
+#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:125
+#: src/eog-file-chooser.c:453 src/eog-file-chooser.c:461
+#: src/eog-file-chooser.c:469 src/eog-window.c:3331 src/eog-window.c:3334
+#: src/eog-window.c:3566
 msgid "_Cancel"
 msgstr "_Скасаваць"
 
@@ -326,7 +323,7 @@ msgstr "Перайсці да першай выявы ў галерэі"
 msgid "_First Image"
 msgstr "Да пер_шай выявы"
 
-#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2111
+#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2108
 msgid "Go to the previous image of the gallery"
 msgstr "Перайсці да папярэдняй выявы ў галерэі"
 
@@ -334,7 +331,7 @@ msgstr "Перайсці да папярэдняй выявы ў галерэі"
 msgid "_Previous Image"
 msgstr "Да _папярэдняй выявы"
 
-#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2099
+#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2096
 msgid "Go to the next image of the gallery"
 msgstr "Перайсці да наступнай выявы ў галерэі"
 
@@ -374,7 +371,7 @@ msgstr "Дапасаваць выяву да памераў акна"
 msgid "_Best Fit"
 msgstr "_Дапасаваць як найлепш"
 
-#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2126
+#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2123
 msgid "Rotate the image 90 degrees to the left"
 msgstr "Павярнуць выяву на 90° улева"
 
@@ -382,7 +379,7 @@ msgstr "Павярнуць выяву на 90° улева"
 msgid "Rotate Counter_clockwise"
 msgstr "Павярнуць супраць _гадзіннікавай стрэлкі"
 
-#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2137
+#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2134
 msgid "Rotate the image 90 degrees to the right"
 msgstr "Павярнуць выяву на 90° управа"
 
@@ -472,157 +469,162 @@ msgstr "Паказаць/схаваць меню праграмы"
 
 #: data/help-overlay.ui:96
 msgctxt "shortcut window"
+msgid "Show preferences"
+msgstr "Паказаць налады"
+
+#: data/help-overlay.ui:103
+msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Спалучэнні клавіш"
 
-#: data/help-overlay.ui:104
+#: data/help-overlay.ui:111
 msgctxt "shortcut window"
 msgid "Zoom"
 msgstr "Маштабаванне"
 
-#: data/help-overlay.ui:108 data/help-overlay.ui:123
+#: data/help-overlay.ui:115 data/help-overlay.ui:130
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Павялічыць"
 
-#: data/help-overlay.ui:115 data/help-overlay.ui:130
+#: data/help-overlay.ui:122 data/help-overlay.ui:137
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Паменшыць"
 
-#: data/help-overlay.ui:137
+#: data/help-overlay.ui:144
 msgctxt "shortcut window"
 msgid "Actual size"
 msgstr "Фактычны памер"
 
-#: data/help-overlay.ui:144
+#: data/help-overlay.ui:151
 msgctxt "shortcut window"
 msgid "Best fit"
 msgstr "Дапасаваць як найлепш"
 
-#: data/help-overlay.ui:152
+#: data/help-overlay.ui:159
 msgctxt "shortcut window"
 msgid "Browsing Images"
 msgstr "Агляд выяў"
 
-#: data/help-overlay.ui:157 data/help-overlay.ui:165 data/help-overlay.ui:206
-#: data/help-overlay.ui:214
+#: data/help-overlay.ui:164 data/help-overlay.ui:172 data/help-overlay.ui:213
+#: data/help-overlay.ui:221
 msgctxt "shortcut window"
 msgid "Go to the next image in the folder"
 msgstr "Перайсці да наступнай выявы ў папцы"
 
-#: data/help-overlay.ui:173 data/help-overlay.ui:181 data/help-overlay.ui:190
-#: data/help-overlay.ui:198
+#: data/help-overlay.ui:180 data/help-overlay.ui:188 data/help-overlay.ui:197
+#: data/help-overlay.ui:205
 msgctxt "shortcut window"
 msgid "Go to the previous image in the folder"
 msgstr "Перайсці да папярэдняй выявы ў папцы"
 
-#: data/help-overlay.ui:221
+#: data/help-overlay.ui:228
 msgctxt "shortcut window"
 msgid "Go to the first image in the folder"
 msgstr "Перайсці да першай выявы ў папцы"
 
-#: data/help-overlay.ui:228
+#: data/help-overlay.ui:235
 msgctxt "shortcut window"
 msgid "Go to the last image in the folder"
 msgstr "Перайсці да апошняй выявы ў папцы"
 
-#: data/help-overlay.ui:235
+#: data/help-overlay.ui:242
 msgctxt "shortcut window"
 msgid "Go to a random image in the folder"
 msgstr "Перайсці да выпадкова выбранай выявы ў папцы"
 
-#: data/help-overlay.ui:242
+#: data/help-overlay.ui:249
 msgctxt "shortcut window"
 msgid "Show presenter with separate controls"
 msgstr "Прэзентацыя з адасобленымі сродкамі кіравання"
 
-#: data/help-overlay.ui:249
+#: data/help-overlay.ui:256
 msgctxt "shortcut window"
 msgid "Show/Hide the image gallery"
 msgstr "Паказваць/схаваць галерэю выяў"
 
-#: data/help-overlay.ui:257
+#: data/help-overlay.ui:264
 msgctxt "shortcut window"
 msgid "Rotation"
 msgstr "Паварот"
 
-#: data/help-overlay.ui:261 data/help-overlay.ui:276
+#: data/help-overlay.ui:268 data/help-overlay.ui:283
 msgctxt "shortcut window"
 msgid "Rotate clockwise"
 msgstr "Павярнуць па ходу гадзіннікавай стрэлкі"
 
-#: data/help-overlay.ui:268 data/help-overlay.ui:283
+#: data/help-overlay.ui:275 data/help-overlay.ui:290
 msgctxt "shortcut window"
 msgid "Rotate counterclockwise"
 msgstr "Павярнуць супраць гадзіннікавай стрэлкі"
 
-#: data/help-overlay.ui:291
+#: data/help-overlay.ui:298
 msgctxt "shortcut window"
 msgid "Fullscreen"
 msgstr "Поўнаэкранны рэжым"
 
-#: data/help-overlay.ui:296
+#: data/help-overlay.ui:303
 msgctxt "shortcut window"
 msgid "Enter/Leave fullscreen"
 msgstr "Увайсці або выйсці з поўнаэкраннага рэжыму"
 
-#: data/help-overlay.ui:303
+#: data/help-overlay.ui:310
 msgctxt "shortcut window"
 msgid "Start/Stop slideshow"
 msgstr "Пачаць або спыніць слайдшоу"
 
-#: data/help-overlay.ui:310
+#: data/help-overlay.ui:317
 msgctxt "shortcut window"
 msgid "Pause slideshow"
 msgstr "Прыпыніць слайдшоу"
 
-#: data/help-overlay.ui:318
+#: data/help-overlay.ui:325
 msgctxt "shortcut window"
 msgid "Common"
 msgstr "Асноўныя"
 
-#: data/help-overlay.ui:323
+#: data/help-overlay.ui:330
 msgctxt "shortcut window"
 msgid "Copy to clipboard"
-msgstr "Скапіраваць у буфер абмену"
+msgstr "Скапіяваць у буфер абмену"
 
-#: data/help-overlay.ui:330
+#: data/help-overlay.ui:337
 msgctxt "shortcut window"
 msgid "Undo"
 msgstr "Адрабіць"
 
-#: data/help-overlay.ui:337
+#: data/help-overlay.ui:344
 msgctxt "shortcut window"
 msgid "Move to Trash"
 msgstr "Выкінуць у сметніцу"
 
-#: data/help-overlay.ui:344
+#: data/help-overlay.ui:351
 msgctxt "shortcut window"
 msgid "Delete image permanently"
 msgstr "Выдаліць незваротна"
 
-#: data/help-overlay.ui:352
+#: data/help-overlay.ui:359
 msgctxt "shortcut window"
 msgid "Scrolling"
 msgstr "Прагортка"
 
-#: data/help-overlay.ui:357
+#: data/help-overlay.ui:364
 msgctxt "shortcut window"
 msgid "Scroll left in a large image"
 msgstr "Прагортка ўлева для вялікай выявы"
 
-#: data/help-overlay.ui:364
+#: data/help-overlay.ui:371
 msgctxt "shortcut window"
 msgid "Scroll right in a large image"
 msgstr "Прагортка ўправа для вялікай выявы"
 
-#: data/help-overlay.ui:371
+#: data/help-overlay.ui:378
 msgctxt "shortcut window"
 msgid "Scroll up in a large image"
 msgstr "Прагортка ўверх для вялікай выявы"
 
-#: data/help-overlay.ui:378
+#: data/help-overlay.ui:385
 msgctxt "shortcut window"
 msgid "Scroll down in a large image"
 msgstr "Прагортка ўніз для вялікай выявы"
@@ -900,9 +902,9 @@ msgstr "Адкрыць праз…"
 
 #: data/popup-menus.ui:28
 msgid "_Copy"
-msgstr "С_капіраваць"
+msgstr "С_капіяваць"
 
-#: data/popup-menus.ui:34 src/eog-window.c:3564
+#: data/popup-menus.ui:34 src/eog-window.c:3569
 msgid "Move to _Trash"
 msgstr "Вы_кінуць у сметніцу"
 
@@ -980,51 +982,51 @@ msgstr "_Выберыце выявы, якія трэба захаваць:"
 msgid "If you don’t save, all your changes will be lost."
 msgstr "Калі вы не захаваеце выявы, усе змены будуць незваротна страчаны."
 
-#: src/eog-error-message-area.c:128 src/eog-window.c:935
+#: src/eog-error-message-area.c:130 src/eog-window.c:940
 msgid "_Reload"
 msgstr "Пера_загрузіць"
 
-#: src/eog-error-message-area.c:137
+#: src/eog-error-message-area.c:139
 msgid "Open with _Document Viewer"
 msgstr "Адкрыць праз _Праглядальнік дакументаў"
 
-#: src/eog-error-message-area.c:219
+#: src/eog-error-message-area.c:221
 #, c-format
 msgid "Could not load image “%s”."
 msgstr "Не ўдалося загрузіць выяву «%s»."
 
-#: src/eog-error-message-area.c:261
+#: src/eog-error-message-area.c:263
 #, c-format
 msgid "Could not save image “%s”."
 msgstr "Не ўдалося захаваць выяву «%s»."
 
-#: src/eog-error-message-area.c:304
+#: src/eog-error-message-area.c:306
 #, c-format
 msgid "No images found in “%s”."
 msgstr "У «%s» не знойдзена выяў."
 
-#: src/eog-error-message-area.c:311
+#: src/eog-error-message-area.c:313
 msgid "The given locations contain no images."
 msgstr "Указаныя размяшчэнні не змяшчаюць выяў."
 
-#: src/eog-error-message-area.c:350
+#: src/eog-error-message-area.c:354
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first "
+"This image contains multiple pages. Eye of GNOME displays only the first "
 "page.\n"
 "Do you want to open the image with the Document Viewer to see all pages?"
 msgstr ""
-"Выява змяшчае некалькі старонак. Праглядальнік выяў паказвае толькі першую "
+"Выява змяшчае некалькі старонак. Вока GNOME паказвае толькі першую "
 "старонку.\n"
 "Хочаце адкрыць выяву праз Праглядальнік дакументаў, каб паглядзець усе "
 "старонкі?"
 
-#: src/eog-error-message-area.c:355
+#: src/eog-error-message-area.c:359
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first "
+"This image contains multiple pages. Eye of GNOME displays only the first "
 "page.\n"
 "You may want to install the Document Viewer to see all pages."
 msgstr ""
-"Выява змяшчае некалькі старонак. Праглядальнік выяў паказвае толькі першую "
+"Выява змяшчае некалькі старонак. Вока GNOME паказвае толькі першую "
 "старонку.\n"
 "Каб паглядзець усе старонкі, можна ўсталяваць Праглядальнік дакументаў."
 
@@ -1049,11 +1051,10 @@ msgstr "Фармат файла невядомы або не падтрымлі�
 
 #: src/eog-file-chooser.c:125
 msgid ""
-"Image Viewer could not determine a supported writable file format based on "
-"the filename."
+"Could not determine a supported writable file format based on the filename."
 msgstr ""
-"Праграма не можа вызначыць з імені файла фармат для запісу, які б "
-"падтрымліваўся Праглядальнікам выяў."
+"З назвы файла не ўдалося вызначыць фармат запісу, які б падтрымліваўся "
+"праграмай"
 
 #: src/eog-file-chooser.c:126
 msgid "Please try a different file extension like .png or .jpg."
@@ -1073,19 +1074,19 @@ msgstr "Усе файлы"
 msgid "Supported image files"
 msgstr "Выдомыя файлы выяў"
 
-#: src/eog-file-chooser.c:468 src/eog-file-chooser.c:484
+#: src/eog-file-chooser.c:454 src/eog-file-chooser.c:470
 msgid "_Open"
 msgstr "_Адкрыць"
 
-#: src/eog-file-chooser.c:470
+#: src/eog-file-chooser.c:456
 msgid "Open Image"
 msgstr "Адкрыццё выявы"
 
-#: src/eog-file-chooser.c:478
+#: src/eog-file-chooser.c:464
 msgid "Save Image"
 msgstr "Захаванне выявы"
 
-#: src/eog-file-chooser.c:486
+#: src/eog-file-chooser.c:472
 msgid "Open Folder"
 msgstr "Адкрыццё папкі"
 
@@ -1104,22 +1105,22 @@ msgstr "Няўдалая трансфармацыя."
 msgid "EXIF not supported for this file format."
 msgstr "Гэты фармат файлаў не падтрымлівае EXIF."
 
-#: src/eog-image.c:1281
+#: src/eog-image.c:1282
 #, c-format
 msgid "Image loading failed."
 msgstr "Няўдалая загрузка выявы."
 
-#: src/eog-image.c:1870 src/eog-image.c:1990
+#: src/eog-image.c:1871 src/eog-image.c:1991
 #, c-format
 msgid "No image loaded."
 msgstr "Выява не загружана."
 
-#: src/eog-image.c:1878 src/eog-image.c:1999
+#: src/eog-image.c:1879 src/eog-image.c:2000
 #, c-format
 msgid "You do not have the permissions necessary to save the file."
 msgstr "Вы не маеце дазволаў, патрэбных для захавання файла."
 
-#: src/eog-image.c:1888 src/eog-image.c:2010
+#: src/eog-image.c:1889 src/eog-image.c:2011
 #, c-format
 msgid "Temporary file creation failed."
 msgstr "Не ўдалося стварыць часовы файл."
@@ -1330,20 +1331,16 @@ msgstr "%d/%d"
 msgid "Taken on"
 msgstr "Дата здымкі"
 
-#: src/eog-uri-converter.c:989
+#: src/eog-uri-converter.c:930
 #, c-format
 msgid "At least two file names are equal."
 msgstr "Прынамсі дзве назвы файлаў аднолькавыя."
 
 #: src/eog-util.c:72
-msgid "Could not display help for Image Viewer"
-msgstr "Не ўдалося паказаць даведку для Праглядальніка выяў"
+msgid "Could not display help for Eye of GNOME"
+msgstr "Не ўдалося паказаць даведку для Вока GNOME"
 
-#: src/eog-util.c:120
-msgid " (invalid Unicode)"
-msgstr " (хібны Унікод)"
-
-#: src/eog-util.c:515
+#: src/eog-util.c:474
 #, c-format
 msgid "%i × %i pixel"
 msgid_plural "%i × %i pixels"
@@ -1357,7 +1354,7 @@ msgstr[2] "%i × %i пікселяў"
 #. * - image height
 #. * - image size in bytes
 #. * - zoom in percent
-#: src/eog-window.c:546
+#: src/eog-window.c:551
 #, c-format
 msgid "%i × %i pixel  %s    %i%%"
 msgid_plural "%i × %i pixels  %s    %i%%"
@@ -1365,12 +1362,12 @@ msgstr[0] "%i × %i піксель, %s, %i%%"
 msgstr[1] "%i × %i пікселі %s, %i%%"
 msgstr[2] "%i × %i пікселяў %s, %i%%"
 
-#: src/eog-window.c:937 src/eog-window.c:2722
+#: src/eog-window.c:942 src/eog-window.c:2728
 msgctxt "MessageArea"
 msgid "Hi_de"
 msgstr "С_хаваць"
 
-#: src/eog-window.c:945
+#: src/eog-window.c:950
 #, c-format
 msgid ""
 "The image “%s” has been modified by an external application. Would you like "
@@ -1382,22 +1379,22 @@ msgstr "Выява «%s» зменена ў іншай праграме. Пер�
 #. * - the original filename
 #. * - the current image's position in the queue
 #. * - the total number of images queued for saving
-#: src/eog-window.c:1199
+#: src/eog-window.c:1204
 #, c-format
 msgid "Saving image “%s” (%u/%u)"
 msgstr "Захаванне выявы «%s» (%u/%u)"
 
-#: src/eog-window.c:1627
+#: src/eog-window.c:1634
 #, c-format
 msgid "Opening image “%s”"
 msgstr "Адкрыццё выявы «%s»"
 
 #. L10N: This the reason why the screensaver is inhibited.
-#: src/eog-window.c:2027
+#: src/eog-window.c:2034
 msgid "Viewing a slideshow"
 msgstr "Прагляд слайдшоу"
 
-#: src/eog-window.c:2248
+#: src/eog-window.c:2255
 #, c-format
 msgid ""
 "Error printing file:\n"
@@ -1406,15 +1403,15 @@ msgstr ""
 "Памылка друку файла:\n"
 "%s"
 
-#: src/eog-window.c:2670 src/eog-window.c:2685
+#: src/eog-window.c:2676 src/eog-window.c:2691
 msgid "Error launching System Settings: "
 msgstr "Памылка запуску модуля сістэмных налад: "
 
-#: src/eog-window.c:2720
+#: src/eog-window.c:2726
 msgid "_Open Background Preferences"
-msgstr "_Адкрыць параметры фону стала"
+msgstr "_Адкрыць налады фону стала"
 
-#: src/eog-window.c:2734
+#: src/eog-window.c:2740
 #, c-format
 msgid ""
 "The image “%s” has been set as Desktop Background. Would you like to modify "
@@ -1422,11 +1419,11 @@ msgid ""
 msgstr ""
 "Выява «%s» зроблена фонам працоўнага стала. Ці хочаце змяніць яго выгляд?"
 
-#: src/eog-window.c:3221
+#: src/eog-window.c:3226
 msgid "Saving image locally…"
 msgstr "Захаванне лакальнай копіі выявы…"
 
-#: src/eog-window.c:3302
+#: src/eog-window.c:3307
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1435,7 +1432,7 @@ msgstr ""
 "Сапраўды незваротна\n"
 "выдаліць «%s»?"
 
-#: src/eog-window.c:3305
+#: src/eog-window.c:3310
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1453,41 +1450,41 @@ msgstr[2] ""
 "Сапраўды незваротна выдаліць\n"
 "%d вылучаных выяў?"
 
-#: src/eog-window.c:3327 src/eog-window.c:3572
+#: src/eog-window.c:3332 src/eog-window.c:3577
 msgid "_Delete"
 msgstr "_Выдаліць"
 
-#: src/eog-window.c:3330 src/eog-window.c:3574
+#: src/eog-window.c:3335 src/eog-window.c:3579
 msgid "_Yes"
 msgstr "_Так"
 
 #. add 'dont ask again' button
-#: src/eog-window.c:3334 src/eog-window.c:3566
+#: src/eog-window.c:3339 src/eog-window.c:3571
 msgid "Do _not ask again during this session"
 msgstr "_Больш не пытаць у гэтым сеансе"
 
-#: src/eog-window.c:3378
+#: src/eog-window.c:3383
 #, c-format
 msgid "Couldn’t retrieve image file"
 msgstr "Не ўдалося прачытаць файл выявы"
 
-#: src/eog-window.c:3394
+#: src/eog-window.c:3399
 #, c-format
 msgid "Couldn’t retrieve image file information"
 msgstr "Не ўдалося атрымаць звесткі аб файле выявы"
 
-#: src/eog-window.c:3410 src/eog-window.c:3633
+#: src/eog-window.c:3415 src/eog-window.c:3638
 #, c-format
 msgid "Couldn’t delete file"
 msgstr "Не ўдалося выдаліць файл"
 
 #. set dialog error message
-#: src/eog-window.c:3455 src/eog-window.c:3729
+#: src/eog-window.c:3460 src/eog-window.c:3734
 #, c-format
 msgid "Error on deleting image %s"
 msgstr "Памылка выдалення выявы %s"
 
-#: src/eog-window.c:3534
+#: src/eog-window.c:3539
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1496,7 +1493,7 @@ msgstr ""
 "Сапраўды выкінуць\n"
 "«%s» у сметніцу?"
 
-#: src/eog-window.c:3537
+#: src/eog-window.c:3542
 #, c-format
 msgid ""
 "A trash for “%s” couldn’t be found. Do you want to remove this image "
@@ -1505,7 +1502,7 @@ msgstr ""
 "Не ўдалося знайсці сметніцу для «%s». Сапраўды незваротна выдаліць гэту "
 "выяву?"
 
-#: src/eog-window.c:3542
+#: src/eog-window.c:3547
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1523,7 +1520,7 @@ msgstr[2] ""
 "Сапраўды выкінуць\n"
 "%d вылучаных выяў у сметніцу?"
 
-#: src/eog-window.c:3547
+#: src/eog-window.c:3552
 msgid ""
 "Some of the selected images can’t be moved to the trash and will be removed "
 "permanently. Are you sure you want to proceed?"
@@ -1531,28 +1528,24 @@ msgstr ""
 "Некаторыя з вылучаных выяў не ўдалося выкінуць у сметніцу, таму яны будуць "
 "выдалены незваротна. Працягваць?"
 
-#: src/eog-window.c:3611 src/eog-window.c:3625
+#: src/eog-window.c:3616 src/eog-window.c:3630
 #, c-format
 msgid "Couldn’t access trash."
 msgstr "Не ўдалося атрымаць доступ да сметніцы."
 
-#: src/eog-window.c:4323
-msgid "Shrink or enlarge the current image"
-msgstr "Паменшыць ці павялічыць бягучую выяву"
-
-#: src/eog-window.c:4382
+#: src/eog-window.c:4345
 msgid "Show the current image in fullscreen mode"
 msgstr "Паказаць гэтую выяву ў поўнаэкранным рэжыме"
 
-#: src/eog-window.c:4455
+#: src/eog-window.c:4418
 msgid "Properties"
 msgstr "Уласцівасці"
 
-#: src/eog-window.c:5588
-msgid "The GNOME image viewer."
-msgstr "Праглядальнік выяў GNOME."
+#: src/eog-window.c:5547
+msgid "Image viewer for GNOME"
+msgstr "Праглядальнік выяў для GNOME"
 
-#: src/eog-window.c:5591
+#: src/eog-window.c:5550
 msgid "translator-credits"
 msgstr ""
 "Ales Nyakhaychyk <nab mail by>\n"
@@ -1566,10 +1559,6 @@ msgstr ""
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
-
-#: src/main.c:56
-msgid "GNOME Image Viewer"
-msgstr "Праглядальнік выяў GNOME"
 
 #: src/main.c:63
 msgid "Open in fullscreen mode"
@@ -1590,7 +1579,8 @@ msgstr "Запусціць новую копію праграмы у дадат�
 #: src/main.c:67
 msgid ""
 "Open in a single window, if multiple windows are open the first one is used"
-msgstr "Адкрыць у асобным акне, калі адкрыта некалькі вокнаў, абіраецца першае"
+msgstr ""
+"Адкрыць у асобным акне, калі адкрыта некалькі вокнаў, выкарыстоўваецца першае"
 
 #: src/main.c:69
 msgid "Show the application’s version"
@@ -1605,20 +1595,33 @@ msgstr "[ФАЙЛ...]"
 #, c-format
 msgid "Run “%s --help” to see a full list of available command line options."
 msgstr ""
-"Каб убачыць спіс даступных параметраў загаднага радка, выканайце «%s --help»."
-
-#~ msgid "Eye of GNOME"
-#~ msgstr "Вока GNOME"
+"Выканайце «%s --help», каб паглядзець поўны спіс даступных параметраў "
+"каманднага радка."
 
 #~ msgid ""
-#~ "The Eye of GNOME is the official image viewer for the GNOME desktop. It "
-#~ "integrates with the GTK+ look and feel of GNOME, and supports many image "
+#~ "Image Viewer is the official image viewer for the GNOME desktop. It "
+#~ "integrates with the GTK look and feel of GNOME, and supports many image "
 #~ "formats for viewing single images or images in a collection."
 #~ msgstr ""
-#~ "Вока GNOME з'яўляецца афіцыйным праглядальнікам выяў для асяроддзя GNOME. "
-#~ "Гэта праграма адпавядае патрабаванням да інтэрфейсаў GTK+ і GNOME і "
-#~ "падтрымлівае разнастайныя фарматы выяў, а таксама рэжым прагляду як "
-#~ "асобных выяў, так і калекцый."
+#~ "Праглядальнік выяў – гэта афіцыйны праглядальнік выяў для асяроддзя "
+#~ "GNOME. Гэта праграма адпавядае патрабаванням да інтэрфейсаў GTK і GNOME і "
+#~ "падтрымлівае разнастайныя фарматы для прагляду як асобных выяў, так і "
+#~ "калекцый."
+
+#~ msgid "_About Image Viewer"
+#~ msgstr "_Аб праграме"
+
+#~ msgid "Shrink or enlarge the current image"
+#~ msgstr "Паменшыць ці павялічыць бягучую выяву"
+
+#~ msgid "The GNOME image viewer."
+#~ msgstr "Праглядальнік выяў GNOME."
+
+#~ msgid "GNOME Image Viewer"
+#~ msgstr "Праглядальнік выяў GNOME"
+
+#~ msgid " (invalid Unicode)"
+#~ msgstr " (хібны Унікод)"
 
 #~ msgid ""
 #~ "The Eye of GNOME also allows to view the images in a fullscreen slideshow "

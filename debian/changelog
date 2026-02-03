@@ -1,26 +1,116 @@
-eog (43.2-1+grm4u1) unstable; urgency=medium
+eog (47.0-1) unstable; urgency=medium
 
-  [ boyeon.choi ]
-  * [86b9b3f1] Added the patch to apply deactivate button of gallery in full screen toolbar when slideshow mode
-  * [399fe26a] Added Korean translation patch to full screen toolbar button
-  * [e09f9124] Added the patch to fixed double free error when creating thumbnail after saving
-  * [2bc5e488] [Bug:1776] Changed to 1 pixel error when saving after JPEG rotation (_save_jpeg_as_jpeg to _save_any_as_jpeg)
-  * [9a78e9af] [Bug:2012] Specify a label instead of the toggle button on the side bar
-  * [bf0466d9] [Bug:2492] Fixed zoom entry is available only digit
-  * [8e245373] [Bug:2494] Fixed popup menu not to appear when there ia not the ExifData
-  * [8c18c5b7] [Bug:2596] Removed a full screen button on the fullscreen toolbar
-  * [3eef501b] [Bug:2605] Fixed gallery button not appear in EOG_WINDOW_MODE_SLIDESHOW
-  * [4d2583be] [Bug:2496] Fixed gallery status after slideshow
-  * [2513764b] [Bug:3068] Modified that gear-menu always reacts the same
-  * [f0e4733a] [Bug:3067]Fixed the issue that show only some part of column when the directory is empty
-  * [5e7829a9] Updated show help button depends on yelp installed
-  * [51509a06] [Bug:4147] Changed the translation of the desktop file to be more polite
-  * [97852b37] [Bug:4290] Set title of close-confirmation-dialgog
-  * [dbf11662] [Bug:4161] Fixed a captured image preview non-exposure issue
-  * [9b2b65fe] Deleted the radio button of view-slideshow
-  * [acb51cf0] Set default application for camera media
+  * New upstream release
 
- -- Gooroom Autobuilder <jenkins@gooroom.kr>  Fri, 08 Mar 2024 19:03:41 +0900
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Mon, 16 Sep 2024 11:31:54 -0400
+
+eog (47~beta-1) unstable; urgency=medium
+
+  * New upstream release
+  * Add Depends: libjxl-gdk-pixbuf for jpeg-xl support
+  * Bump Standards Version to 4.7.0
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sun, 04 Aug 2024 11:35:15 -0400
+
+eog (45.3-1) unstable; urgency=medium
+
+  * New upstream release
+
+ -- Amin Bandali <bandali@ubuntu.com>  Tue, 19 Mar 2024 08:17:51 -0400
+
+eog (45.2-1) unstable; urgency=medium
+
+  * New upstream release
+    - data: Update appdata (Sabri Ünal)
+      (https://gitlab.gnome.org/GNOME/eog/-/merge_requests/158)
+  * debian/control: Bump minimum libglib2.0-dev version to 2.73.2
+    per upstream meson.build
+
+ -- Amin Bandali <bandali@ubuntu.com>  Tue, 09 Jan 2024 11:47:36 -0500
+
+eog (45.1-1) unstable; urgency=medium
+
+  * New upstream release
+  * Stop using debian/control.in and dh_gnome_clean
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Wed, 08 Nov 2023 15:12:23 +0200
+
+eog (45.0-1) unstable; urgency=medium
+
+  * New upstream release
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Mon, 18 Sep 2023 07:30:50 -0400
+
+eog (45~rc-1) unstable; urgency=medium
+
+  * New upstream release
+  * Drop translation update patches: applied in new release
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Tue, 05 Sep 2023 08:32:49 -0400
+
+eog (45~alpha-1) unstable; urgency=medium
+
+  * New upstream release
+    - The display name has been changed from Image Viewer to Eye of GNOME
+      since Loupe is GNOME's default image viewer as of GNOME 45.
+  * Cherry-pick translation updates since 45~alpha
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Wed, 16 Aug 2023 14:22:29 -0400
+
+eog (44.3-2) unstable; urgency=medium
+
+  * Release to unstable
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 21 Jul 2023 12:00:51 -0400
+
+eog (44.3-1) experimental; urgency=medium
+
+  * Team upload
+  * New upstream release
+
+ -- Jarred Wilson <jarred.wilson@canonical.com>  Wed, 12 Jul 2023 12:59:03 -0400
+
+eog (44.2-1) experimental; urgency=medium
+
+  * New upstream release (LP: #2021522)
+    - EogWindow: Fix refcount and signal handler issues around GSettings
+      handles (Felix Riemann)
+      (https://gitlab.gnome.org/GNOME/eog/-/merge_requests/153)
+    - Replace filename with basename (Khem Raj)
+      (https://gitlab.gnome.org/GNOME/eog/-/merge_requests/154)
+
+ -- Amin Bandali <bandali@ubuntu.com>  Mon, 29 May 2023 14:06:30 -0400
+
+eog (44.1-1) experimental; urgency=medium
+
+  * Team upload
+
+  [ Amin Bandali ]
+  * New upstream release
+    - EogImage: ref priv->anim to avoid double free issues (Alberto Ruiz)
+      (https://gitlab.gnome.org/GNOME/eog/-/merge_requests/150)
+    - EogImage: Do not leak animation iter (Felix Riemann)
+      (https://gitlab.gnome.org/GNOME/eog/-/merge_requests/152)
+    - segfault when switching between animated webp images (Felix Riemann)
+      (https://gitlab.gnome.org/GNOME/eog/-/issues/288)
+    - New/updated program and manual translations
+
+  [ Jeremy Bicha ]
+  * Update standards version to 4.6.2, no changes needed
+
+ -- Amin Bandali <bandali@ubuntu.com>  Thu, 27 Apr 2023 12:50:07 -0400
+
+eog (44.0-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 27 Mar 2023 08:31:11 -0400
+
+eog (44~beta-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Tue, 14 Feb 2023 15:21:18 -0500
 
 eog (43.2-1) unstable; urgency=medium
 

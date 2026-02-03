@@ -1,17 +1,17 @@
 # Swedish translation for eog manual.
-# Copyright © 2007-2021 eog's COPYRIGHT HOLDER
+# Copyright © 2007-2023 eog's COPYRIGHT HOLDER
 # This file is distributed under the same license as the eog package.
 #
 # Daniel Nylander <po@danielnylander.se>, 2007, 2008, 2009.
 # Henrik Löwendahl <henrik.lowendahl@purplescout.se>, 2011.
 # Sebastian Rasmussen <sebras@gmail.com>, 2016.
-# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2017, 2018, 2019, 2020, 2021.
+# Anders Jonsson <anders.jonsson@norsjovallen.se>, 2017, 2018, 2019, 2020, 2021, 2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: eog doc\n"
-"POT-Creation-Date: 2021-08-14 15:48+0000\n"
-"PO-Revision-Date: 2021-08-16 02:13+0200\n"
+"POT-Creation-Date: 2023-09-15 00:58+0000\n"
+"PO-Revision-Date: 2023-09-15 21:36+0200\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 2.4.2\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
 msgctxt "_"
@@ -35,8 +35,8 @@ msgstr ""
 
 #. (itstool) path: info/desc
 #: C/bug-filing.page:7
-msgid "File a bug against the <app>Image Viewer</app>."
-msgstr "Rapportera ett fel i <app>Bildvisare</app>."
+msgid "File a bug against the <app>Eye of GNOME</app>."
+msgstr "Rapportera ett fel i <app>Eye of GNOME</app>."
 
 #. (itstool) path: credit/name
 #: C/bug-filing.page:11 C/commandline.page:12 C/copy-paste.page:14
@@ -70,27 +70,27 @@ msgstr "Creative Commons DelaLika 3.0"
 
 #. (itstool) path: page/title
 #: C/bug-filing.page:19
-msgid "Report a problem with the image viewer"
-msgstr "Rapportera ett fel med bildvisaren"
+msgid "Report a problem with Eye of GNOME"
+msgstr "Rapportera ett fel med Eye of GNOME"
 
 #. (itstool) path: page/p
 #: C/bug-filing.page:20
 msgid ""
-"The <app>Image Viewer</app> is maintained by a volunteer community. You are "
+"<app>Eye of GNOME</app> is maintained by a volunteer community. You are "
 "welcome to participate."
 msgstr ""
-"<app>Bildvisare</app> underhålls av en frivillig gemenskap. Du är välkommen "
-"att deltaga."
+"<app>Eye of GNOME</app> underhålls av en frivillig gemenskap. Du är också "
+"välkommen."
 
 #. (itstool) path: page/p
 #: C/bug-filing.page:24
 msgid ""
-"If you experience problems with the image viewer (for example, if it crashes "
-"or behaves unexpectedly), or if it is missing some feature that you think it "
+"If you experience problems with Eye of GNOME (for example, if it crashes or "
+"behaves unexpectedly), or if it is missing some feature that you think it "
 "should have, please file a <em>bug report</em>. To file a bug, go to <link "
 "href=\"https://gitlab.gnome.org/GNOME/eog/issues/\"/>."
 msgstr ""
-"Om du upplever problem med bildvisaren (t.ex. om den kraschar eller beter "
+"Om du upplever problem med Eye of GNOME (t.ex. om den kraschar eller beter "
 "sig på ett oväntat sätt), eller om den saknar någon funktion som du tycker "
 "att den borde ha, skicka in en <em>felrapport</em>. För att rapportera ett "
 "fel, gå till <link href=\"https://gitlab.gnome.org/GNOME/eog/issues/\"/>."
@@ -116,8 +116,8 @@ msgid ""
 "Once you have an account, log in, and click on <gui>New issue</gui>. Before "
 "reporting a bug, please read the <link href=\"https://wiki.gnome.org/"
 "Community/GettingInTouch/BugReportingGuidelines\">bug writing guidelines</"
-"link>, and please <link href=\"https://gitlab.gnome.org/GNOME/eog/issues"
-"\">browse</link> for the bug to see if it already exists."
+"link>, and please <link href=\"https://gitlab.gnome.org/GNOME/eog/"
+"issues\">browse</link> for the bug to see if it already exists."
 msgstr ""
 "När du har ett konto, logga in, klicka på <gui>New Issue</gui>. Innan du "
 "rapporterar ett fel, läs <link href=\"https://wiki.gnome.org/Community/"
@@ -176,10 +176,10 @@ msgstr "Kommandoraden"
 #. (itstool) path: page/p
 #: C/commandline.page:27
 msgid ""
-"To start the <app>Image Viewer</app> from the <app>Terminal</app>, type "
+"To start <app>Eye of GNOME</app> from the <app>Terminal</app>, type "
 "<cmd>eog</cmd>."
 msgstr ""
-"För att starta <app>Bildvisare</app> från <app>Terminalen</app>, skriv "
+"För att starta <app>Eye of GNOME</app> från <app>Terminal</app>, skriv "
 "<cmd>eog</cmd>."
 
 #. (itstool) path: page/p
@@ -215,11 +215,11 @@ msgstr "eog mapp"
 #. (itstool) path: page/p
 #: C/commandline.page:39
 msgid ""
-"To see all the images in a folder at once, you may wish to <link xref="
-"\"view#image-gallery\">browse the image gallery</link>."
+"To see all the images in a folder at once, you may wish to <link "
+"xref=\"view#image-gallery\">browse the image gallery</link>."
 msgstr ""
-"För att se alla bilderna i en mapp på en gång kan du behöva <link xref="
-"\"view#image-gallery\">bläddra genom bildgalleriet</link>."
+"För att se alla bilderna i en mapp på en gång kan du behöva <link "
+"xref=\"view#image-gallery\">bläddra genom bildgalleriet</link>."
 
 #. (itstool) path: section/title
 #: C/commandline.page:44
@@ -302,16 +302,16 @@ msgstr "Gör bildvisaren till standardprogrammet för att visa bilder."
 
 #. (itstool) path: page/title
 #: C/default.page:25
-msgid "Open pictures in the image viewer by default"
-msgstr "Öppna bilder i bildvisaren som standard"
+msgid "Open pictures in Eye of GNOME by default"
+msgstr "Öppna bilder i Eye of GNOME som standard"
 
 #. (itstool) path: page/p
 #: C/default.page:26
 msgid ""
-"If you want to make the image viewer the default program that opens certain "
+"If you want to make Eye of GNOME the default program that opens certain "
 "image file types:"
 msgstr ""
-"Om du vill göra bildvisaren till standardprogrammet som öppnar vissa "
+"Om du vill göra Eye of GNOME till standardprogrammet som öppnar vissa "
 "bildfilstyper:"
 
 #. (itstool) path: item/p
@@ -332,18 +332,19 @@ msgstr ""
 
 #. (itstool) path: item/p
 #: C/default.page:39
-msgid "Select the <gui>Image Viewer</gui> and click <gui>Set as default</gui>."
-msgstr "Välj <gui>Bildvisare</gui> och klicka på <gui>Ange som standard</gui>."
+msgid "Select <gui>Eye of GNOME</gui> and click <gui>Set as default</gui>."
+msgstr ""
+"Välj <gui>Eye of GNOME</gui> och klicka på <gui>Ange som standard</gui>."
 
 #. (itstool) path: item/p
 #: C/default.page:41
 msgid ""
-"If <app>Image Viewer</app> is not on the <gui>Recommended Applications</gui> "
+"If <app>Eye of GNOME</app> is not on the <gui>Recommended Applications</gui> "
 "list, select it from the <gui>Other Applications</gui> list and click "
 "<gui>Set as default</gui>."
 msgstr ""
-"Om <app>Bildvisare</app> inte finns i listan <gui>Rekommenderade program</"
-"gui>, välj det från listan <gui>Övriga program</gui> och klicka på <gui>Ange "
+"Om <app>Eye of GNOME</app> inte finns i listan <gui>Rekommenderade program</"
+"gui>, välj den från listan <gui>Övriga program</gui> och klicka på <gui>Ange "
 "som standard</gui>."
 
 #. (itstool) path: item/p
@@ -355,10 +356,10 @@ msgstr "Stäng dialogrutan."
 #: C/default.page:50
 msgid ""
 "In future, when you double-click a file of the same type, it will open up in "
-"the image viewer."
+"Eye of GNOME."
 msgstr ""
 "I framtiden när du dubbelklickar på en fil av samma typ kommer den att "
-"öppnas i bildvisaren."
+"öppnas i Eye of GNOME."
 
 #. (itstool) path: info/desc
 #: C/desktop-background.page:7
@@ -395,8 +396,8 @@ msgstr ""
 
 #. (itstool) path: info/desc
 #: C/develop.page:7
-msgid "Improve the <app>Image Viewer</app>"
-msgstr "Förbättra <app>Bildvisare</app>"
+msgid "Improve <app>Eye of GNOME</app>"
+msgstr "Förbättra <app>Eye of GNOME</app>"
 
 #. (itstool) path: credit/years
 #: C/develop.page:12 C/documentation.page:11 C/index.page:15
@@ -412,28 +413,24 @@ msgstr "Hjälp till att utveckla"
 #. (itstool) path: page/p
 #: C/develop.page:20
 msgid ""
-"The <app>Image Viewer</app> is developed and maintained by a volunteer "
+"<app>Eye of GNOME</app> is developed and maintained by a volunteer "
 "community. You are welcome to participate."
 msgstr ""
-"<app>Bildvisare</app> utvecklas och underhålls av en frivillig gemenskap. Du "
-"är välkommen att deltaga."
+"<app>Eye of GNOME</app> utvecklas och underhålls av en frivillig gemenskap. "
+"Du är också välkommen."
 
 #. (itstool) path: page/p
 #: C/develop.page:23
 msgid ""
 "If you would like to <link href=\"https://wiki.gnome.org/Apps/EyeOfGnome/"
 "PlaceForNewIdeas\">help develop</link> the <app>Image Viewer</app>, you can "
-"get in touch with the developers using <link href=\"https://cbe005.chat."
-"mibbit.com/?url=irc%3A%2F%2Firc.gnome.org%2Feog\">irc</link>, or via our "
-"<link href=\"https://mail.gnome.org/mailman/listinfo/eog-list\">mailing "
-"list</link>."
+"get in touch with the developers via <link href=\"https://discourse.gnome."
+"org/tag/eog\">GNOME Discourse</link>."
 msgstr ""
 "Om du skulle vilja <link href=\"https://wiki.gnome.org/Apps/EyeOfGnome/"
 "PlaceForNewIdeas\">hjälpa till att utveckla</link> <app>Bildvisare</app> kan "
-"du komma i kontakt med utvecklarna via <link href=\"https://cbe005.chat."
-"mibbit.com/?url=irc%3A%2F%2Firc.gnome.org%2Feog\">irc</link> eller via vår "
-"<link href=\"https://mail.gnome.org/mailman/listinfo/eog-list\">sändlista</"
-"link>."
+"du komma i kontakt med utvecklarna via <link href=\"https://discourse.gnome."
+"org/tag/eog\">GNOME Discourse</link>."
 
 #. (itstool) path: info/desc
 #: C/documentation.page:6
@@ -448,33 +445,37 @@ msgstr "Hjälp till att skriva dokumentation"
 #. (itstool) path: page/p
 #: C/documentation.page:20
 msgid ""
-"The <app>Image Viewer</app> documentation is maintained by a volunteer "
+"The <app>Eye of GNOME</app> documentation is maintained by a volunteer "
 "community. You are welcome to participate."
 msgstr ""
-"Dokumentationen för <app>Bildvisare</app> underhålls av en frivillig "
-"gemenskap. Du är välkommen att deltaga."
+"Dokumentationen för <app>Eye of GNOME</app> underhålls av en frivillig "
+"gemenskap. Du är också välkommen."
 
 #. (itstool) path: page/p
 #: C/documentation.page:23
 msgid ""
 "To contribute to the Documentation Project, feel free to get in touch with "
-"us using <link href=\"https://cbe003.chat.mibbit.com/?url=irc%3A%2F%2Firc."
-"gnome.org%2Fdocs\">irc</link>, or via our <link href=\"https://mail.gnome."
-"org/mailman/listinfo/gnome-doc-list\">mailing list</link>."
+"us in <link href=\"https://matrix.to/#/#docs:gnome.org\">#docs:gnome.org</"
+"link> on <link xref=\"help:gnome-help/help-matrix\">Matrix</link> or <link "
+"href=\"https://web.libera.chat/#gnome-docs\">#gnome-docs</link> on irc."
+"libera.chat, or via <link href=\"https://discourse.gnome.org/tag/"
+"documentation\">GNOME Discourse</link>."
 msgstr ""
-"För att bidra till Dokumentationsprojektet, tag kontakt med oss via <link "
-"href=\"https://cbe003.chat.mibbit.com/?url=irc%3A%2F%2Firc.gnome.org%2Fdocs"
-"\">irc</link> eller via vår <link href=\"https://mail.gnome.org/mailman/"
-"listinfo/gnome-doc-list\">sändlista</link>."
+"Om du vill bidra till dokumentationsprojektet är du välkommen att ta kontakt "
+"med oss via <link href=\"https://matrix.to/#/#docs:gnome.org\">#docs:gnome."
+"org</link> på <link xref=\"help:gnome-help/help-matrix\">Matrix</link> eller "
+"<link href=\"https://web.libera.chat/#gnome-docs\">#gnome-docs</link> på irc."
+"libera.chat, eller via <link href=\"https://discourse.gnome.org/tag/"
+"documentation\">GNOME Discourse</link>."
 
 #. (itstool) path: page/p
-#: C/documentation.page:25
+#: C/documentation.page:30
 msgid ""
-"Our <link href=\"https://wiki.gnome.org/DocumentationProject/Contributing"
-"\">wiki</link> page contains useful information."
+"Our <link href=\"https://wiki.gnome.org/DocumentationProject/"
+"Contributing\">wiki</link> page contains useful information."
 msgstr ""
-"Vår <link href=\"https://wiki.gnome.org/DocumentationProject/Contributing"
-"\">wiki</link>-sida innehåller användbar information."
+"Vår <link href=\"https://wiki.gnome.org/DocumentationProject/"
+"Contributing\">wiki</link>-sida innehåller användbar information."
 
 #. (itstool) path: info/desc
 #: C/edit.page:7
@@ -498,14 +499,15 @@ msgstr "Redigera en bild"
 #. (itstool) path: section/p
 #: C/edit.page:26
 msgid ""
-"The image viewer can only be used to view pictures; it can't edit them. For "
-"that, you must use a picture editing application, like the <app>GIMP</app> "
-"image editor. To open a picture for editing in a different application:"
+"<app>Eye of GNOME</app> can only be used to view pictures; it can't edit "
+"them. For that, you must use a picture editing application, like the "
+"<app>GIMP</app> image editor. To open a picture for editing in a different "
+"application:"
 msgstr ""
-"Bildvisaren kan endast användas för att visa bilder, den kan inte redigera "
-"dem. För att göra det måste du använda ett bildredigeringsprogram, så som "
-"bildredigeraren <app>GIMP</app>. För att öppna en bild för redigering i ett "
-"annat program:"
+"<app>Eye of GNOME</app> kan endast användas för att visa bilder, den kan "
+"inte redigera dem. För att göra det måste du använda ett "
+"bildredigeringsprogram, såsom bildredigeraren <app>GIMP</app>. För att öppna "
+"en bild för redigering i ett annat program:"
 
 #. (itstool) path: item/p
 #: C/edit.page:31
@@ -529,11 +531,11 @@ msgstr ""
 #. (itstool) path: item/p
 #: C/edit.page:42
 msgid ""
-"The <app>Image Viewer</app> will detect that the picture has been changed "
-"and will reload it."
+"<app>Eye of GNOME</app> will detect that the picture has been changed and "
+"will reload it."
 msgstr ""
-"<app>Bildvisare</app> kommer att upptäcka att bilden har ändrats och kommer "
-"att läsa in den på nytt."
+"<app>Eye of GNOME</app> kommer att upptäcka att bilden har ändrats och "
+"kommer att läsa in den på nytt."
 
 #. (itstool) path: section/title
 #: C/edit.page:49
@@ -594,11 +596,11 @@ msgstr ""
 #. (itstool) path: item/p
 #: C/flip-rotate.page:32
 msgid ""
-"If you want to keep the picture rotated in this way, click <gui style="
-"\"menuitem\">Save</gui>."
+"If you want to keep the picture rotated in this way, click <gui "
+"style=\"menuitem\">Save</gui>."
 msgstr ""
-"Om du vill behålla bilden roterad på detta sätt, klicka på <gui style="
-"\"menuitem\">Spara</gui>."
+"Om du vill behålla bilden roterad på detta sätt, klicka på <gui "
+"style=\"menuitem\">Spara</gui>."
 
 #. (itstool) path: item/p
 #: C/flip-rotate.page:33
@@ -654,7 +656,7 @@ msgid ""
 "Pictures are saved in a specific file format, like JPEG or PNG. You can "
 "convert from one file format to another."
 msgstr ""
-"Bilder sparas i ett visst filformat så som JPEG eller PNG. Du kan konvertera "
+"Bilder sparas i ett visst filformat såsom JPEG eller PNG. Du kan konvertera "
 "från ett filformat till ett annat."
 
 #. (itstool) path: section/title
@@ -949,31 +951,31 @@ msgstr ""
 
 #. (itstool) path: info/desc
 #: C/index.page:7
-msgid "Help for the Eye of GNOME Image Viewer."
-msgstr "Handbok för Eye of GNOME bildvisare."
+msgid "Help for Eye of GNOME"
+msgstr "Hjälp för Eye of GNOME"
 
 #. (itstool) path: info/title
 #: C/index.page:8
 msgctxt "link:trail"
-msgid "Image Viewer"
-msgstr "Bildvisare"
+msgid "Eye of GNOME"
+msgstr "Eye of GNOME"
 
 #. (itstool) path: info/title
 #: C/index.page:9
 msgctxt "link"
-msgid "Eye of GNOME Image Viewer"
-msgstr "Eye of GNOME bildvisare"
+msgid "Eye of GNOME"
+msgstr "Eye of GNOME"
 
 #. (itstool) path: info/title
 #: C/index.page:10
 msgctxt "text"
-msgid "Eye of GNOME Image Viewer"
-msgstr "Eye of GNOME bildvisare"
+msgid "Eye of GNOME"
+msgstr "Eye of GNOME"
 
 #. (itstool) path: page/title
 #: C/index.page:20
-msgid "<_:media-1/> Eye of GNOME Image Viewer"
-msgstr "<_:media-1/> Eye of GNOME bildvisare"
+msgid "<_:media-1/> Eye of GNOME"
+msgstr "<_:media-1/> Eye of GNOME"
 
 #. (itstool) path: section/title
 #: C/index.page:23
@@ -1037,12 +1039,12 @@ msgid ""
 "format."
 msgstr ""
 "<app>Eye of GNOME</app> är en bildvisare. Med den kan du visa bilder i <link "
-"xref=\"formats-view\">nästan alla format</link>. Den kan hantera <link xref="
-"\"view#image-gallery\">stora samlingar</link> av bilder och kan visa ett "
-"<link xref=\"slideshow\">bildspel</link>. Du kan också göra grundläggande "
-"ändringar i bilder så som att <link xref=\"flip-rotate\">rotera</link> dem "
-"eller <link xref=\"format-change\">konvertera dem</link> till ett annat "
-"filformat."
+"xref=\"formats-view\">nästan alla format</link>. Den kan hantera <link "
+"xref=\"view#image-gallery\">stora samlingar</link> av bilder och kan visa "
+"ett <link xref=\"slideshow\">bildspel</link>. Du kan också göra "
+"grundläggande ändringar i bilder såsom att <link xref=\"flip-"
+"rotate\">rotera</link> eller <link xref=\"format-change\">konvertera</link> "
+"dem till ett annat filformat."
 
 #. (itstool) path: p/link
 #: C/legal.xml:4
@@ -1218,7 +1220,7 @@ msgid ""
 "View information such as camera settings and histogram, geolocation, and "
 "date."
 msgstr ""
-"Visa information så som kamerainställningar och histogram, geografisk plats "
+"Visa information såsom kamerainställningar och histogram, geografisk plats "
 "och datum."
 
 #. (itstool) path: page/title
@@ -1235,7 +1237,7 @@ msgid ""
 "picture was taken."
 msgstr ""
 "Bilder som tagits av digitalkameror lagras med en uppsjö extra information "
-"inbäddad, så som datum då bilden togs, vilka exponeringsinställningar som "
+"inbäddad, såsom datum då bilden togs, vilka exponeringsinställningar som "
 "användes i kameran och i vissa fall till och med var bilden togs."
 
 #. (itstool) path: page/p
@@ -1260,12 +1262,12 @@ msgstr ""
 #: C/plugin-exif-digital.page:39
 msgid ""
 "To show the status bar, press the menu button in the top-right corner of the "
-"window and select <guiseq><gui style=\"menuitem\">Show</gui> <gui style="
-"\"menuitem\">Status Bar</gui></guiseq>."
+"window and select <guiseq><gui style=\"menuitem\">Show</gui> <gui "
+"style=\"menuitem\">Status Bar</gui></guiseq>."
 msgstr ""
 "För att visa statusraden, tryck på menyknappen i fönstrets övre högra hörn, "
-"välj <guiseq><gui style=\"menuitem\">Visa</gui><gui style=\"menuitem"
-"\">Statusrad</gui></guiseq>."
+"välj <guiseq><gui style=\"menuitem\">Visa</gui><gui "
+"style=\"menuitem\">Statusrad</gui></guiseq>."
 
 #. (itstool) path: section/p
 #: C/plugin-exif-digital.page:42
@@ -1274,9 +1276,9 @@ msgid ""
 "<gui style=\"menuitem\">Preferences</gui> and go to the <gui>Plugins</gui> "
 "tab. Then, check <gui>Date in statusbar</gui>."
 msgstr ""
-"Tryck sedan på menyknappen i fönstrets övre högra hörn, välj <gui style="
-"\"menuitem\">Inställningar</gui> och gå till fliken <gui>Insticksmoduler</"
-"gui>. Kryssa sedan i <gui>Datum i statusraden</gui>."
+"Tryck sedan på menyknappen i fönstrets övre högra hörn, välj <gui "
+"style=\"menuitem\">Inställningar</gui> och gå till fliken "
+"<gui>Insticksmoduler</gui>. Kryssa sedan i <gui>Datum i statusraden</gui>."
 
 #. (itstool) path: section/title
 #: C/plugin-exif-digital.page:48
@@ -1299,8 +1301,8 @@ msgstr ""
 #: C/plugin-fullscreen-background.page:32 C/plugin-python-console.page:30
 #: C/plugin-send-by-mail.page:31 C/plugin-slideshow-shuffle.page:31
 msgid ""
-"In order to enable this feature, you need to have installed <link xref="
-"\"plugins\">eog-plugins</link>."
+"In order to enable this feature, you need to have installed <link "
+"xref=\"plugins\">eog-plugins</link>."
 msgstr ""
 "För att aktivera denna funktion måste du ha <link xref=\"plugins\">eog-"
 "plugins</link> installerat."
@@ -1329,13 +1331,13 @@ msgid ""
 "click <gui>Preferences</gui>. Check the histograms you want to view, listed "
 "under <gui>Histogram</gui>."
 msgstr ""
-"Tryck på menyknappen i fönstrets övre högra hörn och välj <guiseq><gui style="
-"\"menuitem\">Visa</gui><gui style=\"menuitem\">Sidopanel</gui></guiseq> för "
-"att visa kamerainställningarna som användes när fotot togs. För att också "
-"visa histogram som visar färgbalans och högdagrar/skuggor i bilden, välj "
-"<gui>Exif-visning</gui> i fliken <gui>Insticksmoduler</gui> och klicka på "
-"<gui>Inställningar</gui>. Kryssa i histogrammen som du vill visa, listade "
-"under <gui>Histogram</gui>."
+"Tryck på menyknappen i fönstrets övre högra hörn och välj <guiseq><gui "
+"style=\"menuitem\">Visa</gui><gui style=\"menuitem\">Sidopanel</gui></"
+"guiseq> för att visa kamerainställningarna som användes när fotot togs. För "
+"att också visa histogram som visar färgbalans och högdagrar/skuggor i "
+"bilden, välj <gui>Exif-visning</gui> i fliken <gui>Insticksmoduler</gui> och "
+"klicka på <gui>Inställningar</gui>. Kryssa i histogrammen som du vill visa, "
+"listade under <gui>Histogram</gui>."
 
 #. (itstool) path: item/p
 #: C/plugin-exif-digital.page:73
@@ -1386,9 +1388,9 @@ msgid ""
 "<guiseq><gui style=\"menuitem\">Show</gui><gui style=\"menuitem\">Side Pane</"
 "gui></guiseq> to show the map."
 msgstr ""
-"Tryck på menyknappen i fönstrets övre högra hörn och välj <guiseq><gui style="
-"\"menuitem\">Visa</gui><gui style=\"menuitem\">Sidopanel</gui></guiseq> för "
-"att visa kartan."
+"Tryck på menyknappen i fönstrets övre högra hörn och välj <guiseq><gui "
+"style=\"menuitem\">Visa</gui><gui style=\"menuitem\">Sidopanel</gui></"
+"guiseq> för att visa kartan."
 
 #. (itstool) path: section/p
 #: C/plugin-exif-digital.page:102
@@ -1561,8 +1563,8 @@ msgstr ""
 "För att göra detta, tryck på menyknappen i fönstrets övre högra hörn, välj "
 "<gui style=\"menuitem\">Inställningar</gui> och gå till fliken "
 "<gui>Insticksmoduler</gui>. Kryssa sedan i <gui>Skicka med e-post</gui> och "
-"stäng dialogrutan. Detta kommer att visa menyobjektet <gui style=\"menuitem"
-"\">Skicka med e-post</gui>."
+"stäng dialogrutan. Detta kommer att visa menyobjektet <gui "
+"style=\"menuitem\">Skicka med e-post</gui>."
 
 #. (itstool) path: note/p
 #: C/plugin-send-by-mail.page:35
@@ -1624,7 +1626,7 @@ msgid ""
 msgstr ""
 "Du kan installera paketet <sys>eog-plugins</sys> för att få extra "
 "insticksmoduler för bildvisaren. Insticksmoduler lägger till ytterligare "
-"funktioner så som de listade nedan."
+"funktioner, som de listade nedan."
 
 #. (itstool) path: note/p
 #: C/plugins.page:32
@@ -1724,11 +1726,11 @@ msgstr ""
 #. (itstool) path: note/p
 #: C/plugins.page:79
 msgid ""
-"You can manage plugins by using the <link xref=\"preferences#plugins"
-"\">Plugins tab</link> in the Preferences window."
+"You can manage plugins by using the <link "
+"xref=\"preferences#plugins\">Plugins tab</link> in the Preferences window."
 msgstr ""
-"Du kan hantera insticksmoduler genom att använda fliken <link xref="
-"\"preferences#plugins\">Insticksmoduler</link> i fönstret Inställningar."
+"Du kan hantera insticksmoduler genom att använda fliken <link "
+"xref=\"preferences#plugins\">Insticksmoduler</link> i fönstret Inställningar."
 
 #. (itstool) path: info/desc
 #: C/plugin-zoom-width.page:7
@@ -1771,19 +1773,19 @@ msgid ""
 "In order to add this functionality, you will need to have installed <link "
 "xref=\"plugins\">eog-plugins</link>."
 msgstr ""
-"För att lägga till denna funktionalitet måste du ha <link xref=\"plugins"
-"\">eog-plugins</link> installerat."
+"För att lägga till denna funktionalitet måste du ha <link "
+"xref=\"plugins\">eog-plugins</link> installerat."
 
 #. (itstool) path: info/desc
 #: C/preferences.page:7
 msgid ""
-"<link xref=\"preferences#view\">Image view</link>, <link xref="
-"\"preferences#slideshow\">slideshow</link> and <link xref="
-"\"preferences#plugins\">plugins</link>."
+"<link xref=\"preferences#view\">Image view</link>, <link "
+"xref=\"preferences#slideshow\">slideshow</link> and <link "
+"xref=\"preferences#plugins\">plugins</link>."
 msgstr ""
-"<link xref=\"preferences#view\">Bildvisning</link>, <link xref="
-"\"preferences#slideshow\">bildspel</link> och <link xref="
-"\"preferences#plugins\">insticksmoduler</link>."
+"<link xref=\"preferences#view\">Bildvisning</link>, <link "
+"xref=\"preferences#slideshow\">bildspel</link> och <link "
+"xref=\"preferences#plugins\">insticksmoduler</link>."
 
 #. (itstool) path: page/title
 #: C/preferences.page:23
@@ -1799,8 +1801,8 @@ msgid ""
 "preferences."
 msgstr ""
 "Detta ämne förklarar alla inställningar du kan ändra i bildvisaren. Tryck på "
-"menyknappen i fönstrets övre högra hörn och välj <gui style=\"menuitem"
-"\">Inställningar</gui> för att börja ändra inställningarna."
+"menyknappen i fönstrets övre högra hörn och välj <gui "
+"style=\"menuitem\">Inställningar</gui> för att börja ändra inställningarna."
 
 #. (itstool) path: section/title
 #: C/preferences.page:31
@@ -2002,15 +2004,15 @@ msgstr ""
 msgid ""
 "You may also wish to install the <link xref=\"plugins\">eog-plugins package</"
 "link>, which contains plugins providing a number of extra features. After "
-"installing it, you will be able to activate <link xref=\"index#plugins"
-"\">additional plugins</link>, like the ones shown in the picture on the "
-"right."
+"installing it, you will be able to activate <link "
+"xref=\"index#plugins\">additional plugins</link>, like the ones shown in the "
+"picture on the right."
 msgstr ""
 "Du kan också vilja installera paketet <link xref=\"plugins\">eog-plugins</"
 "link> som innehåller insticksmoduler som tillhandahåller ett antal extra "
-"funktioner. Efter att du installerat det kan du aktivera <link xref="
-"\"index#plugins\">ytterligare insticksmoduler</link> så som de som visas i "
-"bilden till höger."
+"funktioner. Efter att du installerat det kan du aktivera <link "
+"xref=\"index#plugins\">ytterligare insticksmoduler</link>, som de som visas "
+"i bilden till höger."
 
 #. (itstool) path: info/desc
 #: C/print.page:7
@@ -2170,8 +2172,8 @@ msgid ""
 msgstr ""
 "Använd rutan <gui>Filnamnsformat</gui> för att välja ett namngivningsformat "
 "för bilderna. <gui>Förhandsvisning av filnamn</gui> kommer att visa dig hur "
-"de nya filnamnen kommer att se ut. Se avsnittet <link xref=\"#filename-format"
-"\"/> nedan för rekommendationer kring hur du kan byta namn på filerna."
+"de nya filnamnen kommer att se ut. Se avsnittet <link xref=\"#filename-"
+"format\"/> nedan för rekommendationer kring hur du kan byta namn på filerna."
 
 # sebras: Filename Format? Really? Sounds like filenames and binary formats have been mixed up here...
 #. (itstool) path: item/p
@@ -2182,8 +2184,8 @@ msgid ""
 "pictures to a different file format</link>."
 msgstr ""
 "Säkerställ att rullgardinslistan <gui>Filnamnsformat</gui> är inställd på "
-"<gui>som det är</gui> om du inte vill <link xref=\"format-change#multiple"
-"\">konvertera bilderna till ett annat filformat</link>."
+"<gui>som det är</gui> om du inte vill <link xref=\"format-"
+"change#multiple\">konvertera bilderna till ett annat filformat</link>."
 
 #. (itstool) path: item/p
 #: C/rename-multiple.page:55
@@ -2324,14 +2326,14 @@ msgid ""
 "for. See the topic on <link xref=\"preferences#slideshow\">slideshow "
 "preferences</link> for more information."
 msgstr ""
-"Du kan ändra bildspelsinställningar så som hur länge varje bild ska visas. "
-"Se avsnittet om <link xref=\"preferences#slideshow\">bildspelsinställningar</"
+"Du kan ändra bildspelsinställningar som hur länge varje bild ska visas. Se "
+"avsnittet om <link xref=\"preferences#slideshow\">bildspelsinställningar</"
 "link> för vidare information."
 
 #. (itstool) path: info/desc
 #: C/translate.page:7
-msgid "Localize the <app>Image Viewer</app>"
-msgstr "Översätt <app>Bildvisare</app>"
+msgid "Localize <app>Eye of GNOME</app>"
+msgstr "Översätt <app>Eye of GNOME</app>"
 
 #. (itstool) path: credit/name
 #: C/translate.page:15
@@ -2346,12 +2348,12 @@ msgstr "Hjälp till att översätta"
 #. (itstool) path: page/p
 #: C/translate.page:24
 msgid ""
-"The <app>Image Viewer</app> user interface and documentation is being "
+"The <app>Eye of GNOME</app> user interface and documentation is being "
 "translated by a world-wide volunteer community. You are welcome to "
 "participate."
 msgstr ""
-"Användargränssnittet och dokumentationen för <app>Bildvisare</app> översätts "
-"av en världsomspännande frivillig gemenskap. Du är välkommen att deltaga."
+"Användargränssnittet och dokumentationen för <app>Eye of GNOME</app> "
+"översätts av en världsomspännande frivillig gemenskap. Du är också välkommen."
 
 #. (itstool) path: page/p
 #: C/translate.page:27
@@ -2365,10 +2367,10 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/translate.page:30
 msgid ""
-"To start translating you will need to <link href=\"https://l10n.gnome.org"
-"\">create an account</link> and join the <link href=\"https://l10n.gnome.org/"
-"teams/\">translation team</link> for your language. This will give you the "
-"ability to upload new translations."
+"To start translating you will need to <link href=\"https://l10n.gnome."
+"org\">create an account</link> and join the <link href=\"https://l10n.gnome."
+"org/teams/\">translation team</link> for your language. This will give you "
+"the ability to upload new translations."
 msgstr ""
 "För att börja översätta kommer du att behöva <link href=\"https://l10n.gnome."
 "org\">skapa ett konto</link> och gå med i <link href=\"https://l10n.gnome."
@@ -2378,25 +2380,28 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/translate.page:34
 msgid ""
-"You can chat with GNOME translators using <link href=\"https://cbe003.chat."
-"mibbit.com/?url=irc%3A%2F%2Firc.gnome.org%2Fi18n\">irc</link>. People on the "
-"channel are located worldwide, so you may not get an immediate response as a "
-"result of timezone differences."
+"You can chat with GNOME translators in <link href=\"https://matrix.to/#/"
+"#i18n:gnome.org\">#i18n:gnome.org</link> on <link xref=\"help:gnome-help/"
+"help-matrix\">Matrix</link> or <link href=\"https://web.libera.chat/#gnome-"
+"i18n\">#gnome-i18n</link> on irc.libera.chat. People on the channel are "
+"located worldwide, so you may not get an immediate response as a result of "
+"timezone differences."
 msgstr ""
-"Du kan chatta med GNOME-översättare via <link href=\"https://cbe003.chat."
-"mibbit.com/?url=irc%3A%2F%2Firc.gnome.org%2Fi18n\">irc</link>. Folk i "
-"kanalen finns över hela världen, så du kanske inte får ett omedelbart svar "
-"på grund av skillnader i tidzon."
+"Du kan chatta med GNOME-översättare i <link href=\"https://matrix.to/#/#i18n:"
+"gnome.org\">#i18n:gnome.org</link> på <link xref=\"help:gnome-help/help-"
+"matrix\">Matrix</link> eller <link href=\"https://web.libera.chat/#gnome-"
+"i18n\">#gnome-i18n</link> på irc.libera.chat. Folk i kanalen finns över hela "
+"världen, så du kanske inte får ett omedelbart svar på grund av skillnader i "
+"tidszon."
 
 #. (itstool) path: page/p
-#: C/translate.page:37
+#: C/translate.page:41
 msgid ""
-"Alternatively, you can contact the Internationalization Team using their "
-"<link href=\"https://mail.gnome.org/mailman/listinfo/gnome-i18n\">mailing "
-"list</link>."
+"Alternatively, you can contact the Internationalization Team using <link "
+"href=\"https://discourse.gnome.org/tag/i18n\">GNOME Discourse</link>."
 msgstr ""
-"Alternativt kan du kontakta internationaliseringsgruppen via deras <link "
-"href=\"https://mail.gnome.org/mailman/listinfo/gnome-i18n\">sändlista</link>."
+"Alternativt kan du kontakta internationaliseringsgruppen genom <link "
+"href=\"https://discourse.gnome.org/tag/i18n\">GNOME Discourse</link>."
 
 #. (itstool) path: info/desc
 #: C/view.page:7
@@ -2504,14 +2509,14 @@ msgstr ""
 #: C/view.page:56
 msgid ""
 "To show the image gallery, press the menu button in the top-right corner of "
-"the window and select <guiseq><gui style=\"menuitem\">Show</gui><gui style="
-"\"menuitem\">Image Gallery</gui></guiseq>, or press <keyseq><key>Ctrl</"
+"the window and select <guiseq><gui style=\"menuitem\">Show</gui><gui "
+"style=\"menuitem\">Image Gallery</gui></guiseq>, or press <keyseq><key>Ctrl</"
 "key><key>F9</key></keyseq>."
 msgstr ""
 "För att visa bildgalleriet, klicka på menyknappen i fönstrets övre högra "
-"hörn och välj <guiseq><gui style=\"menuitem\">Visa</gui><gui style=\"menuitem"
-"\">Bildgalleri</gui></guiseq>, eller tryck ned <keyseq><key>Ctrl</"
-"key><key>F9</key></keyseq>."
+"hörn och välj <guiseq><gui style=\"menuitem\">Visa</gui><gui "
+"style=\"menuitem\">Bildgalleri</gui></guiseq>, eller tryck ned "
+"<keyseq><key>Ctrl</key><key>F9</key></keyseq>."
 
 #. (itstool) path: item/p
 #: C/view.page:61
@@ -2532,14 +2537,14 @@ msgstr ""
 #: C/view.page:66
 msgid ""
 "To hide the gallery, press the menu button in the top-right corner of the "
-"window and unselect <guiseq><gui style=\"menuitem\">Show</gui><gui style="
-"\"menuitem\">Image Gallery</gui></guiseq>, or press <keyseq><key>Ctrl</"
+"window and unselect <guiseq><gui style=\"menuitem\">Show</gui><gui "
+"style=\"menuitem\">Image Gallery</gui></guiseq>, or press <keyseq><key>Ctrl</"
 "key><key>F9</key></keyseq>."
 msgstr ""
 "För att dölja galleriet, tryck på menyknappen i fönstrets övre högra hörn "
-"och avmarkera <guiseq><gui style=\"menuitem\">Visa</gui><gui style=\"menuitem"
-"\">Bildgalleri</gui></guiseq>, eller tryck ned <keyseq><key>Ctrl</"
-"key><key>F9</key></keyseq>."
+"och avmarkera <guiseq><gui style=\"menuitem\">Visa</gui><gui "
+"style=\"menuitem\">Bildgalleri</gui></guiseq>, eller tryck ned "
+"<keyseq><key>Ctrl</key><key>F9</key></keyseq>."
 
 #. (itstool) path: info/desc
 #: C/zoom.page:7
@@ -2594,15 +2599,15 @@ msgstr ""
 #. (itstool) path: page/p
 #: C/zoom.page:39
 msgid ""
-"To view the picture in its original, unscaled size, choose the <gui style="
-"\"menuitem\">100%</gui> zoom level from the dropdown in the header bar. "
-"Alternatively, use the keyboard shortcuts <keyseq><key>Ctrl</key><key>0</"
-"key></keyseq> or <key>1</key>."
+"To view the picture in its original, unscaled size, choose the <gui "
+"style=\"menuitem\">100%</gui> zoom level from the dropdown in the header "
+"bar. Alternatively, use the keyboard shortcuts <keyseq><key>Ctrl</"
+"key><key>0</key></keyseq> or <key>1</key>."
 msgstr ""
-"För att visa bilden i originalstorlek, välj zoomnivån <gui style=\"menuitem"
-"\">100%</gui> från rullgardinsknappen i rubrikraden. Alternativt kan du "
-"använda tangentbordsgenvägarna <keyseq><key>Ctrl</key><key>0</key></keyseq> "
-"eller <key>1</key>."
+"För att visa bilden i originalstorlek, välj zoomnivån <gui "
+"style=\"menuitem\">100%</gui> från rullgardinsknappen i rubrikraden. "
+"Alternativt kan du använda tangentbordsgenvägarna <keyseq><key>Ctrl</"
+"key><key>0</key></keyseq> eller <key>1</key>."
 
 #. (itstool) path: section/title
 #: C/zoom.page:45

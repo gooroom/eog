@@ -90,7 +90,7 @@
 #define EOG_WINDOW_FULLSCREEN_POPUP_THRESHOLD 5
 
 #define EOG_RECENT_FILES_GROUP  "Graphics"
-#define EOG_RECENT_FILES_APP_NAME "Image Viewer"
+#define EOG_RECENT_FILES_APP_NAME "Eye of GNOME"
 
 #define EOG_WALLPAPER_FILENAME "eog-wallpaper"
 
@@ -343,6 +343,9 @@ eog_window_set_gallery_mode (EogWindow           *window,
 	if (priv->mode != EOG_WINDOW_MODE_UNKNOWN) {
 		update_action_groups_state (window);
 	}
+
+	g_object_unref (priv->nav);
+	g_object_unref (hpaned);
 }
 
 static void
@@ -840,7 +843,8 @@ add_file_to_recent_files (GFile *file)
 		return FALSE;
 
 	file_info = g_file_query_info (file,
-	                               G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE,
+	                               G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE","
+				       G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE,
 	                               0, NULL, NULL);
 	if (file_info == NULL)
 		return FALSE;
@@ -848,7 +852,7 @@ add_file_to_recent_files (GFile *file)
 	recent_data = g_slice_new (GtkRecentData);
 	recent_data->display_name = NULL;
 	recent_data->description = NULL;
-	recent_data->mime_type = (gchar *) g_file_info_get_content_type (file_info);
+	recent_data->mime_type = (gchar *) eog_util_get_content_type_with_fallback (file_info);
 	recent_data->app_name = EOG_RECENT_FILES_APP_NAME;
 	recent_data->app_exec = g_strjoin(" ", g_get_prgname (), "%u", NULL);
 	recent_data->groups = groups;
@@ -1085,9 +1089,12 @@ eog_window_open_file_chooser_dialog (EogWindow *window)
 	const gchar *mime_type = NULL;
 
 	file = eog_image_get_file (window->priv->image);
-	file_info = g_file_query_info (file, G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE, 0, NULL, NULL);
+	file_info = g_file_query_info (file,
+				       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE","
+				       G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE,
+				       0, NULL, NULL);
 	mime_type = g_content_type_get_mime_type (
-			g_file_info_get_content_type (file_info));
+			eog_util_get_content_type_with_fallback (file_info));
 	g_object_unref (file_info);
 
 	dialog = gtk_app_chooser_dialog_new_for_content_type (GTK_WINDOW (window),
@@ -1553,7 +1560,8 @@ apply_transformation (EogWindow *window, EogTransform *trans)
 			  G_CALLBACK (eog_job_progress_cb),
 			  window);
 
-	eog_job_scheduler_add_job (priv->transform_job);
+	eog_job_scheduler_add_job_with_priority (priv->transform_job,
+						 EOG_JOB_PRIORITY_MEDIUM);
 }
 
 static void
@@ -1624,7 +1632,8 @@ handle_image_selection_changed_cb (EogThumbView *thumbview, EogWindow *window)
 			  G_CALLBACK (eog_job_progress_cb),
 			  window);
 
-	eog_job_scheduler_add_job (priv->load_job);
+	eog_job_scheduler_add_job_with_priority (priv->load_job,
+						 EOG_JOB_PRIORITY_MEDIUM);
 
 	str_image = eog_image_get_uri_for_display (image);
 
@@ -4316,48 +4325,6 @@ eog_window_construct_ui (EogWindow *window)
 	gtk_box_pack_start (GTK_BOX (priv->box), priv->headerbar, FALSE, FALSE, 0);
 	gtk_widget_show (priv->headerbar);
 
-#if 0
-	zoom_button = gtk_toggle_button_new ();
-	zoom_image = gtk_image_new_from_icon_name ("zoom-in-symbolic",
-						   GTK_ICON_SIZE_BUTTON);
-	gtk_button_set_image (GTK_BUTTON (zoom_button), zoom_image);
-	gtk_widget_set_tooltip_text (zoom_button,
-				     _("Shrink or enlarge the current image"));
-	g_signal_connect (zoom_button, "toggled",
-			  G_CALLBACK (eog_window_zoom_button_toggled_cb),
-			  window);
-	hdy_header_bar_pack_start (HDY_HEADER_BAR (priv->headerbar), zoom_button);
-	/* disable zoom button if no image is loaded */
-	g_object_bind_property (g_action_map_lookup_action (G_ACTION_MAP(window),
-							    "zoom-normal"),
-				"enabled", zoom_button, "sensitive",
-				G_BINDING_DEFAULT);
-	gtk_widget_show (zoom_button);
-
-	priv->zoom_revealer = gtk_revealer_new ();
-	gtk_revealer_set_transition_type (GTK_REVEALER (priv->zoom_revealer),
-					  GTK_REVEALER_TRANSITION_TYPE_SLIDE_RIGHT);
-	hdy_header_bar_pack_start (HDY_HEADER_BAR (priv->headerbar),
-				   priv->zoom_revealer);
-	gtk_widget_show (priv->zoom_revealer);
-
-	priv->zoom_scale = gtk_scale_new_with_range (GTK_ORIENTATION_HORIZONTAL,
-						     0.3, 3.0, 0.1);
-	gtk_scale_set_draw_value (GTK_SCALE (priv->zoom_scale), FALSE);
-	/* Add a stop mark at 100% */
-	gtk_scale_add_mark (GTK_SCALE (priv->zoom_scale),
-			    1.0, GTK_POS_BOTTOM, NULL);
-	/* TODO: the scale by itself does not take any width, so we manually
-	 * set it here. Decide on the optimal value. */
-	gtk_widget_set_size_request (priv->zoom_scale, 200, -1);
-	g_signal_connect (priv->zoom_scale, "value-changed",
-			  G_CALLBACK (eog_window_zoom_scale_value_changed_cb),
-			  window);
-	gtk_container_add (GTK_CONTAINER (priv->zoom_revealer),
-			   priv->zoom_scale);
-	gtk_widget_show (priv->zoom_scale);
-#endif
-
 	menu_button = gtk_menu_button_new ();
 	menu_image = gtk_image_new_from_icon_name ("open-menu-symbolic",
 						   GTK_ICON_SIZE_BUTTON);
@@ -4623,17 +4590,20 @@ eog_window_init (EogWindow *window)
 	 * not trigger the state changed handler since the state is updated directly
 	 * via the "state" property. Requesting a state change via these callbacks,
 	 * however, works. */
-	g_signal_connect (priv->ui_settings, "changed::"EOG_CONF_UI_IMAGE_GALLERY,
-					  G_CALLBACK (eog_window_ui_settings_changed_cb),
-					  g_action_map_lookup_action (G_ACTION_MAP (window), "view-gallery"));
+	g_signal_connect_object (priv->ui_settings, "changed::"EOG_CONF_UI_IMAGE_GALLERY,
+				 G_CALLBACK (eog_window_ui_settings_changed_cb),
+				 g_action_map_lookup_action (G_ACTION_MAP (window), "view-gallery"),
+				 G_CONNECT_DEFAULT);
 
-	g_signal_connect (priv->ui_settings, "changed::"EOG_CONF_UI_SIDEBAR,
-					  G_CALLBACK (eog_window_ui_settings_changed_cb),
-					  g_action_map_lookup_action (G_ACTION_MAP (window), "view-sidebar"));
+	g_signal_connect_object (priv->ui_settings, "changed::"EOG_CONF_UI_SIDEBAR,
+				 G_CALLBACK (eog_window_ui_settings_changed_cb),
+				 g_action_map_lookup_action (G_ACTION_MAP (window), "view-sidebar"),
+				 G_CONNECT_DEFAULT);
 
-	g_signal_connect (priv->ui_settings, "changed::"EOG_CONF_UI_STATUSBAR,
-					  G_CALLBACK (eog_window_ui_settings_changed_cb),
-					  g_action_map_lookup_action (G_ACTION_MAP (window), "view-statusbar"));
+	g_signal_connect_object (priv->ui_settings, "changed::"EOG_CONF_UI_STATUSBAR,
+				 G_CALLBACK (eog_window_ui_settings_changed_cb),
+				 g_action_map_lookup_action (G_ACTION_MAP (window), "view-statusbar"),
+				 G_CONNECT_DEFAULT);
 
 	action = g_action_map_lookup_action (G_ACTION_MAP (window),
 	                                     "current-image");
@@ -4822,13 +4792,6 @@ eog_window_key_press (GtkWidget *widget, GdkEventKey *event)
 	modifiers = gtk_accelerator_get_default_mod_mask ();
 
 	switch (event->keyval) {
-#if 0
-	case GDK_KEY_space:
-		if ((event->state & modifiers) == GDK_CONTROL_MASK) {
-			handle_selection = TRUE;
-			break;
-		}
-#endif
 	case GDK_KEY_Escape:
 		if (EOG_WINDOW (widget)->priv->mode == EOG_WINDOW_MODE_FULLSCREEN) {
 			eog_window_stop_fullscreen (EOG_WINDOW (widget), FALSE);
@@ -5584,10 +5547,10 @@ eog_window_show_about_dialog (EogWindow *window)
 	};
 
 	gtk_show_about_dialog (GTK_WINDOW (window),
-			       "program-name", _("Image Viewer"),
+			       "program-name", _("Eye of GNOME"),
 			       "version", VERSION,
 			       "copyright", "Copyright \xc2\xa9 2000-2010 Free Software Foundation, Inc.",
-			       "comments",_("The GNOME image viewer."),
+			       "comments",_("Image viewer for GNOME"),
 			       "authors", authors,
 			       "documenters", documenters,
 			       "translator-credits", _("translator-credits"),

@@ -7,15 +7,15 @@
 # Farzaneh Sarafraz <farzaneh@farsiweb.info>, 2006.
 # Mahyar Moghimi <mahyar.moqimi@gmail.com>, 2010.
 # Mohammad Javad Badiee <m.j.badiee@gmail.com>, 2010.
-# Arash Mousavi <mousavi.arash@gmail.com>, 2011, 2012, 2013, 2014, 2015, 2016, 2017.
-# Danial Behzadi <dani.behzi@ubuntu.com>, 2018-2022.
+# Arash Mousavi <mousavi.arash@gmail.com>, 2011-2017.
+# Danial Behzadi <dani.behzi@ubuntu.com>, 2018-2023.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: eog HEAD\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/eog/issues\n"
-"POT-Creation-Date: 2022-02-12 18:09+0000\n"
-"PO-Revision-Date: 2022-02-21 17:50+0330\n"
+"POT-Creation-Date: 2023-07-30 19:03+0000\n"
+"PO-Revision-Date: 2023-07-31 02:31+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian\n"
 "Language: fa\n"
@@ -24,12 +24,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.3.2\n"
 
 #: data/eog.appdata.xml.in:6 data/org.gnome.eog.desktop.in.in:3
-#: src/eog-application.c:313 src/eog-window.c:5573
-msgid "Image Viewer"
-msgstr "نمایشگر تصویر"
+#: src/eog-application.c:338 src/eog-window.c:5544 src/main.c:56
+msgid "Eye of GNOME"
+msgstr "چشم گنوم"
 
 #: data/eog.appdata.xml.in:7 data/org.gnome.eog.desktop.in.in:4
 msgid "Browse and rotate images"
@@ -37,22 +37,23 @@ msgstr "مرور و چرخاندن تصویر"
 
 #: data/eog.appdata.xml.in:9
 msgid ""
-"Image Viewer is the official image viewer for the GNOME desktop. It integrates "
-"with the GTK look and feel of GNOME, and supports many image formats for viewing "
-"single images or images in a collection."
+"Eye of GNOME is an image viewer designed for the GNOME desktop. It integrates with "
+"the GTK look and feel of GNOME, and supports many image formats for viewing single "
+"images or images in a collection."
 msgstr ""
-"نمایشگر تصویر، نمایشگر تصویر رسمی میزکار گنوم است. با ظاهر و حس GTK گنوم یکپارچه "
-"شده و قالب‌های تصویری بسیاری را برای دیدن تصویرهای تکی یا مجموعه‌ای پشتیبانی می‌کند."
+"چشم گنوم، نمایشگر تصویری طرّاحی شده برای میزکار گنوم است. با ظاهر و حس GTK گنوم "
+"یکپارچه شده و قالب‌های تصویری بسیاری را برای دیدن تصویرهای تکی یا مجموعه‌ای پشتیبانی "
+"می‌کند."
 
 #: data/eog.appdata.xml.in:14
 msgid ""
-"Image Viewer also allows to view the images in a fullscreen slideshow mode or set "
-"an image as the desktop wallpaper. It reads the camera tags to automatically "
-"rotate your images in the correct portrait or landscape orientation."
+"It also allows to view the images in a fullscreen slideshow mode or set an image "
+"as the desktop wallpaper. It reads the camera tags to automatically rotate your "
+"images in the correct portrait or landscape orientation."
 msgstr ""
-"همچنین نمایشگر تصویر می‌گذارد تصاویر را در حالت نمایش تمام‌صفحه دیده یا به عنوان "
-"کاغذدیواری میزکار تنظیمشان کنید. این برنامه برای چرخاندن خودکار تصویرهایتان در جهت "
-"درست افقی یا عمودی، برچسب‌های دوربین را می‌خواند."
+"همچنین می‌گذارد تصاویر را در حالت نمایش تمام‌صفحه دیده یا به عنوان کاغذدیواری میزکار "
+"تنظیمشان کنید. این برنامه برای چرخاندن خودکار تصویرهایتان در جهت درست افقی یا "
+"عمودی، برچسب‌های دوربین را می‌خواند."
 
 #: data/eog-gear-menu.ui:6
 msgid "_Open…"
@@ -63,11 +64,11 @@ msgid "Op_en With…"
 msgstr "گشودن _با…"
 
 #: data/eog-gear-menu.ui:16 data/popup-menus.ui:12
-#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:463
+#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:462
 msgid "_Save"
 msgstr "_ذخیره"
 
-#: data/eog-gear-menu.ui:20 data/popup-menus.ui:16 src/eog-error-message-area.c:133
+#: data/eog-gear-menu.ui:20 data/popup-menus.ui:16 src/eog-error-message-area.c:135
 msgid "Save _As…"
 msgstr "ذخیره _به شکل…"
 
@@ -120,8 +121,8 @@ msgid "_Help"
 msgstr "_راهنما"
 
 #: data/eog-gear-menu.ui:83
-msgid "_About Image Viewer"
-msgstr "_درباره‌ٔ نمایشگر تصویر"
+msgid "_About Eye of GNOME"
+msgstr "_دربارهٔ چشم گنوم"
 
 #: data/eog-details-dialog.ui:9
 msgid "Details"
@@ -135,64 +136,64 @@ msgstr "موجود نیست"
 msgid "Save As"
 msgstr "ذخیره به نام"
 
-#: data/eog-multiple-save-as-dialog.ui:32 src/eog-close-confirmation-dialog.c:172
-#: src/eog-error-message-area.c:123 src/eog-file-chooser.c:454
-#: src/eog-file-chooser.c:462 src/eog-file-chooser.c:470 src/eog-window.c:3302
-#: src/eog-window.c:3305 src/eog-window.c:3537
-msgid "_Cancel"
-msgstr "_لغو"
-
-#: data/eog-multiple-save-as-dialog.ui:46 src/eog-close-confirmation-dialog.c:184
-msgid "Save _As"
-msgstr "ذخیره به _نام"
-
-#: data/eog-multiple-save-as-dialog.ui:102
+#: data/eog-multiple-save-as-dialog.ui:56
 msgid "<b>%f:</b> original filename"
 msgstr "<b>%f:</b> نام پروندهٔ اصلی"
 
-#: data/eog-multiple-save-as-dialog.ui:120
+#: data/eog-multiple-save-as-dialog.ui:74
 msgid "<b>%n:</b> counter"
 msgstr "<b>%n:</b> شمارنده"
 
-#: data/eog-multiple-save-as-dialog.ui:146
+#: data/eog-multiple-save-as-dialog.ui:100
 msgid "_Filename format:"
 msgstr "قالب _نام پرونده:"
 
-#: data/eog-multiple-save-as-dialog.ui:162
+#: data/eog-multiple-save-as-dialog.ui:116
 msgid "_Destination folder:"
 msgstr "شاخهٔ _مقصد:"
 
-#: data/eog-multiple-save-as-dialog.ui:179
+#: data/eog-multiple-save-as-dialog.ui:133
 msgid "Choose a folder"
 msgstr "شاخه‌ای برگزینید"
 
-#: data/eog-multiple-save-as-dialog.ui:226
+#: data/eog-multiple-save-as-dialog.ui:178
 msgid "File Path Specifications"
 msgstr "مشخصات مسیر پرونده"
 
-#: data/eog-multiple-save-as-dialog.ui:268
+#: data/eog-multiple-save-as-dialog.ui:216
 msgid "_Start counter at:"
 msgstr "شروع _شمارنده از:"
 
-#: data/eog-multiple-save-as-dialog.ui:301
+#: data/eog-multiple-save-as-dialog.ui:249
 msgid "_Replace spaces with underscores"
 msgstr "_جای‌گزینی فاصله‌ها با زیرخط"
 
-#: data/eog-multiple-save-as-dialog.ui:324
+#: data/eog-multiple-save-as-dialog.ui:270
 msgid "Options"
 msgstr "گزینه‌ها"
 
-#: data/eog-multiple-save-as-dialog.ui:361
+#: data/eog-multiple-save-as-dialog.ui:303
 msgid "Rename from:"
 msgstr "تغییر نام از:"
 
-#: data/eog-multiple-save-as-dialog.ui:375
+#: data/eog-multiple-save-as-dialog.ui:317
 msgid "To:"
 msgstr "تا:"
 
-#: data/eog-multiple-save-as-dialog.ui:424
+#: data/eog-multiple-save-as-dialog.ui:364
 msgid "File Name Preview"
 msgstr "پیش‌نمایش نام پرونده"
+
+#: data/eog-multiple-save-as-dialog.ui:388 src/eog-close-confirmation-dialog.c:172
+#: src/eog-error-message-area.c:125 src/eog-file-chooser.c:453
+#: src/eog-file-chooser.c:461 src/eog-file-chooser.c:469 src/eog-window.c:3331
+#: src/eog-window.c:3334 src/eog-window.c:3566
+msgid "_Cancel"
+msgstr "_لغو"
+
+#: data/eog-multiple-save-as-dialog.ui:397 src/eog-close-confirmation-dialog.c:184
+msgid "Save _As"
+msgstr "ذخیره به _نام"
 
 #: data/eog-preferences-dialog.ui:15
 msgid "Preferences"
@@ -325,7 +326,7 @@ msgstr "رفتن به نخستین تصویر گالری"
 msgid "_First Image"
 msgstr "_اولین تصویر"
 
-#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2247
+#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2108
 msgid "Go to the previous image of the gallery"
 msgstr "رفتن به تصویر قبلی گالری"
 
@@ -333,7 +334,7 @@ msgstr "رفتن به تصویر قبلی گالری"
 msgid "_Previous Image"
 msgstr "تصویر _قبلی"
 
-#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2235
+#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2096
 msgid "Go to the next image of the gallery"
 msgstr "رفتن به تصویر بعدی گالری"
 
@@ -373,7 +374,7 @@ msgstr "جور کردن اندازهٔ تصویر با اندازهٔ پنجره
 msgid "_Best Fit"
 msgstr "_بهترین اندازه"
 
-#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2262
+#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2123
 msgid "Rotate the image 90 degrees to the left"
 msgstr "چرخاندن ۹۰ درجه تصویر به سمت چپ"
 
@@ -381,7 +382,7 @@ msgstr "چرخاندن ۹۰ درجه تصویر به سمت چپ"
 msgid "Rotate Counter_clockwise"
 msgstr "چرخاندن _پادساعتگرد"
 
-#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2273
+#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2134
 msgid "Rotate the image 90 degrees to the right"
 msgstr "چرخاندن ۹۰ درجه تصویر به سمت راست"
 
@@ -391,7 +392,7 @@ msgstr "چرخاندن _ساعتگرد"
 
 #: data/fullscreen-toolbar.ui:193
 msgid "Changes the visibility of the image gallery pane in the current window"
-msgstr "حالت مرئی بودن قاب گالری تصویر را در پنجرهٔ فعلی تغییر می‌دهد"
+msgstr "حالت مرئی بودن قاب گالری تصویر را در پنجرهٔ کنونی تغییر می‌دهد"
 
 #: data/fullscreen-toolbar.ui:195
 msgid "_Image Gallery"
@@ -432,12 +433,12 @@ msgstr "ذخیرهٔ تصویر با نامی جدید"
 #: data/help-overlay.ui:40
 msgctxt "shortcut window"
 msgid "Print the current image"
-msgstr "چاپ تصویر فعلی"
+msgstr "چاپ تصویر کنونی"
 
 #: data/help-overlay.ui:47
 msgctxt "shortcut window"
 msgid "Close the current window"
-msgstr "بستن پنجره فعلی"
+msgstr "بستن پنجرهٔ کنونی"
 
 #: data/help-overlay.ui:54
 msgctxt "shortcut window"
@@ -471,157 +472,162 @@ msgstr "نمایش/نهفتن فهرست برنامه"
 
 #: data/help-overlay.ui:96
 msgctxt "shortcut window"
+msgid "Show preferences"
+msgstr "نمایش ترجیحات"
+
+#: data/help-overlay.ui:103
+msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "میان‌برهای صفحه‌کلید"
 
-#: data/help-overlay.ui:104
+#: data/help-overlay.ui:111
 msgctxt "shortcut window"
 msgid "Zoom"
-msgstr "بزرگنمایی"
-
-#: data/help-overlay.ui:108 data/help-overlay.ui:123
-msgctxt "shortcut window"
-msgid "Zoom in"
-msgstr "بزرگنمایی به داخل"
+msgstr "بزرگ‌نمایی"
 
 #: data/help-overlay.ui:115 data/help-overlay.ui:130
 msgctxt "shortcut window"
-msgid "Zoom out"
-msgstr "بزرگنمایی به خارج"
+msgid "Zoom in"
+msgstr "بزرگ‌نمایی‌"
 
-#: data/help-overlay.ui:137
+#: data/help-overlay.ui:122 data/help-overlay.ui:137
+msgctxt "shortcut window"
+msgid "Zoom out"
+msgstr "کوچک‌نمایی"
+
+#: data/help-overlay.ui:144
 msgctxt "shortcut window"
 msgid "Actual size"
 msgstr "اندازهٔ واقعی"
 
-#: data/help-overlay.ui:144
+#: data/help-overlay.ui:151
 msgctxt "shortcut window"
 msgid "Best fit"
 msgstr "بهترین برازش"
 
-#: data/help-overlay.ui:152
+#: data/help-overlay.ui:159
 msgctxt "shortcut window"
 msgid "Browsing Images"
 msgstr "مرور تصاویر"
 
-#: data/help-overlay.ui:157 data/help-overlay.ui:165 data/help-overlay.ui:206
-#: data/help-overlay.ui:214
+#: data/help-overlay.ui:164 data/help-overlay.ui:172 data/help-overlay.ui:213
+#: data/help-overlay.ui:221
 msgctxt "shortcut window"
 msgid "Go to the next image in the folder"
 msgstr "رفتن به تصویر بعدی در شاخه"
 
-#: data/help-overlay.ui:173 data/help-overlay.ui:181 data/help-overlay.ui:190
-#: data/help-overlay.ui:198
+#: data/help-overlay.ui:180 data/help-overlay.ui:188 data/help-overlay.ui:197
+#: data/help-overlay.ui:205
 msgctxt "shortcut window"
 msgid "Go to the previous image in the folder"
 msgstr "رفتن به تصویر قبلی در شاخه"
 
-#: data/help-overlay.ui:221
+#: data/help-overlay.ui:228
 msgctxt "shortcut window"
 msgid "Go to the first image in the folder"
 msgstr "رفتن به نخستین تصویر در شاخه"
 
-#: data/help-overlay.ui:228
+#: data/help-overlay.ui:235
 msgctxt "shortcut window"
 msgid "Go to the last image in the folder"
 msgstr "رفتن به آخرین تصویر در شاخه"
 
-#: data/help-overlay.ui:235
+#: data/help-overlay.ui:242
 msgctxt "shortcut window"
 msgid "Go to a random image in the folder"
 msgstr "رفتن به تصویری شانسی در شاخه"
 
-#: data/help-overlay.ui:242
+#: data/help-overlay.ui:249
 msgctxt "shortcut window"
 msgid "Show presenter with separate controls"
 msgstr "نمایش ارائه‌دهنده با واپایش‌های جداگانه"
 
-#: data/help-overlay.ui:249
+#: data/help-overlay.ui:256
 msgctxt "shortcut window"
 msgid "Show/Hide the image gallery"
 msgstr "نمایش/نهفتن گالری تصویر"
 
-#: data/help-overlay.ui:257
+#: data/help-overlay.ui:264
 msgctxt "shortcut window"
 msgid "Rotation"
 msgstr "چرخش"
 
-#: data/help-overlay.ui:261 data/help-overlay.ui:276
+#: data/help-overlay.ui:268 data/help-overlay.ui:283
 msgctxt "shortcut window"
 msgid "Rotate clockwise"
 msgstr "چرخاندن ساعتگرد"
 
-#: data/help-overlay.ui:268 data/help-overlay.ui:283
+#: data/help-overlay.ui:275 data/help-overlay.ui:290
 msgctxt "shortcut window"
 msgid "Rotate counterclockwise"
 msgstr "چرخاندن پادساعتگرد"
 
-#: data/help-overlay.ui:291
+#: data/help-overlay.ui:298
 msgctxt "shortcut window"
 msgid "Fullscreen"
 msgstr "تمام‌صفحه"
 
-#: data/help-overlay.ui:296
+#: data/help-overlay.ui:303
 msgctxt "shortcut window"
 msgid "Enter/Leave fullscreen"
 msgstr "ورود/خروج از حالت تمام‌صفحه"
 
-#: data/help-overlay.ui:303
+#: data/help-overlay.ui:310
 msgctxt "shortcut window"
 msgid "Start/Stop slideshow"
 msgstr "شروع/پایان نمایش اسلایدی"
 
-#: data/help-overlay.ui:310
+#: data/help-overlay.ui:317
 msgctxt "shortcut window"
 msgid "Pause slideshow"
 msgstr "مکث نمایش اسلایدی"
 
-#: data/help-overlay.ui:318
+#: data/help-overlay.ui:325
 msgctxt "shortcut window"
 msgid "Common"
 msgstr "معمول"
 
-#: data/help-overlay.ui:323
+#: data/help-overlay.ui:330
 msgctxt "shortcut window"
 msgid "Copy to clipboard"
 msgstr "رونوشت در حافظه"
 
-#: data/help-overlay.ui:330
+#: data/help-overlay.ui:337
 msgctxt "shortcut window"
 msgid "Undo"
 msgstr "برگردان"
 
-#: data/help-overlay.ui:337
+#: data/help-overlay.ui:344
 msgctxt "shortcut window"
 msgid "Move to Trash"
 msgstr "انداختن در زباله‌دان"
 
-#: data/help-overlay.ui:344
+#: data/help-overlay.ui:351
 msgctxt "shortcut window"
 msgid "Delete image permanently"
 msgstr "حذف همیشگی تصویر"
 
-#: data/help-overlay.ui:352
+#: data/help-overlay.ui:359
 msgctxt "shortcut window"
 msgid "Scrolling"
 msgstr "لغزش"
 
-#: data/help-overlay.ui:357
+#: data/help-overlay.ui:364
 msgctxt "shortcut window"
 msgid "Scroll left in a large image"
 msgstr "لغزش به چپ در یک تصویر بزرگ"
 
-#: data/help-overlay.ui:364
+#: data/help-overlay.ui:371
 msgctxt "shortcut window"
 msgid "Scroll right in a large image"
 msgstr "لغزش به راست در یک تصویر بزرگ"
 
-#: data/help-overlay.ui:371
+#: data/help-overlay.ui:378
 msgctxt "shortcut window"
 msgid "Scroll up in a large image"
 msgstr "لغزش به بالا در یک تصویر بزرگ"
 
-#: data/help-overlay.ui:378
+#: data/help-overlay.ui:385
 msgctxt "shortcut window"
 msgid "Scroll down in a large image"
 msgstr "لغزش به پایین در یک تصویر بزرگ"
@@ -670,7 +676,7 @@ msgstr "نمایش جزییات"
 #. TRANSLATORS: Search terms to find this application.
 #. Do NOT translate or localize the semicolons!
 #. The list MUST also end with a semicolon!
-#: data/org.gnome.eog.desktop.in.in:24
+#: data/org.gnome.eog.desktop.in.in:20
 msgid "Picture;Slideshow;Graphics;"
 msgstr "عکس;نمایش اسلایدی;گرافیک;Picture;Slideshow;Graphics;"
 
@@ -894,7 +900,7 @@ msgstr "گشودن _با…"
 msgid "_Copy"
 msgstr "_رونوشت"
 
-#: data/popup-menus.ui:34 src/eog-window.c:3540
+#: data/popup-menus.ui:34 src/eog-window.c:3569
 msgid "Move to _Trash"
 msgstr "انداختن در _زباله‌دان"
 
@@ -971,48 +977,48 @@ msgstr "_تصاویری را که قصد ذخیرهٔ آن را دارید ان�
 msgid "If you don’t save, all your changes will be lost."
 msgstr "اگر ذخیره نکنید، تمام تغییرات برای همیشه از دست خواهد رفت."
 
-#: src/eog-error-message-area.c:128 src/eog-window.c:933
+#: src/eog-error-message-area.c:130 src/eog-window.c:940
 msgid "_Reload"
 msgstr "_‌بازخوانی"
 
-#: src/eog-error-message-area.c:137
+#: src/eog-error-message-area.c:139
 msgid "Open with _Document Viewer"
 msgstr "بازکردن با _نمایشگر سند"
 
-#: src/eog-error-message-area.c:219
+#: src/eog-error-message-area.c:221
 #, c-format
 msgid "Could not load image “%s”."
 msgstr "تصویر «%s» بار نشد."
 
-#: src/eog-error-message-area.c:261
+#: src/eog-error-message-area.c:263
 #, c-format
 msgid "Could not save image “%s”."
 msgstr "تصویر «%s» را نمی‌توان ذخیره کرد."
 
-#: src/eog-error-message-area.c:304
+#: src/eog-error-message-area.c:306
 #, c-format
 msgid "No images found in “%s”."
 msgstr "تصویری در «%s» پیدا نشد."
 
-#: src/eog-error-message-area.c:311
+#: src/eog-error-message-area.c:313
 msgid "The given locations contain no images."
 msgstr "مکان داده شده حاوی هیچ تصویری نیست."
 
-#: src/eog-error-message-area.c:350
+#: src/eog-error-message-area.c:354
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first page.\n"
+"This image contains multiple pages. Eye of GNOME displays only the first page.\n"
 "Do you want to open the image with the Document Viewer to see all pages?"
 msgstr ""
-"این تصویر شامل صفحات متعدد است. نمایشگر تصویر تنها صفحه اول را نشان می‌دهد.\n"
-"آیا می‌خواهید نمایشگر اسناد رو برای مشهاد تمام صفحات تصویر باز کنید؟"
+"این تصویر چندین صفحه دارد. چشم گنوم تنها صفحهٔ نخست را نشان می‌دهد.\n"
+"می‌خواهید برای دیدن همهٔ صفحه‌ها تصویر را با نمایشگر سند بگشایید؟"
 
-#: src/eog-error-message-area.c:355
+#: src/eog-error-message-area.c:359
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first page.\n"
+"This image contains multiple pages. Eye of GNOME displays only the first page.\n"
 "You may want to install the Document Viewer to see all pages."
 msgstr ""
-"این صفحه شامل صفحات متعدد است. نمایشگر تصویر تنها صفحه اول آن را نمایش می‌دهد.\n"
-"ممکن است بخواهید نمایشگر اسناد را برای نمایش تمام صفحات تصویر نصب کنید."
+"این تصویر چندین صفحه دارد. چشم گنوم تنها صفحهٔ نخست را نشان می‌دهد.\n"
+"شاید بخواهید برای دیدن همهٔ صفحه‌ها، نمایشگر سند را نصب کنید"
 
 #. TRANSLATORS: This is the actual focal length used when
 #. the image was taken.
@@ -1034,12 +1040,8 @@ msgid "File format is unknown or unsupported"
 msgstr "قالب پرونده ناشناخته یا پشتیبانی نشده است"
 
 #: src/eog-file-chooser.c:125
-msgid ""
-"Image Viewer could not determine a supported writable file format based on the "
-"filename."
-msgstr ""
-"نمایشگر تصویر نتوانست براساس نام پرونده، قالب قابل نوشتن پشتیبانی شده‌ای را تعیین "
-"کند."
+msgid "Could not determine a supported writable file format based on the filename."
+msgstr "نتوانست براساس نام پرونده، قالب قابل نوشتن پشتیبانی شده‌ای را تعیین کند."
 
 #: src/eog-file-chooser.c:126
 msgid "Please try a different file extension like .png or .jpg."
@@ -1059,19 +1061,19 @@ msgstr "همه پرونده‌ها"
 msgid "Supported image files"
 msgstr "قالب پرونده‌های پشتیبانی شده"
 
-#: src/eog-file-chooser.c:455 src/eog-file-chooser.c:471
+#: src/eog-file-chooser.c:454 src/eog-file-chooser.c:470
 msgid "_Open"
 msgstr "_باز کردن"
 
-#: src/eog-file-chooser.c:457
+#: src/eog-file-chooser.c:456
 msgid "Open Image"
 msgstr "بازکردن تصویر"
 
-#: src/eog-file-chooser.c:465
+#: src/eog-file-chooser.c:464
 msgid "Save Image"
 msgstr "ذخیرهٔ تصویر"
 
-#: src/eog-file-chooser.c:473
+#: src/eog-file-chooser.c:472
 msgid "Open Folder"
 msgstr "باز کردن شاخه"
 
@@ -1090,22 +1092,22 @@ msgstr "تبدیل شکست خورد."
 msgid "EXIF not supported for this file format."
 msgstr "‏EXIF برای این قالب پرونده پشتیبانی نمی‌شود."
 
-#: src/eog-image.c:1281
+#: src/eog-image.c:1282
 #, c-format
 msgid "Image loading failed."
 msgstr "بار کردن تصویر شکست خورد."
 
-#: src/eog-image.c:1870 src/eog-image.c:1990
+#: src/eog-image.c:1871 src/eog-image.c:1991
 #, c-format
 msgid "No image loaded."
 msgstr "تصویری بار نشده است."
 
-#: src/eog-image.c:1878 src/eog-image.c:1999
+#: src/eog-image.c:1879 src/eog-image.c:2000
 #, c-format
 msgid "You do not have the permissions necessary to save the file."
 msgstr "شما اجازه لازم برای ذخیره پرونده را ندارد."
 
-#: src/eog-image.c:1888 src/eog-image.c:2010
+#: src/eog-image.c:1889 src/eog-image.c:2011
 #, c-format
 msgid "Temporary file creation failed."
 msgstr "شکست در ایجاد پروندهٔ موقت."
@@ -1315,20 +1317,16 @@ msgstr "%Id / %Id"
 msgid "Taken on"
 msgstr "گرفته شده در"
 
-#: src/eog-uri-converter.c:989
+#: src/eog-uri-converter.c:930
 #, c-format
 msgid "At least two file names are equal."
 msgstr "دست کم دو پرونده همنام هستند."
 
 #: src/eog-util.c:72
-msgid "Could not display help for Image Viewer"
-msgstr "نمایش راهنمای نمایشگر تصویر ممکن نبود"
+msgid "Could not display help for Eye of GNOME"
+msgstr "نتوانست راهنمای چشم گنوم را نشان دهد"
 
-#: src/eog-util.c:120
-msgid " (invalid Unicode)"
-msgstr " (یونی‌کد نامعتبر)"
-
-#: src/eog-util.c:515
+#: src/eog-util.c:474
 #, c-format
 msgid "%i × %i pixel"
 msgid_plural "%i × %i pixels"
@@ -1341,19 +1339,19 @@ msgstr[1] "%Ii × %Ii نقطه"
 #. * - image height
 #. * - image size in bytes
 #. * - zoom in percent
-#: src/eog-window.c:546
+#: src/eog-window.c:551
 #, c-format
 msgid "%i × %i pixel  %s    %i%%"
 msgid_plural "%i × %i pixels  %s    %i%%"
 msgstr[0] "%Ii × %Ii نقطه  %s    %Ii٪"
 msgstr[1] "%Ii × %Ii نقطه  %s    ٪%Ii"
 
-#: src/eog-window.c:935 src/eog-window.c:2702
+#: src/eog-window.c:942 src/eog-window.c:2728
 msgctxt "MessageArea"
 msgid "Hi_de"
 msgstr "_نهفتن"
 
-#: src/eog-window.c:943
+#: src/eog-window.c:950
 #, c-format
 msgid ""
 "The image “%s” has been modified by an external application. Would you like to "
@@ -1365,22 +1363,22 @@ msgstr "تصویر «%s» با برنامه‌ای خارجی تغییر یاف�
 #. * - the original filename
 #. * - the current image's position in the queue
 #. * - the total number of images queued for saving
-#: src/eog-window.c:1198
+#: src/eog-window.c:1204
 #, c-format
 msgid "Saving image “%s” (%u/%u)"
 msgstr "در حال ذخیرهٔ تصویر «%s» (%u/%u)"
 
-#: src/eog-window.c:1622
+#: src/eog-window.c:1634
 #, c-format
 msgid "Opening image “%s”"
 msgstr "در حال بازکردن تصویر «%s»"
 
 #. L10N: This the reason why the screensaver is inhibited.
-#: src/eog-window.c:2010
+#: src/eog-window.c:2034
 msgid "Viewing a slideshow"
 msgstr "در پخش یک نمایش اسلایدی"
 
-#: src/eog-window.c:2231
+#: src/eog-window.c:2255
 #, c-format
 msgid ""
 "Error printing file:\n"
@@ -1389,26 +1387,26 @@ msgstr ""
 "خطا در چاپ پرونده:\n"
 " %s"
 
-#: src/eog-window.c:2651 src/eog-window.c:2666
+#: src/eog-window.c:2676 src/eog-window.c:2691
 msgid "Error launching System Settings: "
 msgstr "خطا در اجرای تنظیمات سیستم: "
 
-#: src/eog-window.c:2700
+#: src/eog-window.c:2726
 msgid "_Open Background Preferences"
 msgstr "_باز کردن ترجیحات پس‌زمینه"
 
-#: src/eog-window.c:2714
+#: src/eog-window.c:2740
 #, c-format
 msgid ""
 "The image “%s” has been set as Desktop Background. Would you like to modify its "
 "appearance?"
 msgstr "تصویر «%s» به عنوان پس‌زمینهٔ میزکار تنظیم شد. می‌خواهید ظاهرش را تغییر دهید؟"
 
-#: src/eog-window.c:3197
+#: src/eog-window.c:3226
 msgid "Saving image locally…"
 msgstr "در حال ذخیرهٔ محلی تصویر…"
 
-#: src/eog-window.c:3278
+#: src/eog-window.c:3307
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1417,7 +1415,7 @@ msgstr ""
 "آیا واقعاً می‌خواهید «%s» را برای همیشه\n"
 "در زباله‌دان بیندازید؟"
 
-#: src/eog-window.c:3281
+#: src/eog-window.c:3310
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1432,41 +1430,41 @@ msgstr[1] ""
 "آیا واقعاً می‌خواهید %Id تصویر انتخاب شده\n"
 "را برای همیشه در زباله‌دان بیندازید؟"
 
-#: src/eog-window.c:3303 src/eog-window.c:3548
+#: src/eog-window.c:3332 src/eog-window.c:3577
 msgid "_Delete"
 msgstr "_حذف"
 
-#: src/eog-window.c:3306 src/eog-window.c:3550
+#: src/eog-window.c:3335 src/eog-window.c:3579
 msgid "_Yes"
 msgstr "_بله"
 
 #. add 'dont ask again' button
-#: src/eog-window.c:3310 src/eog-window.c:3542
+#: src/eog-window.c:3339 src/eog-window.c:3571
 msgid "Do _not ask again during this session"
 msgstr "در طول این جلسه دیگر _نپرس"
 
-#: src/eog-window.c:3354
+#: src/eog-window.c:3383
 #, c-format
 msgid "Couldn’t retrieve image file"
 msgstr "بازآوری تصویر امکان‌پذیر نبود"
 
-#: src/eog-window.c:3370
+#: src/eog-window.c:3399
 #, c-format
 msgid "Couldn’t retrieve image file information"
 msgstr "امکان بازآوری اطلاعات پروندهٔ تصویری امکان‌پذیر نبود"
 
-#: src/eog-window.c:3386 src/eog-window.c:3609
+#: src/eog-window.c:3415 src/eog-window.c:3638
 #, c-format
 msgid "Couldn’t delete file"
 msgstr "پرونده پاک نشد"
 
 #. set dialog error message
-#: src/eog-window.c:3431 src/eog-window.c:3705
+#: src/eog-window.c:3460 src/eog-window.c:3734
 #, c-format
 msgid "Error on deleting image %s"
 msgstr "خطا در حذف تصویر %s"
 
-#: src/eog-window.c:3510
+#: src/eog-window.c:3539
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1475,13 +1473,13 @@ msgstr ""
 "آیا واقعاً می‌خواهید «%s» را\n"
 "در زباله‌دان بیندازید؟"
 
-#: src/eog-window.c:3513
+#: src/eog-window.c:3542
 #, c-format
 msgid ""
 "A trash for “%s” couldn’t be found. Do you want to remove this image permanently?"
 msgstr "زباله‌دانی برای «%s» یافت نشد. آیا می‌خواهید این تصویر را برای همیشه پاک کنید؟"
 
-#: src/eog-window.c:3518
+#: src/eog-window.c:3547
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1496,7 +1494,7 @@ msgstr[1] ""
 "آیا واقعاً می‌خواهید %Id تصویر انتخاب شده\n"
 "را در زباله‌دان بیندازید؟"
 
-#: src/eog-window.c:3523
+#: src/eog-window.c:3552
 msgid ""
 "Some of the selected images can’t be moved to the trash and will be removed "
 "permanently. Are you sure you want to proceed?"
@@ -1504,28 +1502,24 @@ msgstr ""
 "بعضی از تصویر‌ها گزیده شده را نمی‌توان به زباله‌دان منتقل کرد و برای همیشه پاک خواهند "
 "شد. واقعا می‌خواهید ادامه دهید؟"
 
-#: src/eog-window.c:3587 src/eog-window.c:3601
+#: src/eog-window.c:3616 src/eog-window.c:3630
 #, c-format
 msgid "Couldn’t access trash."
 msgstr "دسترسی به زباله‌دان مقدور نیست."
 
-#: src/eog-window.c:4251
-msgid "Shrink or enlarge the current image"
-msgstr "کوچک کردن یا بزرگ کردن تصویر فعلی"
-
-#: src/eog-window.c:4310
+#: src/eog-window.c:4345
 msgid "Show the current image in fullscreen mode"
 msgstr "نمایش تصویر جاری در حالت تمام‌صفحه"
 
-#: src/eog-window.c:4383
+#: src/eog-window.c:4418
 msgid "Properties"
 msgstr "ویژگی‌ها"
 
-#: src/eog-window.c:5576
-msgid "The GNOME image viewer."
-msgstr "برنامهٔ نمایش‌گر تصاویر گنوم."
+#: src/eog-window.c:5547
+msgid "Image viewer for GNOME"
+msgstr "نمایشگر تصویری برای گنوم"
 
-#: src/eog-window.c:5579
+#: src/eog-window.c:5550
 msgid "translator-credits"
 msgstr ""
 "آرش موسوی <mousavi.arash@gmail.com>\n"
@@ -1542,10 +1536,6 @@ msgstr ""
 #, c-format
 msgid "%d%%"
 msgstr "%Id٪"
-
-#: src/main.c:56
-msgid "GNOME Image Viewer"
-msgstr "نمایشگر تصویر گنوم"
 
 #: src/main.c:63
 msgid "Open in fullscreen mode"
@@ -1581,8 +1571,26 @@ msgstr "[FILE…]"
 msgid "Run “%s --help” to see a full list of available command line options."
 msgstr "فرمان «%s --help» را برای رویت لیست کامل گزینه‌های خط فرمان اجرا کنید."
 
-#~ msgid "Eye of GNOME"
-#~ msgstr "چشم گنوم"
+#~ msgid "Image Viewer"
+#~ msgstr "نمایشگر تصویر"
+
+#~ msgid "_About Image Viewer"
+#~ msgstr "_درباره‌ٔ نمایشگر تصویر"
+
+#~ msgid "Could not display help for Image Viewer"
+#~ msgstr "نمایش راهنمای نمایشگر تصویر ممکن نبود"
+
+#~ msgid "The GNOME image viewer."
+#~ msgstr "برنامهٔ نمایش‌گر تصاویر گنوم."
+
+#~ msgid "GNOME Image Viewer"
+#~ msgstr "نمایشگر تصویر گنوم"
+
+#~ msgid " (invalid Unicode)"
+#~ msgstr " (یونی‌کد نامعتبر)"
+
+#~ msgid "Shrink or enlarge the current image"
+#~ msgstr "کوچک کردن یا بزرگ کردن تصویر فعلی"
 
 #~ msgid "Image Properties"
 #~ msgstr "ویژگی‌های تصویر"
@@ -2041,13 +2049,6 @@ msgstr "فرمان «%s --help» را برای رویت لیست کامل گزی
 #~ msgid "Cancel saving ..."
 #~ msgstr "انصراف از ذخیره ..."
 
-#~ msgid ""
-#~ "Could not display help for Eye of GNOME.\n"
-#~ "%s"
-#~ msgstr ""
-#~ "نمایش راهنمای چشم گنوم ممکن نیست.\n"
-#~ "%s"
-
 #~ msgid "Overwrite file %s?"
 #~ msgstr "روی پروندهٔ %s نوشته شود؟"
 
@@ -2209,9 +2210,6 @@ msgstr "فرمان «%s --help» را برای رویت لیست کامل گزی
 
 #~ msgid "Progress of Image Loading"
 #~ msgstr "پیشرفت بارکردن تصویر"
-
-#~ msgid "EOG Image viewer factory"
-#~ msgstr "کارخانه‌ی نمایش تصویر EOG"
 
 #~ msgid "Embeddable EOG Image"
 #~ msgstr "تصویر EOG توکار"

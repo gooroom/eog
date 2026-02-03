@@ -69,7 +69,7 @@ eog_util_show_help (const gchar *section, GtkWindow *parent)
 						 0,
 						 GTK_MESSAGE_ERROR,
 						 GTK_BUTTONS_OK,
-						 _("Could not display help for Image Viewer"));
+						 _("Could not display help for Eye of GNOME"));
 
 		gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
 							  "%s", error->message);
@@ -81,47 +81,6 @@ eog_util_show_help (const gchar *section, GtkWindow *parent)
 
 		g_error_free (error);
 	}
-}
-
-gchar *
-eog_util_make_valid_utf8 (const gchar *str)
-{
-	GString *string;
-	const char *remainder, *invalid;
-	int remaining_bytes, valid_bytes;
-
-	string = NULL;
-	remainder = str;
-	remaining_bytes = strlen (str);
-
-	while (remaining_bytes != 0) {
-		if (g_utf8_validate (remainder, remaining_bytes, &invalid)) {
-			break;
-		}
-
-		valid_bytes = invalid - remainder;
-
-		if (string == NULL) {
-			string = g_string_sized_new (remaining_bytes);
-		}
-
-		g_string_append_len (string, remainder, valid_bytes);
-		g_string_append_c (string, '?');
-
-		remaining_bytes -= valid_bytes + 1;
-		remainder = invalid + 1;
-	}
-
-	if (string == NULL) {
-		return g_strdup (str);
-	}
-
-	g_string_append (string, remainder);
-	g_string_append (string, _(" (invalid Unicode)"));
-
-	g_assert (g_utf8_validate (string->str, -1, NULL));
-
-	return g_string_free (string, FALSE);
 }
 
 GSList*
@@ -514,6 +473,24 @@ eog_util_create_width_height_string (gint width, gint height)
 	return g_strdup_printf (
 		ngettext("%i × %i pixel", "%i × %i pixels", width * height),
 		width, height);
+}
+
+const char*
+eog_util_get_content_type_with_fallback (GFileInfo *file_info)
+{
+	g_return_val_if_fail (file_info != NULL, NULL);
+
+	if (g_file_info_has_attribute (file_info,
+			       	       G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE))
+		return g_file_info_get_content_type (file_info);
+	else if (g_file_info_has_attribute (file_info,
+					    G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE))
+		return g_file_info_get_attribute_string (file_info,
+							 G_FILE_ATTRIBUTE_STANDARD_FAST_CONTENT_TYPE);
+	else
+		g_warn_if_reached ();
+
+	return NULL;
 }
 
 

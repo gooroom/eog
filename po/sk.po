@@ -13,22 +13,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eog\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/eog/issues\n"
-"POT-Creation-Date: 2022-02-12 18:09+0000\n"
-"PO-Revision-Date: 2022-02-25 08:05+0100\n"
-"Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
+"POT-Creation-Date: 2023-08-05 13:25+0000\n"
+"PO-Revision-Date: 2023-11-26 19:39+0100\n"
+"Last-Translator: Dušan Kazik\n"
 "Language-Team: slovenčina <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
-"X-Generator: Poedit 3.0\n"
+"X-Generator: Poedit 3.4.1\n"
 
-# desktop entry name
 #: data/eog.appdata.xml.in:6 data/org.gnome.eog.desktop.in.in:3
-#: src/eog-application.c:313 src/eog-window.c:5573
-msgid "Image Viewer"
-msgstr "Prehliadač obrázkov"
+#: src/eog-application.c:338 src/eog-window.c:5544 src/main.c:56
+msgid "Eye of GNOME"
+msgstr "Oko prostredia GNOME"
 
 # desltop entry comment
 #: data/eog.appdata.xml.in:7 data/org.gnome.eog.desktop.in.in:4
@@ -36,8 +35,13 @@ msgid "Browse and rotate images"
 msgstr "Prehliada a otáča obrázky"
 
 #: data/eog.appdata.xml.in:9
+#, fuzzy
+#| msgid ""
+#| "Image Viewer is the official image viewer for the GNOME desktop. It "
+#| "integrates with the GTK look and feel of GNOME, and supports many image "
+#| "formats for viewing single images or images in a collection."
 msgid ""
-"Image Viewer is the official image viewer for the GNOME desktop. It "
+"Eye of GNOME is an image viewer designed for the GNOME desktop. It "
 "integrates with the GTK look and feel of GNOME, and supports many image "
 "formats for viewing single images or images in a collection."
 msgstr ""
@@ -46,11 +50,16 @@ msgstr ""
 "zobrazovanie mnohých typov obrázkov aj zbierok obrázkov."
 
 #: data/eog.appdata.xml.in:14
+#, fuzzy
+#| msgid ""
+#| "Image Viewer also allows to view the images in a fullscreen slideshow "
+#| "mode or set an image as the desktop wallpaper. It reads the camera tags "
+#| "to automatically rotate your images in the correct portrait or landscape "
+#| "orientation."
 msgid ""
-"Image Viewer also allows to view the images in a fullscreen slideshow mode "
-"or set an image as the desktop wallpaper. It reads the camera tags to "
-"automatically rotate your images in the correct portrait or landscape "
-"orientation."
+"It also allows to view the images in a fullscreen slideshow mode or set an "
+"image as the desktop wallpaper. It reads the camera tags to automatically "
+"rotate your images in the correct portrait or landscape orientation."
 msgstr ""
 "Prehliadač obrázkov umožňuje zobrazenie obrázkov vo forme prezentácie na "
 "celej obrazovke alebo nastaviť obrázok ako tapetu pracovnej plochy. Dokáže "
@@ -69,13 +78,13 @@ msgstr "Otvoriť _pomocou…"
 
 # action entry
 #: data/eog-gear-menu.ui:16 data/popup-menus.ui:12
-#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:463
+#: src/eog-close-confirmation-dialog.c:178 src/eog-file-chooser.c:462
 msgid "_Save"
 msgstr "_Uložiť"
 
 # button
 #: data/eog-gear-menu.ui:20 data/popup-menus.ui:16
-#: src/eog-error-message-area.c:133
+#: src/eog-error-message-area.c:135
 msgid "Save _As…"
 msgstr "Uložiť _ako…"
 
@@ -136,10 +145,9 @@ msgstr "_Klávesové skratky"
 msgid "_Help"
 msgstr "_Pomocník"
 
-# desktop entry name
 #: data/eog-gear-menu.ui:83
-msgid "_About Image Viewer"
-msgstr "_O aplikácii Prehliadač obrázkov"
+msgid "_About Eye of GNOME"
+msgstr "_O aplikácii Oko prostredia GNOME"
 
 # GtkExpander GtkLabel label; tab GtkLabel label
 #: data/eog-details-dialog.ui:9
@@ -155,80 +163,80 @@ msgstr "Nedostupné"
 msgid "Save As"
 msgstr "Uloženie ako"
 
-# button
-#: data/eog-multiple-save-as-dialog.ui:32
-#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:123
-#: src/eog-file-chooser.c:454 src/eog-file-chooser.c:462
-#: src/eog-file-chooser.c:470 src/eog-window.c:3302 src/eog-window.c:3305
-#: src/eog-window.c:3537
-msgid "_Cancel"
-msgstr "_Zrušiť"
-
-# GtkDialog title
-#: data/eog-multiple-save-as-dialog.ui:46
-#: src/eog-close-confirmation-dialog.c:184
-msgid "Save _As"
-msgstr "Uložiť _ako"
-
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:102
+#: data/eog-multiple-save-as-dialog.ui:56
 msgid "<b>%f:</b> original filename"
 msgstr "<b>%f:</b> pôvodný názov súboru"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:120
+#: data/eog-multiple-save-as-dialog.ui:74
 msgid "<b>%n:</b> counter"
 msgstr "<b>%n:</b> počítadlo"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:146
+#: data/eog-multiple-save-as-dialog.ui:100
 msgid "_Filename format:"
 msgstr "_Formát názvu súborov:"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:162
+#: data/eog-multiple-save-as-dialog.ui:116
 msgid "_Destination folder:"
 msgstr "_Cieľový priečinok:"
 
 # GtkFileChooser title
-#: data/eog-multiple-save-as-dialog.ui:179
+#: data/eog-multiple-save-as-dialog.ui:133
 msgid "Choose a folder"
 msgstr "Výber priečinka"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:226
+#: data/eog-multiple-save-as-dialog.ui:178
 msgid "File Path Specifications"
 msgstr "Určenie cesty súborov"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:268
+#: data/eog-multiple-save-as-dialog.ui:216
 msgid "_Start counter at:"
 msgstr "_Začať počítadlo od:"
 
 # GtkCheckButton label
-#: data/eog-multiple-save-as-dialog.ui:301
+#: data/eog-multiple-save-as-dialog.ui:249
 msgid "_Replace spaces with underscores"
 msgstr "Na_hradiť medzery podčiarkovníkmi"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:324
+#: data/eog-multiple-save-as-dialog.ui:270
 msgid "Options"
 msgstr "Možnosti"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:361
+#: data/eog-multiple-save-as-dialog.ui:303
 msgid "Rename from:"
 msgstr "Premenovať z:"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:375
+#: data/eog-multiple-save-as-dialog.ui:317
 msgid "To:"
 msgstr "Na:"
 
 # GtkLabel label
-#: data/eog-multiple-save-as-dialog.ui:424
+#: data/eog-multiple-save-as-dialog.ui:364
 msgid "File Name Preview"
 msgstr "Ukážka názvu súborov"
+
+# button
+#: data/eog-multiple-save-as-dialog.ui:388
+#: src/eog-close-confirmation-dialog.c:172 src/eog-error-message-area.c:125
+#: src/eog-file-chooser.c:453 src/eog-file-chooser.c:461
+#: src/eog-file-chooser.c:469 src/eog-window.c:3331 src/eog-window.c:3334
+#: src/eog-window.c:3566
+msgid "_Cancel"
+msgstr "_Zrušiť"
+
+# GtkDialog title
+#: data/eog-multiple-save-as-dialog.ui:397
+#: src/eog-close-confirmation-dialog.c:184
+msgid "Save _As"
+msgstr "Uložiť _ako"
 
 # GtkDialog title
 #: data/eog-preferences-dialog.ui:15
@@ -392,7 +400,7 @@ msgid "_First Image"
 msgstr "P_rvý obrázok"
 
 # tooltip
-#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2247
+#: data/fullscreen-toolbar.ui:28 src/eog-scroll-view.c:2108
 msgid "Go to the previous image of the gallery"
 msgstr "Prejde na predchádzajúci obrázok galérie"
 
@@ -402,7 +410,7 @@ msgid "_Previous Image"
 msgstr "_Predchádzajúci obrázok"
 
 # tooltip
-#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2235
+#: data/fullscreen-toolbar.ui:43 src/eog-scroll-view.c:2096
 msgid "Go to the next image of the gallery"
 msgstr "Prejde na nasledujúci obrázok galérie"
 
@@ -452,7 +460,7 @@ msgid "_Best Fit"
 msgstr "Na_jlepšia veľkosť"
 
 # tooltip
-#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2262
+#: data/fullscreen-toolbar.ui:153 src/eog-scroll-view.c:2123
 msgid "Rotate the image 90 degrees to the left"
 msgstr "Otočí obrázok o 90 stupňov doľava"
 
@@ -462,7 +470,7 @@ msgid "Rotate Counter_clockwise"
 msgstr "Otočiť _proti smeru hodinových ručičiek"
 
 # tooltip
-#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2273
+#: data/fullscreen-toolbar.ui:168 src/eog-scroll-view.c:2134
 msgid "Rotate the image 90 degrees to the right"
 msgstr "Otočí obrázok o 90 stupňov doprava"
 
@@ -559,162 +567,168 @@ msgctxt "shortcut window"
 msgid "Show/Hide the application menu"
 msgstr "Zobrazenie/skrytie ponuky aplikácie"
 
+# GtkDialog title
 #: data/help-overlay.ui:96
+msgctxt "shortcut window"
+msgid "Show preferences"
+msgstr "Zobrazenie predvolieb"
+
+#: data/help-overlay.ui:103
 msgctxt "shortcut window"
 msgid "Keyboard shortcuts"
 msgstr "Klávesové skratky"
 
-#: data/help-overlay.ui:104
+#: data/help-overlay.ui:111
 msgctxt "shortcut window"
 msgid "Zoom"
 msgstr "Priblíženie"
 
-#: data/help-overlay.ui:108 data/help-overlay.ui:123
+#: data/help-overlay.ui:115 data/help-overlay.ui:130
 msgctxt "shortcut window"
 msgid "Zoom in"
 msgstr "Zväčšenie"
 
-#: data/help-overlay.ui:115 data/help-overlay.ui:130
+#: data/help-overlay.ui:122 data/help-overlay.ui:137
 msgctxt "shortcut window"
 msgid "Zoom out"
 msgstr "Zmenšenie"
 
-#: data/help-overlay.ui:137
+#: data/help-overlay.ui:144
 msgctxt "shortcut window"
 msgid "Actual size"
 msgstr "Aktuálna veľkosť"
 
-#: data/help-overlay.ui:144
+#: data/help-overlay.ui:151
 msgctxt "shortcut window"
 msgid "Best fit"
 msgstr "Najlepšia veľkosť"
 
-#: data/help-overlay.ui:152
+#: data/help-overlay.ui:159
 msgctxt "shortcut window"
 msgid "Browsing Images"
 msgstr "Prehliadanie obrázkov"
 
-#: data/help-overlay.ui:157 data/help-overlay.ui:165 data/help-overlay.ui:206
-#: data/help-overlay.ui:214
+#: data/help-overlay.ui:164 data/help-overlay.ui:172 data/help-overlay.ui:213
+#: data/help-overlay.ui:221
 msgctxt "shortcut window"
 msgid "Go to the next image in the folder"
 msgstr "Prejdenie na nasledujúci obrázok v priečinku"
 
-#: data/help-overlay.ui:173 data/help-overlay.ui:181 data/help-overlay.ui:190
-#: data/help-overlay.ui:198
+#: data/help-overlay.ui:180 data/help-overlay.ui:188 data/help-overlay.ui:197
+#: data/help-overlay.ui:205
 msgctxt "shortcut window"
 msgid "Go to the previous image in the folder"
 msgstr "Prejdenie na predchádzajúci obrázok v priečinku"
 
-#: data/help-overlay.ui:221
+#: data/help-overlay.ui:228
 msgctxt "shortcut window"
 msgid "Go to the first image in the folder"
 msgstr "Prejdenie na prvý obrázok v priečinku"
 
-#: data/help-overlay.ui:228
+#: data/help-overlay.ui:235
 msgctxt "shortcut window"
 msgid "Go to the last image in the folder"
 msgstr "Prejdenie na posledný obrázok v priečinku"
 
-#: data/help-overlay.ui:235
+#: data/help-overlay.ui:242
 msgctxt "shortcut window"
 msgid "Go to a random image in the folder"
 msgstr "Prejdenie na náhodný obrázok v priečinku"
 
-#: data/help-overlay.ui:242
+#: data/help-overlay.ui:249
 msgctxt "shortcut window"
 msgid "Show presenter with separate controls"
 msgstr "Zobrazenie nástroja na prezentáciu s oddelenými ovládačmi"
 
-#: data/help-overlay.ui:249
+#: data/help-overlay.ui:256
 msgctxt "shortcut window"
 msgid "Show/Hide the image gallery"
 msgstr "Zobrazenie alebo skrytie galérie obrázkov"
 
-#: data/help-overlay.ui:257
+#: data/help-overlay.ui:264
 msgctxt "shortcut window"
 msgid "Rotation"
 msgstr "Otočenie"
 
-#: data/help-overlay.ui:261 data/help-overlay.ui:276
+#: data/help-overlay.ui:268 data/help-overlay.ui:283
 msgctxt "shortcut window"
 msgid "Rotate clockwise"
 msgstr "Otočenie doprava"
 
-#: data/help-overlay.ui:268 data/help-overlay.ui:283
+#: data/help-overlay.ui:275 data/help-overlay.ui:290
 msgctxt "shortcut window"
 msgid "Rotate counterclockwise"
 msgstr "Otočenie doľava"
 
-#: data/help-overlay.ui:291
+#: data/help-overlay.ui:298
 msgctxt "shortcut window"
 msgid "Fullscreen"
 msgstr "Režim na celú obrazovku"
 
-#: data/help-overlay.ui:296
+#: data/help-overlay.ui:303
 msgctxt "shortcut window"
 msgid "Enter/Leave fullscreen"
 msgstr "Zahájenie alebo opustenie režimu na celú obrazovku"
 
-#: data/help-overlay.ui:303
+#: data/help-overlay.ui:310
 msgctxt "shortcut window"
 msgid "Start/Stop slideshow"
 msgstr "Spustenie alebo zastavenie prezentácie"
 
-#: data/help-overlay.ui:310
+#: data/help-overlay.ui:317
 msgctxt "shortcut window"
 msgid "Pause slideshow"
 msgstr "Pozastavenie prezentácie"
 
-#: data/help-overlay.ui:318
+#: data/help-overlay.ui:325
 msgctxt "shortcut window"
 msgid "Common"
 msgstr "Spoločné"
 
-#: data/help-overlay.ui:323
+#: data/help-overlay.ui:330
 msgctxt "shortcut window"
 msgid "Copy to clipboard"
 msgstr "Kopírovanie do schránky"
 
 # action entry
-#: data/help-overlay.ui:330
+#: data/help-overlay.ui:337
 msgctxt "shortcut window"
 msgid "Undo"
 msgstr "Vrátenie späť"
 
 # button
-#: data/help-overlay.ui:337
+#: data/help-overlay.ui:344
 msgctxt "shortcut window"
 msgid "Move to Trash"
 msgstr "Presun do Koša"
 
-#: data/help-overlay.ui:344
+#: data/help-overlay.ui:351
 msgctxt "shortcut window"
 msgid "Delete image permanently"
 msgstr "Trvalé odstránenie obrázku"
 
 # label
-#: data/help-overlay.ui:352
+#: data/help-overlay.ui:359
 msgctxt "shortcut window"
 msgid "Scrolling"
 msgstr "Rolovanie"
 
-#: data/help-overlay.ui:357
+#: data/help-overlay.ui:364
 msgctxt "shortcut window"
 msgid "Scroll left in a large image"
 msgstr "Rolovanie doľava vo veľkom obrázku"
 
-#: data/help-overlay.ui:364
+#: data/help-overlay.ui:371
 msgctxt "shortcut window"
 msgid "Scroll right in a large image"
 msgstr "Rolovanie doprava vo veľkom obrázku"
 
-#: data/help-overlay.ui:371
+#: data/help-overlay.ui:378
 msgctxt "shortcut window"
 msgid "Scroll up in a large image"
 msgstr "Rolovanie nahor vo veľkom obrázku"
 
-#: data/help-overlay.ui:378
+#: data/help-overlay.ui:385
 msgctxt "shortcut window"
 msgid "Scroll down in a large image"
 msgstr "Rolovanie nadol vo veľkom obrázku"
@@ -768,7 +782,7 @@ msgstr "Zobraziť podrobnosti"
 #. TRANSLATORS: Search terms to find this application.
 #. Do NOT translate or localize the semicolons!
 #. The list MUST also end with a semicolon!
-#: data/org.gnome.eog.desktop.in.in:24
+#: data/org.gnome.eog.desktop.in.in:20
 msgid "Picture;Slideshow;Graphics;"
 msgstr "Obrázok;Prezentácia;Grafika;Prehliadanie;"
 
@@ -1004,7 +1018,7 @@ msgid "_Copy"
 msgstr "_Kopírovať"
 
 # button
-#: data/popup-menus.ui:34 src/eog-window.c:3540
+#: data/popup-menus.ui:34 src/eog-window.c:3569
 msgid "Move to _Trash"
 msgstr "Presunúť do _Koša"
 
@@ -1091,36 +1105,41 @@ msgid "If you don’t save, all your changes will be lost."
 msgstr "Pokiaľ neuložíte, všetky vaše zmeny budú stratené."
 
 # button
-#: src/eog-error-message-area.c:128 src/eog-window.c:933
+#: src/eog-error-message-area.c:130 src/eog-window.c:940
 msgid "_Reload"
 msgstr "_Znovu načítať"
 
-#: src/eog-error-message-area.c:137
+#: src/eog-error-message-area.c:139
 msgid "Open with _Document Viewer"
 msgstr "Otvoriť v prehliadači _dokumentov"
 
-#: src/eog-error-message-area.c:219
+#: src/eog-error-message-area.c:221
 #, c-format
 msgid "Could not load image “%s”."
 msgstr "Nepodarilo sa načítať obrázok „%s“."
 
-#: src/eog-error-message-area.c:261
+#: src/eog-error-message-area.c:263
 #, c-format
 msgid "Could not save image “%s”."
 msgstr "Nepodarilo sa uložiť obrázok „%s“."
 
-#: src/eog-error-message-area.c:304
+#: src/eog-error-message-area.c:306
 #, c-format
 msgid "No images found in “%s”."
 msgstr "Nenašli sa žiadne obrázky v „%s“."
 
-#: src/eog-error-message-area.c:311
+#: src/eog-error-message-area.c:313
 msgid "The given locations contain no images."
 msgstr "Zadané umiestnenia neobsahujú žiadne obrázky."
 
-#: src/eog-error-message-area.c:350
+#: src/eog-error-message-area.c:354
+#, fuzzy
+#| msgid ""
+#| "This image contains multiple pages. Image Viewer displays only the first "
+#| "page.\n"
+#| "Do you want to open the image with the Document Viewer to see all pages?"
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first "
+"This image contains multiple pages. Eye of GNOME displays only the first "
 "page.\n"
 "Do you want to open the image with the Document Viewer to see all pages?"
 msgstr ""
@@ -1129,9 +1148,14 @@ msgstr ""
 "Chcete otvoriť obrázok v prehliadači dokumentov, kvôli zobrazeniu všetkých "
 "stránok?"
 
-#: src/eog-error-message-area.c:355
+#: src/eog-error-message-area.c:359
+#, fuzzy
+#| msgid ""
+#| "This image contains multiple pages. Image Viewer displays only the first "
+#| "page.\n"
+#| "You may want to install the Document Viewer to see all pages."
 msgid ""
-"This image contains multiple pages. Image Viewer displays only the first "
+"This image contains multiple pages. Eye of GNOME displays only the first "
 "page.\n"
 "You may want to install the Document Viewer to see all pages."
 msgstr ""
@@ -1161,11 +1185,10 @@ msgstr "Formát súboru je neznámy alebo nie je podporovaný"
 
 #: src/eog-file-chooser.c:125
 msgid ""
-"Image Viewer could not determine a supported writable file format based on "
-"the filename."
+"Could not determine a supported writable file format based on the filename."
 msgstr ""
-"Prehliadač obrázkov nedokázal určiť podporovaný zapisovateľný formát súboru "
-"na základe jeho názvu."
+"Nepodarilo sa určiť podporovaný zapisovateľný formát súboru na základe jeho "
+"názvu."
 
 #: src/eog-file-chooser.c:126
 msgid "Please try a different file extension like .png or .jpg."
@@ -1186,22 +1209,22 @@ msgid "Supported image files"
 msgstr "Podporované obrázkové súbory"
 
 # action entry
-#: src/eog-file-chooser.c:455 src/eog-file-chooser.c:471
+#: src/eog-file-chooser.c:454 src/eog-file-chooser.c:470
 msgid "_Open"
 msgstr "_Otvoriť"
 
 # window title
-#: src/eog-file-chooser.c:457
+#: src/eog-file-chooser.c:456
 msgid "Open Image"
 msgstr "Otvorenie obrázka"
 
 # window title
-#: src/eog-file-chooser.c:465
+#: src/eog-file-chooser.c:464
 msgid "Save Image"
 msgstr "Uloženie obrázka"
 
 # window title
-#: src/eog-file-chooser.c:473
+#: src/eog-file-chooser.c:472
 msgid "Open Folder"
 msgstr "Otvorenie priečinka"
 
@@ -1220,22 +1243,22 @@ msgstr "Transformácia zlyhala."
 msgid "EXIF not supported for this file format."
 msgstr "Tento formát súboru nepodporuje EXIF."
 
-#: src/eog-image.c:1281
+#: src/eog-image.c:1282
 #, c-format
 msgid "Image loading failed."
 msgstr "Načítanie obrázka zlyhalo."
 
-#: src/eog-image.c:1870 src/eog-image.c:1990
+#: src/eog-image.c:1871 src/eog-image.c:1991
 #, c-format
 msgid "No image loaded."
 msgstr "Nenačítal sa žiaden obrázok."
 
-#: src/eog-image.c:1878 src/eog-image.c:1999
+#: src/eog-image.c:1879 src/eog-image.c:2000
 #, c-format
 msgid "You do not have the permissions necessary to save the file."
 msgstr "Nemáte práva potrebné na uloženie súboru."
 
-#: src/eog-image.c:1888 src/eog-image.c:2010
+#: src/eog-image.c:1889 src/eog-image.c:2011
 #, c-format
 msgid "Temporary file creation failed."
 msgstr "Nepodarilo sa vytvoriť dočasný súbor."
@@ -1471,20 +1494,16 @@ msgstr "%d / %d"
 msgid "Taken on"
 msgstr "Odfotografované"
 
-#: src/eog-uri-converter.c:989
+#: src/eog-uri-converter.c:930
 #, c-format
 msgid "At least two file names are equal."
 msgstr "Najmenej dva súbory majú rovnaký názov."
 
 #: src/eog-util.c:72
-msgid "Could not display help for Image Viewer"
-msgstr "Nepodarilo sa zobraziť pomocníka pre Prehliadač obrázkov"
+msgid "Could not display help for Eye of GNOME"
+msgstr "Nepodarilo sa zobraziť pomocníka pre aplikáciu Oko prostredia GNOME"
 
-#: src/eog-util.c:120
-msgid " (invalid Unicode)"
-msgstr " (chybný Unicode)"
-
-#: src/eog-util.c:515
+#: src/eog-util.c:474
 #, c-format
 msgid "%i × %i pixel"
 msgid_plural "%i × %i pixels"
@@ -1498,7 +1517,7 @@ msgstr[2] "%i × %i pixely"
 #. * - image height
 #. * - image size in bytes
 #. * - zoom in percent
-#: src/eog-window.c:546
+#: src/eog-window.c:551
 #, c-format
 msgid "%i × %i pixel  %s    %i%%"
 msgid_plural "%i × %i pixels  %s    %i%%"
@@ -1506,12 +1525,12 @@ msgstr[0] "%i × %i pixelov  %s    %i %%"
 msgstr[1] "%i × %i pixel  %s    %i %%"
 msgstr[2] "%i × %i pixely  %s    %i %%"
 
-#: src/eog-window.c:935 src/eog-window.c:2702
+#: src/eog-window.c:942 src/eog-window.c:2728
 msgctxt "MessageArea"
 msgid "Hi_de"
 msgstr "S_kryť"
 
-#: src/eog-window.c:943
+#: src/eog-window.c:950
 #, c-format
 msgid ""
 "The image “%s” has been modified by an external application. Would you like "
@@ -1525,22 +1544,22 @@ msgstr ""
 #. * - the original filename
 #. * - the current image's position in the queue
 #. * - the total number of images queued for saving
-#: src/eog-window.c:1198
+#: src/eog-window.c:1204
 #, c-format
 msgid "Saving image “%s” (%u/%u)"
 msgstr "Ukladá sa obrázok „%s“ (%u/%u)"
 
-#: src/eog-window.c:1622
+#: src/eog-window.c:1634
 #, c-format
 msgid "Opening image “%s”"
 msgstr "Otvára sa obrázok „%s“"
 
 #. L10N: This the reason why the screensaver is inhibited.
-#: src/eog-window.c:2010
+#: src/eog-window.c:2034
 msgid "Viewing a slideshow"
 msgstr "Zobrazuje sa prezentácia"
 
-#: src/eog-window.c:2231
+#: src/eog-window.c:2255
 #, c-format
 msgid ""
 "Error printing file:\n"
@@ -1549,15 +1568,15 @@ msgstr ""
 "Chyba pri tlači obrázka:\n"
 "%s"
 
-#: src/eog-window.c:2651 src/eog-window.c:2666
+#: src/eog-window.c:2676 src/eog-window.c:2691
 msgid "Error launching System Settings: "
 msgstr "Chyba pri spúštaní systémových nastavení: "
 
-#: src/eog-window.c:2700
+#: src/eog-window.c:2726
 msgid "_Open Background Preferences"
 msgstr "O_tvoriť nastavenia pozadia"
 
-#: src/eog-window.c:2714
+#: src/eog-window.c:2740
 #, c-format
 msgid ""
 "The image “%s” has been set as Desktop Background. Would you like to modify "
@@ -1566,11 +1585,11 @@ msgstr ""
 "Obrázok „%s“ bol nastavený ako pozadie pracovnej plochy. Chceli by ste "
 "upraviť jeho vzhľad?"
 
-#: src/eog-window.c:3197
+#: src/eog-window.c:3226
 msgid "Saving image locally…"
 msgstr "Obrázok sa ukladá lokálne…"
 
-#: src/eog-window.c:3278
+#: src/eog-window.c:3307
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1579,7 +1598,7 @@ msgstr ""
 "Naozaj chcete trvalo odstrániť\n"
 "„%s“?"
 
-#: src/eog-window.c:3281
+#: src/eog-window.c:3310
 #, c-format
 msgid ""
 "Are you sure you want to remove\n"
@@ -1598,42 +1617,42 @@ msgstr[2] ""
 "%d vybrané obrázky?"
 
 # GtkActionEnty
-#: src/eog-window.c:3303 src/eog-window.c:3548
+#: src/eog-window.c:3332 src/eog-window.c:3577
 msgid "_Delete"
 msgstr "O_dstrániť"
 
-#: src/eog-window.c:3306 src/eog-window.c:3550
+#: src/eog-window.c:3335 src/eog-window.c:3579
 msgid "_Yes"
 msgstr "Á_no"
 
 # checkbutton
 #. add 'dont ask again' button
-#: src/eog-window.c:3310 src/eog-window.c:3542
+#: src/eog-window.c:3339 src/eog-window.c:3571
 msgid "Do _not ask again during this session"
 msgstr "_Počas tejto relácie sa už nepýtať"
 
-#: src/eog-window.c:3354
+#: src/eog-window.c:3383
 #, c-format
 msgid "Couldn’t retrieve image file"
 msgstr "Nepodarilo sa získať súbor obrázka"
 
-#: src/eog-window.c:3370
+#: src/eog-window.c:3399
 #, c-format
 msgid "Couldn’t retrieve image file information"
 msgstr "Nepodarilo sa získať informácie o súbore obrázka"
 
-#: src/eog-window.c:3386 src/eog-window.c:3609
+#: src/eog-window.c:3415 src/eog-window.c:3638
 #, c-format
 msgid "Couldn’t delete file"
 msgstr "Nebolo možné odstrániť súbor"
 
 #. set dialog error message
-#: src/eog-window.c:3431 src/eog-window.c:3705
+#: src/eog-window.c:3460 src/eog-window.c:3734
 #, c-format
 msgid "Error on deleting image %s"
 msgstr "Chyba pri odstraňovaní obrázka %s"
 
-#: src/eog-window.c:3510
+#: src/eog-window.c:3539
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1642,7 +1661,7 @@ msgstr ""
 "Naozaj chcete presunúť\n"
 "obrázok „%s“ do Koša?"
 
-#: src/eog-window.c:3513
+#: src/eog-window.c:3542
 #, c-format
 msgid ""
 "A trash for “%s” couldn’t be found. Do you want to remove this image "
@@ -1650,7 +1669,7 @@ msgid ""
 msgstr ""
 "Nie je možné nájsť Kôš pre „%s“. Chcete natrvalo odstrániť tento obrázok?"
 
-#: src/eog-window.c:3518
+#: src/eog-window.c:3547
 #, c-format
 msgid ""
 "Are you sure you want to move\n"
@@ -1668,7 +1687,7 @@ msgstr[2] ""
 "Naozaj chcete presunúť\n"
 "%d zvolené obrázky do koša?"
 
-#: src/eog-window.c:3523
+#: src/eog-window.c:3552
 msgid ""
 "Some of the selected images can’t be moved to the trash and will be removed "
 "permanently. Are you sure you want to proceed?"
@@ -1676,31 +1695,27 @@ msgstr ""
 "Niektoré z vybraných obrázkov nemôžu byť presunuté do koša a budú trvale "
 "odstránené. Naozaj chcete pokračovať?"
 
-#: src/eog-window.c:3587 src/eog-window.c:3601
+#: src/eog-window.c:3616 src/eog-window.c:3630
 #, c-format
 msgid "Couldn’t access trash."
 msgstr "Nepodarilo sa získať prístup ku Košu."
 
 # tooltip
-#: src/eog-window.c:4251
-msgid "Shrink or enlarge the current image"
-msgstr "Zmenší alebo zväčší aktuálny obrázok"
-
-# tooltip
-#: src/eog-window.c:4310
+#: src/eog-window.c:4345
 msgid "Show the current image in fullscreen mode"
 msgstr "Zobrazí aktuálny obrázok na celú obrazovku"
 
 # action entry
-#: src/eog-window.c:4383
+#: src/eog-window.c:4418
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#: src/eog-window.c:5576
-msgid "The GNOME image viewer."
-msgstr "Prehliadač obrázkov pre prostredie GNOME."
+# desktop entry name
+#: src/eog-window.c:5547
+msgid "Image viewer for GNOME"
+msgstr "Prehliadač obrázkov pre GNOME"
 
-#: src/eog-window.c:5579
+#: src/eog-window.c:5550
 msgid "translator-credits"
 msgstr ""
 "Laco Gubík <lacogubik@gmail.com>\n"
@@ -1716,10 +1731,6 @@ msgstr ""
 #, c-format
 msgid "%d%%"
 msgstr "%d%%"
-
-#: src/main.c:56
-msgid "GNOME Image Viewer"
-msgstr "Prehliadač obrázkov pre GNOME"
 
 # cmd desc
 #: src/main.c:63
@@ -1766,8 +1777,22 @@ msgstr ""
 "Úplný zoznam dostupných možností príkazového riadka získate spustením „%s --"
 "help“."
 
-#~ msgid "Eye of GNOME"
-#~ msgstr "Oko prostredia GNOME"
+# desktop entry name
+#~ msgid "_About Image Viewer"
+#~ msgstr "_O aplikácii Prehliadač obrázkov"
+
+# tooltip
+#~ msgid "Shrink or enlarge the current image"
+#~ msgstr "Zmenší alebo zväčší aktuálny obrázok"
+
+#~ msgid "The GNOME image viewer."
+#~ msgstr "Prehliadač obrázkov pre prostredie GNOME."
+
+#~ msgid "GNOME Image Viewer"
+#~ msgstr "Prehliadač obrázkov pre GNOME"
+
+#~ msgid " (invalid Unicode)"
+#~ msgstr " (chybný Unicode)"
 
 # GtkDialog title
 #~ msgid "Image Properties"

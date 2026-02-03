@@ -221,7 +221,7 @@ eog_image_load_error_message_area_new (const gchar  *caption,
 	error_message = g_strdup_printf (_("Could not load image “%s”."),
 					 pango_escaped_caption);
 
-	message_details = eog_util_make_valid_utf8 (error->message);
+	message_details = g_utf8_make_valid (error->message, -1);
 
 	message_area = create_error_message_area (error_message,
 						  message_details,
@@ -263,7 +263,7 @@ eog_image_save_error_message_area_new (const gchar  *caption,
 	error_message = g_strdup_printf (_("Could not save image “%s”."),
 					 pango_escaped_caption);
 
-	message_details = eog_util_make_valid_utf8 (error->message);
+	message_details = g_utf8_make_valid (error->message, -1);
 
 	message_area = create_error_message_area (error_message,
 						  message_details,
@@ -352,12 +352,12 @@ eog_multipage_error_message_area_new(void)
 	{
 		buttons = EOG_ERROR_MESSAGE_AREA_OPEN_WITH_EVINCE_BUTTON;
 		info_message = N_("This image contains multiple pages. "
-				  "Image Viewer displays only the first page.\n"
+				  "Eye of GNOME displays only the first page.\n"
 				  "Do you want to open the image with the Document Viewer to see all pages?");
 	} else {
 		buttons = EOG_ERROR_MESSAGE_AREA_NO_BUTTONS;
 		info_message = N_("This image contains multiple pages. "
-				  "Image Viewer displays only the first page.\n"
+				  "Eye of GNOME displays only the first page.\n"
 				  "You may want to install the Document Viewer to see all pages.");
 	}
 
