@@ -1,0 +1,32 @@
+Index: eog.git/data/eog-gear-menu.ui
+===================================================================
+--- eog.git.orig/data/eog-gear-menu.ui
++++ eog.git/data/eog-gear-menu.ui
+@@ -75,10 +75,6 @@
+         <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+       </item>
+       <item>
+-        <attribute name="action">app.help</attribute>
+-        <attribute name="label" translatable="yes">_Help</attribute>
+-      </item>
+-      <item>
+         <attribute name="action">app.about</attribute>
+         <attribute name="label" translatable="yes">_About Eye of GNOME</attribute>
+       </item>
+Index: eog.git/src/eog-window.c
+===================================================================
+--- eog.git.orig/src/eog-window.c
++++ eog.git/src/eog-window.c
+@@ -4372,6 +4372,12 @@ eog_window_construct_ui (EogWindow *wind
+ 	priv->gear_menu_builder = builder;
+ 	builder = NULL;
+ 
++	if (g_file_test ("/usr/bin/yelp", G_FILE_TEST_EXISTS)) {
++		GMenuItem *item;
++		item = g_menu_item_new (_("_Help"), "app.help");
++		g_menu_append_item (G_MENU (builder_object), item);
++	}
++
+ 	priv->cbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+ 	gtk_box_pack_start (GTK_BOX (priv->box), priv->cbox, TRUE, TRUE, 0);
+ 	gtk_widget_show (priv->cbox);

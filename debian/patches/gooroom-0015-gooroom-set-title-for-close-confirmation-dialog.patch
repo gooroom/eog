@@ -1,0 +1,28 @@
+Index: eog.git/po/ko.po
+===================================================================
+--- eog.git.orig/po/ko.po
++++ eog.git/po/ko.po
+@@ -964,6 +964,10 @@ msgstr "창의 상태 표시줄에 이�
+ msgid "Close _without Saving"
+ msgstr "저장하지 않고 닫기(_W)"
+ 
++#: src/eog-close-confirmation-dialog.c:200
++msgid "Close confirmation"
++msgstr "종료 확인"
++
+ #: src/eog-close-confirmation-dialog.c:383
+ msgid "If you don’t save, your changes will be lost."
+ msgstr "저장하지 않으면 바뀐 사항을 잃어버립니다."
+Index: eog.git/src/eog-close-confirmation-dialog.c
+===================================================================
+--- eog.git.orig/src/eog-close-confirmation-dialog.c
++++ eog.git/src/eog-close-confirmation-dialog.c
+@@ -197,7 +197,7 @@ eog_close_confirmation_dialog_init (EogC
+ 
+ 	gtk_window_set_resizable (GTK_WINDOW (dlg), FALSE);
+ 
+-	gtk_window_set_title (GTK_WINDOW (dlg), "");
++	gtk_window_set_title (GTK_WINDOW (dlg), _("Close confirmation"));
+ 
+ 	gtk_window_set_modal (GTK_WINDOW (dlg), TRUE);
+ 	gtk_window_set_destroy_with_parent (GTK_WINDOW (dlg), TRUE);

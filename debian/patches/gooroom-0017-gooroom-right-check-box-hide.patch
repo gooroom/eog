@@ -1,0 +1,12 @@
+Index: eog.git/data/eog.css
+===================================================================
+--- eog.git.orig/data/eog.css
++++ eog.git/data/eog.css
+@@ -44,3 +44,7 @@ statusbar {
+ .tnum {
+     font-feature-settings: "tnum 1";
+ }
++
++.flat > .right {
++   background: rgba (0,0,0,0);
++}

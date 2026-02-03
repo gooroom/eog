@@ -1,0 +1,26 @@
+Index: eog.git/data/fullscreen-toolbar.ui
+===================================================================
+--- eog.git.orig/data/fullscreen-toolbar.ui
++++ eog.git/data/fullscreen-toolbar.ui
+@@ -122,21 +122,6 @@
+       </packing>
+     </child>
+     <child>
+-      <object class="GtkToggleToolButton" id="zoom_fit_toggle">
+-        <property name="visible">True</property>
+-        <property name="can_focus">False</property>
+-        <property name="tooltip_text" translatable="yes">Fit the image to the window</property>
+-        <property name="action_name">win.toggle-zoom-fit</property>
+-        <property name="label" translatable="yes">_Best Fit</property>
+-        <property name="use_underline">True</property>
+-        <property name="icon_name">zoom-fit-best-symbolic</property>
+-      </object>
+-      <packing>
+-        <property name="expand">False</property>
+-        <property name="homogeneous">True</property>
+-      </packing>
+-    </child>
+-    <child>
+       <object class="GtkSeparatorToolItem" id="separator2">
+         <property name="visible">True</property>
+         <property name="can_focus">False</property>

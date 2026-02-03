@@ -1,0 +1,13 @@
+Index: eog.git/src/eog-list-store.c
+===================================================================
+--- eog.git.orig/src/eog-list-store.c
++++ eog.git/src/eog-list-store.c
+@@ -315,7 +315,7 @@ eog_job_thumbnail_cb (EogJobThumbnail *j
+ 				    EOG_LIST_STORE_EOG_JOB, NULL,
+ 				    -1);
+ 
+-		g_object_unref (image);
++		//g_object_unref (image);
+ 		g_object_unref (thumbnail);
+ 	}
+ 
