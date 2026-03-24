@@ -1,0 +1,117 @@
+Description: Update Korean translations for desktop name and comments
+ Change "이미지 보기" to "사진 뷰어" for consistency with other Korean Linux
+ distributions. Add Name[ko] and Comment[ko] to desktop file.
+Author: jongkyung.woo <jkwoo@gooroom.kr>
+
+Index: eog.git/data/org.gnome.eog.desktop.in.in
+===================================================================
+--- eog.git.orig/data/org.gnome.eog.desktop.in.in
++++ eog.git/data/org.gnome.eog.desktop.in.in
+@@ -1,6 +1,8 @@
+ [Desktop Entry]
+ Name=Eye of GNOME
++Name[ko]=사진 뷰어
+ Comment=Browse and rotate images
++Comment[ko]=사진을 탐색하고 회전합니다
+ TryExec=eog
+ Exec=eog %U
+ # TRANSLATORS: Do NOT translate or transliterate this text!
+Index: eog.git/po/ko.po
+===================================================================
+--- eog.git.orig/po/ko.po
++++ eog.git/po/ko.po
+@@ -30,11 +30,11 @@ msgstr ""
+ #: data/eog.appdata.xml.in:6 data/org.gnome.eog.desktop.in.in:3
+ #: src/eog-application.c:338 src/eog-window.c:5587
+ msgid "Image Viewer"
+-msgstr "이미지 보기"
++msgstr "사진 뷰어"
+ 
+ #: data/eog.appdata.xml.in:7 data/org.gnome.eog.desktop.in.in:4
+ msgid "Browse and rotate images"
+-msgstr "이미지 살펴보기 및 회전을 할 수 있습니다."
++msgstr "사진을 탐색하고 회전합니다"
+ 
+ # NOTE: 프로그램 설명이니 자유로운 형식으로.
+ #: data/eog.appdata.xml.in:9
+@@ -43,7 +43,7 @@ msgid ""
+ "integrates with the GTK look and feel of GNOME, and supports many image "
+ "formats for viewing single images or images in a collection."
+ msgstr ""
+-"이미지 보기는 그놈 데스크톱의 공식 이미지 보기 프로그램입니다. 그놈 데스크톱"
++"사진 뷰어는 GNOME 데스크톱의 공식 이미지 뷰어입니다. GNOME 데스크톱"
+ "의 GTK+ 룩앤필을 가지고, 여러가지 이미지 형식을 지원하고, 단일 파일이나 여러 "
+ "이미지 파일의 모음을 볼 수 있습니다."
+ 
+@@ -55,7 +55,7 @@ msgid ""
+ "automatically rotate your images in the correct portrait or landscape "
+ "orientation."
+ msgstr ""
+-"또한 이미지 보기는 전체 화면 슬라이드쇼 모드에서 이미지를 보여주거나 데스크"
++"또한 사진 뷰어는 전체 화면 슬라이드쇼 모드에서 이미지를 보여주거나 데스크"
+ "톱 배경 이미지를 설정할 수 있습니다. 카메라 태그를 읽어 이미지를 바르게 표시"
+ "할 수 있도록 가로 또는 세로 방향으로 자동 회전합니다."
+ 
+@@ -127,7 +127,7 @@ msgstr "도움말(_H)"
+ 
+ #: data/eog-gear-menu.ui:83
+ msgid "_About Image Viewer"
+-msgstr "이미지 보기 정보(_A)"
++msgstr "사진 뷰어 정보(_A)"
+ 
+ #: data/eog-details-dialog.ui:9
+ msgid "Details"
+@@ -1027,7 +1027,7 @@ msgid ""
+ "page.\n"
+ "Do you want to open the image with the Document Viewer to see all pages?"
+ msgstr ""
+-"이 이미지에는 여러 개의 페이지가 들어 있습니다. 이미지 보기 프로그램에서는 "
++"이 이미지에는 여러 개의 페이지가 들어 있습니다. 사진 뷰어에서는 "
+ "첫\n"
+ "번째 페이지만 표시합니다. 문서 보기 프로그램으로 이미지를 열어서 전체 페이지"
+ "를\n"
+@@ -1039,7 +1039,7 @@ msgid ""
+ "page.\n"
+ "You may want to install the Document Viewer to see all pages."
+ msgstr ""
+-"이 이미지에는 여러 개의 페이지가 들어 있습니다. 이미지 보기 프로그램에서는 "
++"이 이미지에는 여러 개의 페이지가 들어 있습니다. 사진 뷰어에서는 "
+ "첫\n"
+ "번째 페이지만 표시합니다. 문서 보기 프로그램을 설치하면 전체 페이지를 볼 수\n"
+ "있습니다."
+@@ -1068,7 +1068,7 @@ msgid ""
+ "Image Viewer could not determine a supported writable file format based on "
+ "the filename."
+ msgstr ""
+-"이미지 보기에서 이 파일 이름으로 저장할 수 있는 파일 형식을 알아낼 수 없습니"
++"사진 뷰어에서 이 파일 이름으로 저장할 수 있는 파일 형식을 알아낼 수 없습니"
+ "다."
+ 
+ #: src/eog-file-chooser.c:126
+@@ -1351,7 +1351,7 @@ msgstr "두 파일의 이름이 같습�
+ 
+ #: src/eog-util.c:72
+ msgid "Could not display help for Image Viewer"
+-msgstr "이미지 보기에 대한 도움말을 표시할 수 없습니다"
++msgstr "사진 뷰어에 대한 도움말을 표시할 수 없습니다"
+ 
+ #: src/eog-util.c:474
+ #, c-format
+@@ -1541,7 +1541,7 @@ msgstr "속성"
+ 
+ #: src/eog-window.c:5590
+ msgid "The GNOME image viewer."
+-msgstr "그놈 이미지 보기."
++msgstr "GNOME 사진 뷰어."
+ 
+ #: src/eog-window.c:5593
+ msgid "translator-credits"
+@@ -1560,7 +1560,7 @@ msgstr "%d%%"
+ 
+ #: src/main.c:56
+ msgid "GNOME Image Viewer"
+-msgstr "그놈 이미지 보기"
++msgstr "GNOME 사진 뷰어"
+ 
+ #: src/main.c:63
+ msgid "Open in fullscreen mode"
