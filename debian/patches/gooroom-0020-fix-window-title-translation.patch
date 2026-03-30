@@ -1,0 +1,32 @@
+Description: Fix window title to use translatable "Image Viewer" string
+ Replace g_set_application_name(_("Eye of GNOME")) with _("Image Viewer")
+ so that the existing ko.po translation ("사진 뷰어") applies to the
+ window title and About dialog. Also fix eog-window.c program-name.
+Author: gooroom <gooroom@eactive.co.kr>
+
+Index: eog.git/src/eog-application.c
+===================================================================
+--- eog.git.orig/src/eog-application.c
++++ eog.git/src/eog-application.c
+@@ -335,7 +335,7 @@ eog_application_startup (GApplication *a
+                                            EOG_DATA_DIR G_DIR_SEPARATOR_S "icons");
+ 
+ 	gtk_window_set_default_icon_name (APPLICATION_ID);
+-	g_set_application_name (_("Eye of GNOME"));
++	g_set_application_name (_("Image Viewer"));
+ 
+ 	style_manager = hdy_style_manager_get_default ();
+ 	hdy_style_manager_set_color_scheme (style_manager,
+Index: eog.git/src/eog-window.c
+===================================================================
+--- eog.git.orig/src/eog-window.c
++++ eog.git/src/eog-window.c
+@@ -5570,7 +5570,7 @@ eog_window_show_about_dialog (EogWindow
+ 	};
+ 
+ 	gtk_show_about_dialog (GTK_WINDOW (window),
+-			       "program-name", _("Eye of GNOME"),
++			       "program-name", _("Image Viewer"),
+ 			       "version", VERSION,
+ 			       "copyright", "Copyright \xc2\xa9 2000-2010 Free Software Foundation, Inc.",
+ 			       "comments",_("Image viewer for GNOME"),
