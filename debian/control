@@ -1,8 +1,8 @@
 Source: eog
 Section: gnome
 Priority: optional
-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
-Uploaders: Amin Bandali <bandali@ubuntu.com>, Jeremy Bícha <jbicha@ubuntu.com>
+Maintainer: Gooroom <gooroom@gooroom.kr>
+XSBC-Original-Maintainer: Debian GNOME Maintainers <pkg-gnome-maintainers@lists.alioth.debian.org>
 Build-Depends: debhelper-compat (= 13),
                dh-sequence-gir,
                dh-sequence-gnome,
@@ -30,9 +30,9 @@ Build-Depends: debhelper-compat (= 13),
                libglib2.0-doc,
                libgtk-3-doc
 Rules-Requires-Root: no
-Standards-Version: 4.7.0
-Vcs-Browser: https://salsa.debian.org/gnome-team/eog
-Vcs-Git: https://salsa.debian.org/gnome-team/eog.git
+Standards-Version: 4.6.2
+Vcs-Browser: https://github.com/gooroom/eog
+Vcs-Git: https://github.com/gooroom/eog.git
 Homepage: https://wiki.gnome.org/Apps/EyeOfGnome
 
 Package: eog
