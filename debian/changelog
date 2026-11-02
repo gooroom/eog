@@ -1,3 +1,11 @@
+eog (43.2-1+nDeb12u1) UNRELEASED; urgency=medium
+
+  * Rebuild Debian 43.2-1+deb12u1 (CVE-2026-107651, CVE-2026-118475) with the
+    Debian security marker written as +nDeb12u1 so the package sorts above
+    43.2-1+grm4u1.
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Mon, 02 Nov 2026 17:53:48 +0900
+
 eog (43.2-1+deb12u1) bookworm-security; urgency=high
 
   * Non-maintainer upload by the Debian LTS team.

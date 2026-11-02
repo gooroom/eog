@@ -1,0 +1,32 @@
+diff --git a/data/eog-gear-menu.ui b/data/eog-gear-menu.ui
+index a16172a1..8fd49b69 100644
+--- a/data/eog-gear-menu.ui
++++ b/data/eog-gear-menu.ui
+@@ -74,10 +74,6 @@
+         <attribute name="action">win.show-help-overlay</attribute>
+         <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
+       </item>
+-      <item>
+-        <attribute name="action">app.help</attribute>
+-        <attribute name="label" translatable="yes">_Help</attribute>
+-      </item>
+       <item>
+         <attribute name="action">app.about</attribute>
+         <attribute name="label" translatable="yes">_About Image Viewer</attribute>
+diff --git a/src/eog-window.c b/src/eog-window.c
+index df7db26c..4fb38e05 100644
+--- a/src/eog-window.c
++++ b/src/eog-window.c
+@@ -4405,6 +4405,12 @@ eog_window_construct_ui (EogWindow *window)
+ 	priv->gear_menu_builder = builder;
+ 	builder = NULL;
+ 
++	if (g_file_test ("/usr/bin/yelp", G_FILE_TEST_EXISTS)) {
++		GMenuItem *item;
++		item = g_menu_item_new (_("_Help"), "app.help");
++		g_menu_append_item (builder_object, item);
++	}
++
+ 	priv->cbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+ 	gtk_box_pack_start (GTK_BOX (priv->box), priv->cbox, TRUE, TRUE, 0);
+ 	gtk_widget_show (priv->cbox);
