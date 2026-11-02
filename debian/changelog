@@ -1,16 +1,8 @@
-eog (47.0-1+grm5u1) gooroom-5.0; urgency=medium
+eog (47.0-1+deb13u1) trixie-security; urgency=medium
 
-  * local package: Release for gooroom-5.0
+  *  CVE-2026-107651 (Closes: #1150455)
 
- -- jongkyung.woo <jkwoo@gooroom.kr>  Thu, 07 May 2026 15:36:26 +0900
-
-eog (47.0-1+grm5~alpha1) gooroom-5.0-unstable; urgency=medium
-
-  * local package: Rebased on gooroom-5.0 (Debian Trixie)
-  * Applied 18 Gooroom patches
-  * Refreshed patches for 47.0-1 compatibility
-
- -- jongkyung.woo <jkwoo@gooroom.kr>  Mon, 03 Feb 2026 09:00:00 +0900
+ -- Moritz Mühlenhoff <jmm@debian.org>  Fri, 23 Oct 2026 23:46:16 +0200
 
 eog (47.0-1) unstable; urgency=medium
 
