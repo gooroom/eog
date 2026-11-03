@@ -1,3 +1,13 @@
+eog (47.0-1+nDeb13u1+grm5u1) gooroom-5.0; urgency=medium
+
+  * [#1596] Update to Debian 47.0-1+deb13u1: fix two buffer overflows when
+    opening crafted PNG images (CVE-2026-107651, and an iCCP profile name
+    overread). The Debian marker is written as +nDeb13u1 so devices on
+    47.0-1+grm5u1 receive it.
+    (Debian 47.0-1+deb13u1 cherry-pick)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 03 Nov 2026 19:16:11 +0900
+
 eog (47.0-1+nDeb13u1) UNRELEASED; urgency=medium
 
   * Rebuild Debian 47.0-1+deb13u1 (CVE-2026-107651, iCCP overread fix) with
