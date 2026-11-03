@@ -1,3 +1,12 @@
+eog (43.2-1+nDeb12u1+grm4u1) gooroom-4.0; urgency=medium
+
+  * [#1598] Update to Debian 43.2-1+deb12u1: fix two buffer overflows when
+    opening crafted PNG images (CVE-2026-107651, CVE-2026-118475). The Debian
+    marker is written as +nDeb12u1 so devices on 43.2-1+grm4u1 receive it.
+    (Debian 43.2-1+deb12u1 cherry-pick)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Tue, 03 Nov 2026 19:46:17 +0900
+
 eog (43.2-1+nDeb12u1) UNRELEASED; urgency=medium
 
   * Rebuild Debian 43.2-1+deb12u1 (CVE-2026-107651, CVE-2026-118475) with the
